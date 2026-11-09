@@ -1,0 +1,769 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hardware accelerated compositing for silky smooth 120 FPS scrolling */
+#hero-section,
+#vsl-section,
+#work-grid,
+.card-3d,
+.metric-card {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.ambient-particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+@keyframes particleSuck {
+    0% {
+        transform: rotate(var(--sa)) translateX(var(--sd));
+        opacity: 0;
+    }
+    10% {
+        opacity: var(--op);
+    }
+    90% {
+        opacity: var(--op);
+    }
+    100% {
+        transform: rotate(var(--ea)) translateX(var(--ed));
+        opacity: 0;
+    }
+}
+
+@keyframes particlePull {
+    0% { translate: var(--sd) 0; opacity: 0; }
+    10% { opacity: var(--op); }
+    90% { opacity: var(--op); }
+    100% { translate: var(--ed) 0; opacity: 0; }
+}
+
+@keyframes particleSpin {
+    0% { rotate: var(--sa); }
+    100% { rotate: var(--ea); }
+}
+/* smooth scrolling handled via JS anchor navigation */
+
+@keyframes twinkle {
+    0% { opacity: 0.1; transform: scale(0.8); }
+    100% { opacity: 0.8; transform: scale(1.2); }
+}
+
+/* === Responsive Multi-Monitor & Mobile Scaling System === */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    max-width: 100vw;
+    overflow-x: clip;
+}
+
+/* Remove fixed zoom hacks that cause horizontal overflow on 1200px-1900px laptop monitors */
+.testimonial-zoom,
+.process-zoom {
+    zoom: 1 !important;
+}
+
+/* Smooth responsive scrollbar & iframe scaling */
+iframe {
+    max-width: 100%;
+}
+
+/* ==========================================================================
+   UNIVERSAL MOBILE TOUCH ANTI-STICKY SYSTEM
+   Eliminates sticky hover, persistent tap focus, and lighting-up across all
+   interactive elements on touchscreens while preserving 100% of desktop mouse hover.
+   ========================================================================== */
+
+/* 1. Global Touch Tap Hygiene */
+a, button, input, select, textarea, [role="button"], .cursor-pointer {
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
+    /* Clear default focus outlines on touch tap */
+    a:focus, button:focus, [role="button"]:focus,
+    a:focus-visible, button:focus-visible, [role="button"]:focus-visible,
+    .cursor-pointer:focus, .cursor-pointer:focus-visible {
+        outline: none !important;
+    }
+
+    /* 2. Mobile Navbar & Drawer */
+    #mobile-menu-toggle {
+        outline: none !important;
+    }
+    #mobile-menu-toggle:active {
+        transform: scale(0.92) !important;
+        transition: transform 0.08s ease !important;
+    }
+    .mobile-nav-link:hover,
+    .mobile-nav-link:focus {
+        background-color: transparent !important;
+        color: #d1d5db !important;
+    }
+    .mobile-nav-link:active {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+    }
+
+    /* 3. Hero & Pill Buttons */
+    .mobile-pill-btn,
+    .mobile-pill-btn:hover,
+    .mobile-pill-btn:focus,
+    .mobile-pill-btn:focus-visible,
+    #mobile-hero-buttons a,
+    #mobile-hero-buttons a:hover,
+    #mobile-hero-buttons a:focus,
+    #mobile-hero-buttons a:focus-visible {
+        background-color: transparent !important;
+        border-color: rgba(255, 255, 255, 0.15) !important;
+        color: rgba(255, 255, 255, 0.85) !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+    .mobile-pill-btn span,
+    .mobile-pill-btn:hover span,
+    .mobile-pill-btn:focus span,
+    .mobile-pill-btn:focus-visible span,
+    #mobile-hero-buttons a span,
+    #mobile-hero-buttons a:hover span,
+    #mobile-hero-buttons a:focus span,
+    #mobile-hero-buttons a:focus-visible span {
+        color: rgba(255, 255, 255, 0.85) !important;
+    }
+    .mobile-pill-btn:active,
+    #mobile-hero-buttons a:active {
+        transform: scale(0.94) !important;
+        background-color: rgba(255, 255, 255, 0.15) !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+        transition: transform 0.08s ease !important;
+    }
+    .mobile-pill-btn:active span,
+    #mobile-hero-buttons a:active span {
+        color: #ffffff !important;
+    }
+
+    /* 4. Metric & Results Cards (Ultra-smooth cubic-bezier accordion & No sticky blue hover glow on tap) */
+    .metric-card,
+    .metric-card:hover,
+    .metric-card:focus {
+        outline: none !important;
+    }
+    .metric-card {
+        transition: min-height 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        will-change: min-height;
+    }
+    .metric-expand-content {
+        transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease !important;
+        will-change: max-height, opacity;
+    }
+    .metric-chevron {
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        will-change: transform;
+    }
+    .metric-card .group-hover\:opacity-100 {
+        opacity: 0 !important;
+    }
+    .metric-expand-btn {
+        color: #ffffff !important;
+        outline: none !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+    .metric-expand-btn:active {
+        opacity: 0.75 !important;
+    }
+
+    /* 5. Testimonial Navigation Buttons (Subpixel Anti-Aliased Circles) */
+    .testi-nav-btn {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        border: none !important;
+        border-radius: 50% !important;
+        background-color: rgba(255, 255, 255, 0.05) !important;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 2px 12px rgba(0, 0, 0, 0.5) !important;
+        -webkit-transform: translateZ(0) !important;
+        transform: translateZ(0) !important;
+        -webkit-backface-visibility: hidden !important;
+        backface-visibility: hidden !important;
+        overflow: hidden !important;
+        isolation: isolate !important;
+        outline: none !important;
+    }
+    .testi-nav-btn,
+    .testi-nav-btn:hover,
+    .testi-nav-btn:focus,
+    .testi-nav-btn:focus-visible {
+        outline: none !important;
+        background-color: rgba(255, 255, 255, 0.05) !important;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 2px 12px rgba(0, 0, 0, 0.5) !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        transform: translateZ(0) !important;
+    }
+    .testi-nav-btn:active {
+        transform: translateZ(0) scale(0.92) !important;
+        background-color: rgba(255, 255, 255, 0.15) !important;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.6) !important;
+        color: #ffffff !important;
+        transition: transform 0.08s ease !important;
+    }
+
+    /* 6. FAQ & Book a Call Takeaway Items */
+    .faq-item,
+    li.faq-item,
+    div.faq-item,
+    .faq-item:hover,
+    .faq-item:focus,
+    .faq-item:focus-within,
+    .faq-item:active {
+        background-color: #080808 !important;
+        border-color: rgba(255, 255, 255, 0.06) !important;
+        outline: none !important;
+    }
+    .faq-item .faq-toggle h3,
+    .faq-item .faq-toggle span,
+    .faq-item .group-hover\:translate-x-2,
+    .faq-item .group-hover\:scale-110 {
+        transform: none !important;
+    }
+
+    /* 7. Why Us Mobile Cards (Instant, Snappy Accordions) */
+    .why-us-mobile-item,
+    .why-us-mobile-item:hover,
+    .why-us-mobile-item:focus {
+        outline: none !important;
+    }
+    .why-us-mobile-item:active {
+        opacity: 0.92 !important;
+    }
+    .why-us-chevron {
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        will-change: transform;
+    }
+    .why-us-mobile-item[data-open="true"] .why-us-chevron {
+        transform: rotate(180deg) !important;
+    }
+    .why-us-mobile-item[data-open="false"] .why-us-chevron {
+        transform: rotate(0deg) !important;
+    }
+    .why-us-mobile-text {
+        overflow: hidden;
+        transition: max-height 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease !important;
+    }
+    .why-us-mobile-item[data-open="false"] .why-us-mobile-text {
+        max-height: 24px !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 1 !important;
+        -webkit-box-orient: vertical !important;
+    }
+    .why-us-mobile-item[data-open="true"] .why-us-mobile-text {
+        max-height: 350px !important;
+        display: block !important;
+        -webkit-line-clamp: unset !important;
+    }
+
+    /* 8. Video Overlay Controls (Unmute / Link) */
+    .vimeo-unmute-btn,
+    .vimeo-link-btn {
+        transform: none !important;
+        outline: none !important;
+    }
+    .vimeo-unmute-btn:active,
+    .vimeo-link-btn:active {
+        transform: scale(0.95) !important;
+    }
+
+    /* 9. Chitransh Profile Card (Suppress sticky blue gradient) */
+    .card-3d .group-hover\:opacity-100 {
+        opacity: 0 !important;
+    }
+
+    /* 10. Service Show More / Expand Toggles */
+    .btn-expand,
+    .btn-expand:hover,
+    .btn-expand:focus {
+        outline: none !important;
+    }
+}
+
+/* ==========================================================================
+   Anti-Stuck Animation Reset for Book a Call Buttons (Mobile & Tablet)
+   ========================================================================== */
+.book-call-ended,
+.book-call-ended:hover,
+.book-call-ended:focus,
+.book-call-ended:focus-within {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    transition: border-color 0.9s ease, box-shadow 0.9s ease !important;
+}
+a.group.book-call-ended > div:first-child,
+a.group.book-call-ended:hover > div:first-child,
+a.group.book-call-ended:focus > div:first-child {
+    width: 35px !important;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+#hero-book-button.book-call-ended > div:first-child,
+#hero-book-button.book-call-ended:hover > div:first-child,
+#hero-book-button.book-call-ended:focus > div:first-child {
+    width: 38px !important;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.book-call-ended div:nth-child(2) > *:first-child,
+.book-call-ended:hover div:nth-child(2) > *:first-child,
+.book-call-ended svg:first-child,
+.book-call-ended i:first-child,
+.book-call-ended:hover svg:first-child,
+.book-call-ended:hover i:first-child {
+    transform: translate(0, 0) !important;
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.book-call-ended div:nth-child(2) > *:last-child,
+.book-call-ended:hover div:nth-child(2) > *:last-child,
+.book-call-ended svg:last-child,
+.book-call-ended i:last-child,
+.book-call-ended:hover svg:last-child,
+.book-call-ended:hover i:last-child {
+    transform: translateX(-200%) !important;
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Desktop Pointer Device Hover Animations (Preserved 100%) */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    .faq-item {
+        transition: background-color 0.25s ease, border-color 0.25s ease !important;
+    }
+    .faq-item.group:hover {
+        background-color: #0c0c0c !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+    .mobile-pill-btn {
+        transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .mobile-pill-btn:hover {
+        background-color: #ffffff !important;
+        border-color: #ffffff !important;
+    }
+    .mobile-pill-btn:hover span {
+        color: #000000 !important;
+    }
+    .testi-nav-btn {
+        transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease !important;
+    }
+    .testi-nav-btn:hover {
+        background-color: rgba(255, 255, 255, 0.15) !important;
+        border-color: rgba(255, 255, 255, 0.4) !important;
+        color: #ffffff !important;
+        transform: scale(1.05) !important;
+    }
+}
+/* Ensure Vimeo iframes inside 3D cards never steal pointer tracking */
+.card-3d iframe {
+    pointer-events: none !important;
+}
+
+/* 120 FPS Fluid Hardware Acceleration for 3D Cards on Desktop */
+@media (min-width: 1024px) {
+    .card-3d {
+        transform-style: preserve-3d !important;
+        backface-visibility: hidden !important;
+        -webkit-backface-visibility: hidden !important;
+    }
+    .card-3d > .relative.z-20 {
+        transform-style: preserve-3d !important;
+        transform: translateZ(12px) !important;
+    }
+}
+
+/* === Disable 3D Tilt Animation & Light-Up Gradient on Mobile & Tablet (< 1024px) === */
+@media (max-width: 1023px) {
+    .card-3d {
+        transform-style: flat !important;
+        will-change: auto !important;
+    }
+    .metric-card .group-hover\:opacity-100,
+    .card-3d .group-hover\:opacity-100,
+    .metric-card:hover .group-hover\:opacity-100,
+    .card-3d:hover .group-hover\:opacity-100,
+    .metric-card:focus .group-hover\:opacity-100,
+    .card-3d:focus .group-hover\:opacity-100,
+    .metric-card:active .group-hover\:opacity-100,
+    .card-3d:active .group-hover\:opacity-100,
+    .group:hover .group-hover\:opacity-100 {
+        opacity: 0 !important;
+        display: none !important;
+        visibility: hidden !important;
+    }
+}
+
+/* === Mobile Landscape Mode (Phone rotated sideways: height <= 500px) === */
+@media (orientation: landscape) and (max-height: 500px) {
+    /* 1. Navbar: Keep compact mobile pill and hide desktop links */
+    #navbar-wrapper {
+        top: 0.5rem !important;
+    }
+    #navbar-wrapper nav {
+        width: calc(100vw - 2rem) !important;
+        max-width: 480px !important;
+        padding: 0.35rem 1rem !important;
+        justify-content: space-between !important;
+    }
+    #navbar-wrapper nav > div.hidden.md\:flex,
+    #navbar-wrapper nav > div.hidden.md\:block,
+    #navbar-wrapper nav > a.hidden.md\:flex {
+        display: none !important;
+    }
+    #mobile-menu-toggle {
+        display: flex !important;
+    }
+    #mobile-nav-drawer {
+        max-height: calc(100vh - 4.5rem) !important;
+        overflow-y: auto !important;
+    }
+
+    /* 2. Hero Section: Generous 43px breathing room below floating navbar */
+    #hero-section {
+        min-height: auto !important;
+        padding-top: 104px !important;
+        padding-bottom: 24px !important;
+        justify-content: flex-start !important;
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+    }
+
+    /* 3. Hero content: Reset transform so text does not slide behind navbar */
+    #hero-content {
+        transform: none !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    #hero-content h1 {
+        font-size: clamp(22px, 3.4vw, 32px) !important;
+        line-height: 1.15 !important;
+    }
+    #hero-content p {
+        font-size: 13.5px !important;
+        margin-top: 0.4rem !important;
+        line-height: 1.5 !important;
+    }
+
+    /* 4. Buttons: Show mobile buttons, hide desktop button row */
+    #mobile-hero-buttons {
+        display: flex !important;
+        margin-top: 12px !important;
+        gap: 0.75rem !important;
+    }
+    #hero-content > div.hero-fade-up.mt-7.md\:mt-10 {
+        display: none !important;
+    }
+
+    /* 5. Black hole video in landscape: framed visibly directly below buttons */
+    #hero-bg-wrapper {
+        overflow: visible !important;
+    }
+    #hero-bg-wrapper > div:last-child {
+        display: none !important;
+    }
+    #hero-bg {
+        width: 120vw !important;
+        max-width: 820px !important;
+        position: absolute !important;
+        left: 50% !important;
+        top: 0 !important;
+        right: auto !important;
+        bottom: auto !important;
+        scale: 1 !important;
+        -webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%) !important;
+        mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%) !important;
+    }
+
+    /* 6. VSL section in landscape: Natural flow with zero scrub animation */
+    #vsl-section {
+        position: relative !important;
+        padding-bottom: 24px !important;
+    }
+    #vsl-wrapper {
+        max-width: min(460px, 80vw) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    #vsl-wrapper, #vsl-scaler {
+        transform: none !important;
+        scale: 1 !important;
+        will-change: auto !important;
+    }
+
+    /* 7. Our Work Section & Logo Ticker: Zero negative margins, eliminate logo collisions */
+    #work {
+        margin-top: 0 !important;
+        padding-top: 1.5rem !important;
+    }
+    #work > div:first-child > div:first-child {
+        margin-top: 1.5rem !important;
+        margin-bottom: 2rem !important;
+    }
+
+    /* 8. Services & Why Us Pages Header Clearance */
+    main.pt-28.md\:pt-36 {
+        padding-top: 104px !important;
+    }
+
+    /* 9. Landscape Footer: Clean horizontal side-by-side layout across all landscape screens */
+    #footer {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+    #footer .footer-top-section {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: flex-start !important;
+        gap: 2rem !important;
+        margin-bottom: 2rem !important;
+    }
+    #footer .footer-brand {
+        width: auto !important;
+        padding-bottom: 0 !important;
+        border-bottom: none !important;
+    }
+    #footer .footer-nav-group {
+        width: auto !important;
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 3rem !important;
+    }
+    #footer .footer-nav-group a,
+    #footer a.social-link {
+        white-space: nowrap !important;
+    }
+    #footer .footer-bottom-section {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding-top: 1.5rem !important;
+    }
+
+    /* 10. Process Section Subheading: Perfectly balanced 2 lines in mobile landscape */
+    .process-header-container p {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        max-width: 90vw !important;
+    }
+}
+
+/* Footer Navigation Hygiene - Prevent awkward multi-line text wrapping */
+#footer a {
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   TABLET PORTRAIT FLOATING NAVBAR (768px - 1023px)
+   Proportionally scales the exact landscape/desktop navbar so that height,
+   width, typography, and spacing scale uniformly with zero distortion.
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 819px) and (min-height: 501px) {
+    #navbar-wrapper {
+        top: 1.25rem !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    #navbar-wrapper nav {
+        transform: scale(0.88) !important;
+        transform-origin: top center !important;
+    }
+}
+
+@media (min-width: 820px) and (max-width: 911px) and (min-height: 501px) {
+    #navbar-wrapper {
+        top: 1.25rem !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    #navbar-wrapper nav {
+        transform: scale(0.93) !important;
+        transform-origin: top center !important;
+    }
+}
+
+@media (min-width: 912px) and (max-width: 1023px) and (min-height: 501px) {
+    #navbar-wrapper {
+        top: 1.25rem !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    #navbar-wrapper nav {
+        transform: scale(0.97) !important;
+        transform-origin: top center !important;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1040px) and (orientation: portrait) {
+    #navbar-wrapper {
+        top: 1.25rem !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    #navbar-wrapper nav {
+        transform: scale(1) !important;
+        transform-origin: top center !important;
+    }
+}
+
+/* ==========================================================================
+   TABLET HERO SECTION (768px - 1023px Portrait & 1024px - 1040px Tablet Portrait)
+   1. Matches the calibrated ~92px navbar-to-heading padding gap on tablet screens.
+   2. Heading & Subheading scaled up by +20% in exact mutual proportion.
+   3. CTA button sizes strictly locked to baseline dimensions.
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1023px) and (min-height: 501px), (min-width: 1024px) and (max-width: 1040px) and (orientation: portrait) {
+    #hero-section {
+        justify-content: flex-start !important;
+        min-height: 100vh !important;
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+    }
+    #hero-content {
+        transform: none !important;
+    }
+    #hero-content h1 {
+        font-size: clamp(45px, 5.99vw, 62px) !important;
+        line-height: 1.15 !important;
+    }
+    #hero-content p {
+        font-size: clamp(15.66px, 1.24vw, 19px) !important;
+        line-height: 1.7 !important;
+    }
+    #hero-bg-wrapper {
+        overflow: visible !important;
+    }
+    #hero-bg {
+        width: calc(100% / 0.53) !important;
+        max-width: none !important;
+        height: auto !important;
+        top: 0px !important;
+        bottom: auto !important;
+        left: 50% !important;
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+    }
+    #vsl-wrapper {
+        max-width: 78vw !important;
+    }
+    .pin-spacer > #vsl-section {
+        margin-top: 0px !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 819px) and (min-height: 501px) {
+    #hero-section {
+        padding-top: 217px !important;
+    }
+    #hero-bg {
+        transform: translateX(-50%) translateY(262px) scale(0.53) rotate(0.5deg) !important;
+    }
+    #vsl-section {
+        margin-top: calc(-100vh + 664px) !important;
+    }
+}
+
+@media (min-width: 820px) and (max-width: 833px) and (min-height: 501px) {
+    #hero-section {
+        padding-top: 221px !important;
+    }
+    #hero-bg {
+        transform: translateX(-50%) translateY(280px) scale(0.53) rotate(0.5deg) !important;
+    }
+    #vsl-section {
+        margin-top: calc(-100vh + 714px) !important;
+    }
+}
+
+@media (min-width: 834px) and (max-width: 911px) and (min-height: 501px) {
+    #hero-section {
+        padding-top: 222px !important;
+    }
+    #hero-bg {
+        transform: translateX(-50%) translateY(284px) scale(0.53) rotate(0.5deg) !important;
+    }
+    #vsl-section {
+        margin-top: calc(-100vh + 725px) !important;
+    }
+}
+
+@media (min-width: 912px) and (max-width: 1023px) and (min-height: 501px) {
+    #hero-section {
+        padding-top: 224px !important;
+    }
+    #hero-bg {
+        transform: translateX(-50%) translateY(288px) scale(0.53) rotate(0.5deg) !important;
+    }
+    #vsl-section {
+        margin-top: calc(-100vh + 771px) !important;
+    }
+}
+
+@media (min-width: 1031px) and (max-width: 1040px) and (orientation: portrait) {
+    #hero-section {
+        padding-top: 226px !important;
+    }
+    #hero-bg {
+        transform: translateX(-50%) translateY(288px) scale(0.53) rotate(0.5deg) !important;
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+    }
+    #vsl-wrapper {
+        max-width: 78vw !important;
+    }
+    #vsl-section {
+        margin-top: calc(-100vh + 825px) !important;
+    }
+}
+
+/* ==========================================================================
+   DESKTOP GEMINI 4 FIDELITY SYSTEM (>= 1024px Desktop & Laptop)
+   Restores exact Gemini 4 desktop black hole masking
+   while keeping mobile and tablet screens 100% quarantined and untouched.
+   ========================================================================== */
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1041px) {
+    #hero-bg {
+        -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 30%, transparent 100%) !important;
+        mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 30%, transparent 100%) !important;
+    }
+}
+
+
+
