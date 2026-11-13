@@ -1,7 +1,14 @@
 [build]
   publish = "."
 
-# Clean URLs
+# Canonical redirect so Netlify subdomain does not split Google SEO authority
+[[redirects]]
+  from = "https://orbitmotions.netlify.app/*"
+  to = "https://orbitmotions.com/:splat"
+  status = 301
+  force = true
+
+# Clean URLs (Zero .html, Zero #hashtags)
 [[redirects]]
   from = "/services"
   to = "/services.html"
@@ -12,16 +19,56 @@
   to = "/why-us.html"
   status = 200
 
-# Cache static assets for high performance
+[[redirects]]
+  from = "/ourwork"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/our-work"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/book-a-call"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/index.html"
+  status = 200
+
+# Cache static assets & shared code for high performance across pages
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Security headers
+[[headers]]
+  for = "/code/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# Fast edge caching + stale-while-revalidate for subpage switches
 [[headers]]
   for = "/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=60, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/services"
+  [headers.values]
+    Cache-Control = "public, max-age=60, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/why-us"
+  [headers.values]
+    Cache-Control = "public, max-age=60, stale-while-revalidate=86400"

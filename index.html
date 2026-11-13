@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -45,7 +45,14 @@
           "logo": "https://orbitmotions.com/assets/images/Agency%20Assets/Profile%20picture.jpeg",
           "image": "https://orbitmotions.com/assets/images/Agency%20Assets/og-image.jpg",
           "description": "Strategic video production for SaaS, AI & Tech brands. We analyze your business and marketing strategy to create full-funnel videos that drive real growth.",
-          "priceRange": "$$$"
+          "priceRange": "$$$",
+          "sameAs": [
+            "https://www.linkedin.com/company/orbitmotions/",
+            "https://www.youtube.com/@OrbitMotions",
+            "https://www.instagram.com/orbitmotions.studio",
+            "https://x.com/orbit_motions",
+            "https://vimeo.com/orbitmotions"
+          ]
         },
         {
           "@type": "WebSite",
@@ -68,64 +75,30 @@
         },
         {
           "@type": "SiteNavigationElement",
+          "name": "Our Work",
+          "url": "https://orbitmotions.com/ourwork"
+        },
+        {
+          "@type": "SiteNavigationElement",
           "name": "Book a Call",
-          "url": "https://orbitmotions.com/#book-a-call"
+          "url": "https://orbitmotions.com/book-a-call"
         }
       ]
     }
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://player.vimeo.com">
     <link rel="preconnect" href="https://f.vimeocdn.com" crossorigin>
     <link rel="preconnect" href="https://i.vimeocdn.com" crossorigin>
-    <link rel="preconnect" href="https://vod-adaptive-ak.vimeocdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://player.vimeo.com">
     <link rel="dns-prefetch" href="https://f.vimeocdn.com">
     <link rel="dns-prefetch" href="https://i.vimeocdn.com">
-    <link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com">
+    <link rel="preload" as="image" href="assets/images/Agency Assets/hero-bg-poster.webp">
     <link rel="preload" as="image" href="assets/images/Agency Assets/vsl-poster.webp">
-    <link rel="preload" as="video" href="assets/videos/Background video.mp4" type="video/mp4">
-    <link rel="preload" as="document" href="https://player.vimeo.com/video/1236443135?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1&transparent=1" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="code/styles.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    animation: {
-                        marquee: 'marquee 25s linear infinite',
-                        'infinite-scroll': 'infinite-scroll 50s linear infinite',
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translateX(0)' },
-                            '100%': { transform: 'translateX(-100%)' },
-                        },
-                        'infinite-scroll': {
-                            '0%': { transform: 'translateX(0)' },
-                            '100%': { transform: 'translateX(-50%)' },
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Archivo', 'sans-serif'],
-                        
-                        archivo: ['Archivo', 'sans-serif'],
-                        inter: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        dark: '#000000',
-                        darker: '#06090F',
-                        brandBlue: '#2563EB',
-                        brandLightBlue: '#3B82F6',
-                        cardBg: '#111827',
-                    }
-                }
-            }
-        }
-    </script>    <style>
+    <link rel="stylesheet" href="code/tailwind.css">
+    <link rel="stylesheet" href="code/styles.css">    <style>
         @keyframes orbit-spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
@@ -145,7 +118,7 @@
             #hero-bg-wrapper {
                 overflow: visible !important;
             }
-            #hero-bg {
+            #hero-bg, #hero-bg-poster {
                 -webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%) !important;
                 mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%) !important;
             }
@@ -156,7 +129,7 @@
             #hero-section {
                 padding-top: 226px !important;
             }
-            #hero-bg {
+            #hero-bg, #hero-bg-poster {
                 transform: translateX(-50%) translateY(19vh) scale(0.65) rotate(0.5deg) !important;
                 -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 30%, transparent 100%) !important;
                 mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 30%, transparent 100%) !important;
@@ -171,7 +144,7 @@
 
         /* Desktop & Tablet Landscape Black Hole Video (>= 768px) */
         @media (min-width: 1024px) {
-            #hero-bg {
+            #hero-bg, #hero-bg-poster {
                 -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 30%, transparent 100%) !important;
                 mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 30%, transparent 100%) !important;
             }
@@ -223,7 +196,7 @@
     <style>html { background-color: #030407; }    .book-call-fade-up, .fade-up-element, .metrics-fade-up, .testimonial-fade-up, .faq-fade-up, .process-fade-up, .process-step { opacity: 0; visibility: hidden; }
     </style>
     <script>
-        document.write(`<style>body { opacity: 0; }    .book-call-fade-up, .fade-up-element, .metrics-fade-up, .testimonial-fade-up, .faq-fade-up, .process-fade-up, .process-step { opacity: 0; visibility: hidden; }</style>`);
+        document.write("<style>body { opacity: 0; }</style>");
     </script>
 
             <style>
@@ -265,7 +238,7 @@ iframe {
         <nav class="pointer-events-auto w-[calc(100vw-2rem)] max-w-[480px] md:w-max md:max-w-none px-4 sm:px-5 md:px-6 py-2.5 md:py-3.5 flex items-center justify-between md:justify-start gap-3 sm:gap-4 md:gap-6 bg-white/[0.04] backdrop-blur-2xl border border-white/10 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden">
             
             <!-- Left: Logo -->
-            <a href="index.html" class="relative group flex items-center gap-2 transition-opacity shrink-0 px-2 py-1">
+            <a href="/" class="relative group flex items-center gap-2 transition-opacity shrink-0 px-2 py-1">
                 <img decoding="async" src="assets/images/Agency Assets/logo.webp" alt="Orbit Motions Logo" width="32" height="32" style="width: 32px; height: 32px;" class="relative z-10 w-8 h-8 object-contain" />
                 <span class="relative z-10 font-inter font-medium text-lg tracking-tight text-gray-200 group-hover:text-white transition-colors duration-300">Orbit Motions</span>
                 
@@ -279,22 +252,22 @@ iframe {
             
             <!-- Links -->
             <div class="hidden md:flex items-center gap-5 text-base font-medium text-gray-400">
-                <a href="services.html" class="relative group hover:text-white transition-colors py-1 w-[72px] whitespace-nowrap text-center flex justify-center">
+                <a href="/services" class="relative group hover:text-white transition-colors py-1 w-[72px] whitespace-nowrap text-center flex justify-center">
                     Services
                     <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                     <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                 </a>
-                <a href="why-us.html" class="relative group hover:text-white transition-colors py-1 w-[60px] whitespace-nowrap text-center flex justify-center">
+                <a href="/why-us" class="relative group hover:text-white transition-colors py-1 w-[60px] whitespace-nowrap text-center flex justify-center">
                     Why us
                     <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                     <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                 </a>
-                <a href="index.html#work" class="relative group hover:text-white transition-colors py-1 w-[76px] whitespace-nowrap text-center flex justify-center">
+                <a href="/ourwork" class="relative group hover:text-white transition-colors py-1 w-[76px] whitespace-nowrap text-center flex justify-center">
                     Our work
                     <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                     <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                 </a>
-                <a href="#footer" class="relative group hover:text-white transition-colors py-1 w-[84px] whitespace-nowrap text-center flex justify-center">
+                <a href="/contact" class="relative group hover:text-white transition-colors py-1 w-[84px] whitespace-nowrap text-center flex justify-center">
                     Contact us
                     <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                     <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
@@ -305,14 +278,14 @@ iframe {
             <div class="hidden md:block w-px h-6 bg-white/20"></div>
             
                                                 <!-- Right: Book a Call -->
-            <a href="#book-a-call" class="hidden md:flex relative group items-center p-1.5 pr-[18px] rounded-full border border-white/10 bg-[#06090F] shadow-lg overflow-hidden transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_15px_rgba(0,104,255,0.3)]">
+            <a href="/book-a-call" class="hidden md:flex relative group items-center p-1.5 pr-[18px] rounded-full border border-white/10 bg-[#06090F] shadow-lg overflow-hidden transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_15px_rgba(0,104,255,0.3)]">
                 <!-- Expanding Background Circle -->
                 <div class="absolute left-1.5 top-1.5 bottom-1.5 w-[35px] bg-[#0068FF] rounded-full group-hover:w-[calc(100%-12px)] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] z-0"></div>
                 
                 <!-- Arrow Container -->
                 <div class="relative z-10 w-[35px] h-[35px] flex items-center justify-center shrink-0 overflow-hidden rounded-full">
-                      <i data-lucide="arrow-right" class="absolute w-[18px] h-[18px] text-white transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[200%]"></i>
-                      <i data-lucide="arrow-right" class="absolute w-[18px] h-[18px] text-white transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] -translate-x-[200%] group-hover:translate-x-0"></i>
+                      <svg class="absolute w-[18px] h-[18px] text-white transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[200%]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                      <svg class="absolute w-[18px] h-[18px] text-white transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] -translate-x-[200%] group-hover:translate-x-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                   </div>
                 
                 <!-- Text Container -->
@@ -332,12 +305,12 @@ iframe {
 
         <!-- Mobile Navigation Drawer -->
         <div id="mobile-nav-drawer" class="hidden md:hidden pointer-events-auto mt-2 w-[calc(100vw-2rem)] max-w-[480px] rounded-3xl bg-[#080b12]/95 backdrop-blur-2xl border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.75)] p-4 flex-col gap-1 text-center">
-            <a href="services.html" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Services</a>
-            <a href="why-us.html" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Why us</a>
-            <a href="index.html#work" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Our work</a>
-            <a href="#footer" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Contact us</a>
+            <a href="/services" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Services</a>
+            <a href="/why-us" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Why us</a>
+            <a href="/ourwork" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Our work</a>
+            <a href="/contact" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Contact us</a>
             <div class="w-full h-px bg-white/10 my-2"></div>
-            <a href="#book-a-call" class="mobile-nav-link relative group flex items-center p-1.5 pr-[18px] rounded-full border border-white/10 bg-[#06090F] shadow-lg overflow-hidden transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_15px_rgba(0,104,255,0.3)] w-fit mx-auto my-1">
+            <a href="/book-a-call" class="mobile-nav-link relative group flex items-center p-1.5 pr-[18px] rounded-full border border-white/10 bg-[#06090F] shadow-lg overflow-hidden transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_15px_rgba(0,104,255,0.3)] w-fit mx-auto my-1">
                 <!-- Expanding Background Circle -->
                 <div class="absolute left-1.5 top-1.5 bottom-1.5 w-[35px] bg-[#0068FF] rounded-full group-hover:w-[calc(100%-12px)] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] z-0"></div>
                 
@@ -360,7 +333,8 @@ iframe {
           
           <section id="hero-section" class="relative min-h-[540px] sm:min-h-[600px] md:min-h-screen flex flex-col justify-start md:justify-center items-center text-center px-4 sm:px-6 overflow-x-clip overflow-y-visible md:overflow-hidden pt-[128px] sm:pt-28 md:pt-20 z-10">
               <div id="hero-bg-wrapper" class="absolute inset-0 w-full h-full pointer-events-none -z-20 flex items-center justify-center md:block overflow-visible md:overflow-hidden">
-                  <video id="hero-bg" class="w-[155vw] max-w-none h-auto md:absolute md:inset-0 md:w-full md:h-full md:object-cover scale-100 sm:scale-[0.9] md:scale-[0.53] lg:scale-[0.65] rotate-[0.5deg] translate-y-[176px] sm:translate-y-[180px] md:translate-y-[13.4vh] lg:translate-y-[25vh] shrink-0" autoplay loop muted playsinline preload="auto" style="-webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%); mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%);">
+                  <img id="hero-bg-poster" src="assets/images/Agency Assets/hero-bg-poster.webp" alt="" aria-hidden="true" decoding="sync" fetchpriority="high" class="pointer-events-none absolute w-[155vw] max-w-none h-auto md:inset-0 md:w-full md:h-full md:object-cover scale-100 sm:scale-[0.9] md:scale-[0.53] lg:scale-[0.65] rotate-[0.5deg] translate-y-[176px] sm:translate-y-[180px] md:translate-y-[13.4vh] lg:translate-y-[25vh] shrink-0" style="-webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%); mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%);">
+                  <video id="hero-bg" class="w-[155vw] max-w-none h-auto md:absolute md:inset-0 md:w-full md:h-full md:object-cover scale-100 sm:scale-[0.9] md:scale-[0.53] lg:scale-[0.65] rotate-[0.5deg] translate-y-[176px] sm:translate-y-[180px] md:translate-y-[13.4vh] lg:translate-y-[25vh] shrink-0" autoplay loop muted playsinline webkit-playsinline="true" preload="metadata" poster="assets/images/Agency Assets/hero-bg-poster.webp" disablePictureInPicture disableRemotePlayback style="-webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%); mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%);">
                       <source src="assets/videos/Background video.mp4" type="video/mp4">
                   </video>
                   <!-- Seamless bottom dissolve vignette on mobile -->
@@ -377,27 +351,27 @@ iframe {
                     </p>
                     <!-- Mobile Buttons (< 768px, matching pill style) -->
                     <div id="mobile-hero-buttons" class="hero-fade-up mt-5 flex md:hidden flex-wrap items-center justify-center gap-3 w-full mx-auto">
-                        <a href="#work" class="mobile-pill-btn relative z-50 pointer-events-auto group flex items-center justify-center h-[44px] px-[24px] rounded-full border border-white/10 bg-transparent">
+                        <a href="/ourwork" class="mobile-pill-btn relative z-50 pointer-events-auto group flex items-center justify-center h-[44px] px-[24px] rounded-full border border-white/10 bg-transparent">
                             <span class="relative z-10 text-white/80 font-semibold text-[14px] leading-none pt-[1px]">Our work</span>
                         </a>
-                        <a href="#book-a-call" class="mobile-pill-btn relative z-50 pointer-events-auto group flex items-center justify-center h-[44px] px-[24px] rounded-full border border-white/10 bg-transparent">
+                        <a href="/book-a-call" class="mobile-pill-btn relative z-50 pointer-events-auto group flex items-center justify-center h-[44px] px-[24px] rounded-full border border-white/10 bg-transparent">
                             <span class="relative z-10 text-white/80 font-semibold text-[14px] leading-none pt-[1px]">Book a call</span>
                         </a>
                     </div>
 
                     <!-- Desktop & Tablet Buttons (>= 768px, 100% Exact Gemini 4 Original Baseline) -->
                     <div class="hero-fade-up mt-7 md:mt-10 hidden md:flex flex-wrap items-center justify-center gap-4 sm:gap-8 w-full mx-auto">
-                        <a href="#work" class="relative z-50 pointer-events-auto group flex items-center justify-center h-[48px] px-[32px] rounded-full border border-white/10 bg-transparent transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white hover:border-white">
+                        <a href="/ourwork" class="relative z-50 pointer-events-auto group flex items-center justify-center h-[48px] px-[32px] rounded-full border border-white/10 bg-transparent transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white hover:border-white">
                             <span class="relative z-10 text-white/80 group-hover:text-black font-semibold text-[15px] leading-none pt-[1px] transition-colors duration-500">Our work</span>
                         </a>
-                        <a href="#book-a-call" id="hero-book-button" class="relative z-50 pointer-events-auto group flex items-center p-1.5 pr-[20px] rounded-full border border-white/10 bg-[#06090F] shadow-lg overflow-hidden transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_15px_rgba(0,104,255,0.3)]">
+                        <a href="/book-a-call" id="hero-book-button" class="relative z-50 pointer-events-auto group flex items-center p-1.5 pr-[20px] rounded-full border border-white/10 bg-[#06090F] shadow-lg overflow-hidden transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_15px_rgba(0,104,255,0.3)]">
                             <!-- Expanding Background Circle -->
                             <div class="absolute left-1.5 top-1.5 bottom-1.5 w-[38px] bg-[#0068FF] rounded-full group-hover:w-[calc(100%-12px)] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] z-0"></div>
                             
                             <!-- Arrow Container -->
                             <div class="relative z-10 w-[38px] h-[38px] flex items-center justify-center shrink-0 overflow-hidden rounded-full">
-                                <i data-lucide="arrow-right" class="absolute w-[20px] h-[20px] text-white transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[200%]"></i>
-                                <i data-lucide="arrow-right" class="absolute w-[20px] h-[20px] text-white transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] -translate-x-[200%] group-hover:translate-x-0"></i>
+                                <svg class="absolute w-[20px] h-[20px] text-white transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[200%]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                <svg class="absolute w-[20px] h-[20px] text-white transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] -translate-x-[200%] group-hover:translate-x-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                             </div>
                             
                             <!-- Text Container -->
@@ -416,7 +390,7 @@ iframe {
                             <div class="absolute inset-0 rounded-[36px] bg-gradient-to-b from-white/10 to-transparent opacity-0 group-hover/frame:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                             
                             <div class="relative w-full aspect-video rounded-[24px] overflow-hidden bg-black" style="background: #000 url('assets/images/Agency Assets/vsl-poster.webp') center center / cover no-repeat;">
-                                <iframe src="https://player.vimeo.com/video/1236443135?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1&transparent=1" loading="eager" fetchpriority="high" class="absolute inset-0 w-full h-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                                <iframe src="https://player.vimeo.com/video/1246592679?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1&transparent=1" loading="eager" fetchpriority="high" class="absolute inset-0 w-full h-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                             </div>
   
                         </div>
@@ -465,72 +439,72 @@ iframe {
         </div>
                                       <div class="grid md:grid-cols-2 gap-6 mb-12" id="work-grid">
               <!-- Work Item 1: Live Tourney -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236158889?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1236158889?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Live Tourney</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Product Demo</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">We made a 50-second product demo for a golf tournament management platform that helps organizers manage players, pairings, QR-code scoring, and live leaderboards.</p>
                   </div>
               </div>
               <!-- Work Item 2: Capacity -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236158887?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1236158887?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Capacity</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Explainer Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">We made a 40-second explainer for an AI tool that turns a prompt into a website, landing page, or SaaS product. One of our best videos.</p>
                   </div>
               </div>
               <!-- Work Item 3: Brainwind AI -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236158888?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1236158888?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Brainwind AI</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Ad Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">Made a short 18-second ad for an AI copywriting tool.</p>
                   </div>
               </div>
-              <!-- Work Item 4: Operartis -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <!-- Work Item 4: Artizent -->
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236159156?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1245052864?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
-                      <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Operartis</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Ad Video</span></h3>
-                      <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">A short 15-second ad made for paid advertising for an AI tool that automates transaction reconciliation, reducing manual matching and helping finance teams complete workflows more efficiently each day.</p>
+                      <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Artizent</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Explainer Video</span></h3>
+                      <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">We made an explainer for an enterprise AI platform that connects software, data, AI agents, and cloud into one governed system. One of our best videos.</p>
                   </div>
               </div>
               <!-- Work Item 5: Skydo -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236159235?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1236159235?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Skydo</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Explainer Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">A 35-second explainer for a cross-border payments platform.</p>
                   </div>
               </div>
               <!-- Work Item 6: Orbit Motions -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236159230?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1236159230?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Orbit Motions</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Showreel</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">A 40-second showreel showcasing how we turn complex SaaS products, real customer pain points, and product workflows into clear stories through motion.</p>
@@ -541,99 +515,111 @@ iframe {
           <!-- Additional Hidden Work Items -->
           <div class="grid md:grid-cols-2 gap-6 mb-12 hidden" id="more-work">
                              <!-- Work Item 7: Memvid -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236158987?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236158987?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Memvid</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Launch Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">This was our 1st video for Memvid, launching its portable AI memory layer that replaces complex RAG infrastructure with a single file, giving AI agents persistent memory while reducing infrastructure costs.</p>
                   </div>
               </div>
               <!-- Work Item 8: Nubra -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236159119?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236159119?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Nubra</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Launch Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">This was our 1st video for Nubra, launching its new Scalper Terminal with custom layouts, live P&L tracking, real-time market insights, and rapid order execution.</p>
                   </div>
               </div>
               <!-- Work Item 9: Nubra -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236159116?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236159116?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Nubra</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Product Demo</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">This was our 2nd video for Nubra, demonstrating how traders build options baskets, analyze payoff charts, track strategy-level P&L, and trade directly through its native product UI.</p>
                   </div>
               </div>
               <!-- Work Item 10: Teal HQ -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236159258?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236159258?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Teal HQ</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Ad Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">A short 20-second ad made for paid advertising, using visuals and music instead of voiceover to promote an AI resume builder and job application tracker.</p>
                   </div>
               </div>
               <!-- Work Item 11: Memvid -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236158744?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236158744?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Memvid</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Product Demo</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">This was our 2nd video for Memvid, demonstrating how developers can create a persistent memory file, add data, and search by meaning, keywords, tags, and time, all without cloud dependencies.</p>
                   </div>
               </div>
               <!-- Work Item 12: Worth -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236159301?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236159301?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Worth</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Platform Intro Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">We made a 15-second video introducing a financial platform focused on improving merchant onboarding, revenue generation, compliance, and risk management for financial institutions.</p>
                   </div>
               </div>
               <!-- Work Item 13: Save -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236158942?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236158942?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Save</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Explainer Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">We made an explainer for Save Technologies, showcasing how its savings solution combines FDIC-protected bank deposits with market-linked investment potential.</p>
                   </div>
               </div>
               <!-- Work Item 14: Memvid -->
-              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible" style="transform-style: preserve-3d; will-change: transform;">
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
-                    <div class="relative z-20" style="transform-style: preserve-3d;">
+                    <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236159006?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236159006?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Memvid</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Explainer Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">This was our 3rd video for Memvid, showcasing how its portable AI memory powers real world applications, from coding assistants and enterprise knowledge tools to customer support, offline diagnostics, and legal AI.</p>
+                  </div>
+              </div>
+              <!-- Work Item 15: Operartis -->
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
+                    <!-- Premium Black Background with Internal Corner Glows -->
+                    <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
+                    <div class="relative z-20">
+                      <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
+                          <iframe data-src="https://player.vimeo.com/video/1236159156?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                      </div>
+                      <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Operartis</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Ad Video</span></h3>
+                      <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">A short 15-second ad made for paid advertising for an AI tool that automates transaction reconciliation, reducing manual matching and helping finance teams complete workflows more efficiently each day.</p>
                   </div>
               </div>
           </div>
@@ -664,7 +650,7 @@ iframe {
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 items-start xl:items-stretch gap-4 xl:gap-6 mt-12 xl:mt-20 max-w-[1920px] mx-auto w-full text-left">
             
                         <!-- Card 1 (Active) -->
-            <div class="metric-card metrics-fade-up card-3d relative group p-6 lg:p-6 xl:p-8 2xl:p-10 rounded-[24px] xl:rounded-[32px] border border-white/5 overflow-hidden flex flex-col justify-between h-auto xl:h-full min-h-[280px] xl:min-h-[350px] 2xl:min-h-[380px] cursor-pointer xl:cursor-default" data-expanded="false" style="transform-style: preserve-3d; will-change: transform;">
+            <div class="metric-card metrics-fade-up card-3d relative group p-6 lg:p-6 xl:p-8 2xl:p-10 rounded-[24px] xl:rounded-[32px] border border-white/5 overflow-hidden flex flex-col justify-between h-auto xl:h-full min-h-[280px] xl:min-h-[350px] 2xl:min-h-[380px] cursor-pointer xl:cursor-default" data-expanded="false">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#0b0f1a] to-[#082245] z-0 pointer-events-none"></div>
                 <div class="absolute inset-0 bg-gradient-to-br from-[#04050D] to-[#0068FF] z-10 transition-opacity duration-700 opacity-0 group-hover:opacity-100 pointer-events-none"></div>
                 <div class="relative z-20 flex-1 flex flex-col justify-between h-full">
@@ -693,7 +679,7 @@ iframe {
             </div>
 
             <!-- Card 2 -->
-            <div class="metric-card metrics-fade-up card-3d relative group p-6 lg:p-6 xl:p-8 2xl:p-10 rounded-[24px] xl:rounded-[32px] border border-white/5 overflow-hidden flex flex-col justify-between h-auto xl:h-full min-h-[280px] xl:min-h-[350px] 2xl:min-h-[380px] cursor-pointer xl:cursor-default" data-expanded="false" style="transform-style: preserve-3d; will-change: transform;">
+            <div class="metric-card metrics-fade-up card-3d relative group p-6 lg:p-6 xl:p-8 2xl:p-10 rounded-[24px] xl:rounded-[32px] border border-white/5 overflow-hidden flex flex-col justify-between h-auto xl:h-full min-h-[280px] xl:min-h-[350px] 2xl:min-h-[380px] cursor-pointer xl:cursor-default" data-expanded="false">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#0b0f1a] to-[#082245] z-0 pointer-events-none"></div>
                 <div class="absolute inset-0 bg-gradient-to-br from-[#04050D] to-[#0068FF] z-10 transition-opacity duration-700 opacity-0 group-hover:opacity-100 pointer-events-none"></div>
                 <div class="relative z-20 flex-1 flex flex-col justify-between h-full">
@@ -722,7 +708,7 @@ iframe {
             </div>
 
             <!-- Card 3 -->
-            <div class="metric-card metrics-fade-up card-3d relative group p-6 lg:p-6 xl:p-8 2xl:p-10 rounded-[24px] xl:rounded-[32px] border border-white/5 overflow-hidden flex flex-col justify-between h-auto xl:h-full min-h-[280px] xl:min-h-[350px] 2xl:min-h-[380px] cursor-pointer xl:cursor-default" data-expanded="false" style="transform-style: preserve-3d; will-change: transform;">
+            <div class="metric-card metrics-fade-up card-3d relative group p-6 lg:p-6 xl:p-8 2xl:p-10 rounded-[24px] xl:rounded-[32px] border border-white/5 overflow-hidden flex flex-col justify-between h-auto xl:h-full min-h-[280px] xl:min-h-[350px] 2xl:min-h-[380px] cursor-pointer xl:cursor-default" data-expanded="false">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#0b0f1a] to-[#082245] z-0 pointer-events-none"></div>
                 <div class="absolute inset-0 bg-gradient-to-br from-[#04050D] to-[#0068FF] z-10 transition-opacity duration-700 opacity-0 group-hover:opacity-100 pointer-events-none"></div>
                 <div class="relative z-20 flex-1 flex flex-col justify-between h-full">
@@ -751,7 +737,7 @@ iframe {
             </div>
 
             <!-- Card 4 -->
-            <div class="metric-card metrics-fade-up card-3d relative group p-6 lg:p-6 xl:p-8 2xl:p-10 rounded-[24px] xl:rounded-[32px] border border-white/5 overflow-hidden flex flex-col justify-between h-auto xl:h-full min-h-[280px] xl:min-h-[350px] 2xl:min-h-[380px] cursor-pointer xl:cursor-default" data-expanded="false" style="transform-style: preserve-3d; will-change: transform;">
+            <div class="metric-card metrics-fade-up card-3d relative group p-6 lg:p-6 xl:p-8 2xl:p-10 rounded-[24px] xl:rounded-[32px] border border-white/5 overflow-hidden flex flex-col justify-between h-auto xl:h-full min-h-[280px] xl:min-h-[350px] 2xl:min-h-[380px] cursor-pointer xl:cursor-default" data-expanded="false">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#0b0f1a] to-[#082245] z-0 pointer-events-none"></div>
                 <div class="absolute inset-0 bg-gradient-to-br from-[#04050D] to-[#0068FF] z-10 transition-opacity duration-700 opacity-0 group-hover:opacity-100 pointer-events-none"></div>
                 <div class="relative z-20 flex-1 flex flex-col justify-between h-full">
@@ -1650,7 +1636,7 @@ iframe {
             </div>
 
             <!-- Chitransh Singh Tomar Card -->
-            <div class="book-call-fade-up card-3d group border border-white/5 rounded-[22px] xl:rounded-[28px] mt-7 xl:mt-[40px] w-full relative overflow-hidden" style="transform-style: preserve-3d; will-change: transform;">
+            <div class="book-call-fade-up card-3d group border border-white/5 rounded-[22px] xl:rounded-[28px] mt-7 xl:mt-[40px] w-full relative overflow-hidden">
                   <div class="absolute inset-0 bg-gradient-to-br from-[#0b0f1a] to-[#082245] z-0"></div>
                   <div class="absolute inset-0 bg-gradient-to-br from-[#04050D] to-[#0068FF] z-10 transition-opacity duration-700 opacity-0 group-hover:opacity-100"></div>
                   <div class="relative z-20 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 xl:gap-[32px] w-full h-full p-5 sm:p-6 xl:px-[38px] xl:py-[28px]">
@@ -1729,20 +1715,7 @@ iframe {
             <div class="w-full min-h-[580px] lg:min-h-[640px] xl:min-h-[740px] 2xl:min-h-[814px] bg-[#080808] border border-white/[0.06] rounded-[22px] xl:rounded-[27px] overflow-hidden relative book-call-fade-up shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col">
                 <!-- Cal inline embed code begins -->
                 <div style="width:100%;height:100%;min-height:580px;overflow:auto" id="my-cal-inline-30min"></div>
-                <script type="text/javascript">
-                  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-                  Cal("init", "30min", {origin:"https://app.cal.com"});
-                  Cal.config = Cal.config || {};
-                  Cal.config.forwardQueryParams = true;
-
-                  Cal.ns["30min"]("inline", {
-                    elementOrSelector:"#my-cal-inline-30min",
-                    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"dark"},
-                    calLink: "chitransh-tomar/30min",
-                  });
-
-                  Cal.ns["30min"]("ui", {"theme":"dark","hideEventTypeDetails":false,"layout":"month_view"});
-                </script>
+                <script src="code/cal-lazy.js" defer></script>
                 <!-- Cal inline embed code ends -->
             </div>
         </div>
@@ -1759,7 +1732,7 @@ iframe {
                   <!-- Brand (Left) -->
                   <div class="footer-brand flex flex-col gap-3 w-full sm:w-auto pb-8 sm:pb-0 border-b border-white/[0.08] sm:border-none">
                     <!-- Logo -->
-                    <a href="index.html" class="flex items-center gap-2.5 w-fit group">
+                    <a href="/" class="flex items-center gap-2.5 w-fit group">
                         <img decoding="async" src="assets/images/Agency Assets/logo.webp" alt="Orbit Motions Logo" width="34" height="34" class="w-[34px] h-[34px] object-contain group-hover:scale-110 transition-transform duration-500" />
                         <span class="font-inter font-medium text-[24px] xl:text-[27px] tracking-tight text-white">Orbit Motions</span>
                     </a>
@@ -1773,10 +1746,10 @@ iframe {
                     <div class="flex flex-col gap-5 xl:gap-6 w-auto shrink-0">
                         <h4 class="text-[#8a8f98] text-[15.5px] xl:text-[16.8px] font-medium">Explore</h4>
                         <nav class="flex flex-col gap-3.5 xl:gap-4">
-                            <a href="index.html" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Home</a>
-                            <a href="index.html#work" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit whitespace-nowrap">Our Work</a>
-                            <a href="services.html" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Services</a>
-                            <a href="why-us.html" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Why Us?</a>
+                            <a href="/" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Home</a>
+                            <a href="/ourwork" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit whitespace-nowrap">Our Work</a>
+                            <a href="/services" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Services</a>
+                            <a href="/why-us" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Why Us?</a>
                         </nav>
                     </div>
 
@@ -1806,13 +1779,10 @@ iframe {
     </footer>
 
       <!-- Production ready -->
-    <script>
-        lucide.createIcons();
-    </script>
-
-        <!-- GSAP & ScrollTrigger -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="code/clean-routing.js"></script>
     
     
     
@@ -1830,8 +1800,30 @@ iframe {
                     syncInterval: 50,
                     ignoreMobileResize: true
                 });
-          // Ensure hero background video starts playing immediately and fades in gracefully
+          // Ensure hero background video starts playing immediately and hides video layer when paused (prevents iOS Low-Power-Mode play button overlay)
           const heroBg = document.getElementById('hero-bg');
+          const heroBgWrapper = document.getElementById('hero-bg-wrapper');
+          const heroBgPoster = document.getElementById('hero-bg-poster');
+          const setHeroVideoPlaying = (isPlaying) => {
+              if (!heroBgWrapper) return;
+              heroBgWrapper.classList.toggle('video-playing', Boolean(isPlaying));
+          };
+          const attemptHeroPlay = () => {
+              if (!heroBg) return;
+              if (!heroBg.paused && heroBg.readyState >= 2) {
+                  setHeroVideoPlaying(true);
+                  return;
+              }
+              const p = heroBg.play();
+              if (p && typeof p.then === 'function') {
+                  p.then(() => {
+                      if (!heroBg.paused) setHeroVideoPlaying(true);
+                  }).catch(() => {
+                      setHeroVideoPlaying(false);
+                  });
+              }
+          };
+
           let heroFadedIn = false;
           const animateHeroFadeIn = () => {
               if (heroFadedIn) return;
@@ -1840,27 +1832,24 @@ iframe {
               if (typeof alignMobileHero === 'function') alignMobileHero();
 
               // Black hole video wrapper fades in synchronously
-              gsap.fromTo('#hero-bg-wrapper', 
-                  { opacity: 0 }, 
-                  { 
-                      opacity: 1, 
-                      duration: 0.9, 
-                      delay: 0.05, 
-                      force3D: true, 
-                      ease: 'power2.out' 
-                  }
-              );
-              const heroBgVideo = document.getElementById('hero-bg');
-              if (heroBgVideo) {
-                  heroBgVideo.style.opacity = '1';
-                  if (heroBgVideo.paused) heroBgVideo.play().catch(() => {});
+              gsap.to("#hero-bg-wrapper", { opacity: 1, duration: 0.4, force3D: true });
+              if (heroBgPoster) heroBgPoster.style.opacity = '1';
+              if (heroBg) {
+                  heroBg.style.opacity = '1';
+                  attemptHeroPlay();
               }
           };
 
           if (heroBg) {
+              if (!heroBg.paused && heroBg.readyState >= 2) {
+                  setHeroVideoPlaying(true);
+              }
+              heroBg.addEventListener('playing', () => setHeroVideoPlaying(true));
+              heroBg.addEventListener('pause', () => setHeroVideoPlaying(false));
+
               const triggerFadeInWhenReady = () => {
                   animateHeroFadeIn();
-                  if (heroBg.paused) heroBg.play().catch(() => {});
+                  attemptHeroPlay();
               };
 
               if (heroBg.readyState >= 2) {
@@ -1872,16 +1861,17 @@ iframe {
                   // Graceful fallback matching Gemini 4
                   setTimeout(triggerFadeInWhenReady, 80);
               }
+
+              // Retry on first user gesture in case iOS Low Power Mode blocked initial autoplay
+              const wakeHeroVideo = () => {
+                  if (heroBg.paused) attemptHeroPlay();
+              };
+              window.addEventListener('touchstart', wakeHeroVideo, { passive: true, once: true });
+              window.addEventListener('pointerdown', wakeHeroVideo, { passive: true, once: true });
           } else {
               animateHeroFadeIn();
           }
-          // --- HERO LOAD ANIMATION ---
-        gsap.utils.toArray(".hero-fade-up").forEach((el, i) => {
-            gsap.fromTo(el, 
-                { opacity: 0, y: 35, autoAlpha: 0 }, 
-                { opacity: 1, y: 0, autoAlpha: 1, duration: 1.15, delay: 0.12 * i + 0.08, force3D: true, rotationZ: 0.01, ease: "power3.out" }
-            );
-        });
+          // Hero entrance handled immediately via GPU CSS @keyframes omHeroUp
 
                 
                 const scrollDistance = "1200vh"; // Creates the perfect 5-7 scroll track
@@ -1893,19 +1883,28 @@ iframe {
         if(viewMoreBtn && moreWorkGrid && viewLessBtn) {
             viewMoreBtn.addEventListener('click', () => {
                 moreWorkGrid.classList.remove('hidden');
+                moreWorkGrid.querySelectorAll('iframe[data-src]').forEach(ifr => {
+                    ifr.src = ifr.dataset.src;
+                    ifr.removeAttribute('data-src');
+                });
+                if (window.__omInitVimeoControllers) window.__omInitVimeoControllers();
                 viewMoreBtn.style.display = 'none';
                 viewLessBtn.style.display = 'inline-flex';
                 // Crucial: Recalculate physics because we just changed document height and revealed unmeasured elements!
                 setTimeout(() => ScrollTrigger.refresh(), 50);
                 
-                // Animate the hidden 6 cards perfectly in sequence when revealed
-                gsap.to('#more-work .fade-up-card', {
-                    y: 0,
-                    opacity: 1,
-                    duration: 1.5,
-                    stagger: 0.25,
-                    force3D: true, rotationZ: 0.01, ease: "expo.out"
-                });
+                // Animate the hidden cards perfectly in sequence when revealed
+                gsap.fromTo('#more-work .fade-up-card',
+                    { y: 80, opacity: 0, autoAlpha: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        autoAlpha: 1,
+                        duration: 1.4,
+                        stagger: 0.2,
+                        force3D: true, rotationZ: 0.01, ease: "expo.out"
+                    }
+                );
             });
             viewLessBtn.addEventListener('click', () => {
                 moreWorkGrid.classList.add('hidden');
@@ -1916,135 +1915,10 @@ iframe {
                 setTimeout(() => ScrollTrigger.refresh(), 500); // 500ms allows smooth scroll to finish
                 
                 // Reset their physics so they can be animated again if view more is clicked
-                gsap.set('#more-work .fade-up-card', { y: 96, opacity: 0 });
+                gsap.set('#more-work .fade-up-card', { y: 80, opacity: 0, autoAlpha: 0 });
             });
         }
 
-        // ==========================================================================
-        // 120 FPS Fluid Smooth 3D Card Physics Engine (LERP Damping + Zero Iframe Lag)
-        // ==========================================================================
-        (function initFluid3DCardEngine() {
-            const isDesktop = () => window.innerWidth >= 1024 && (!window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches);
-            const cards = document.querySelectorAll('.card-3d');
-            if (!cards.length) return;
-
-            cards.forEach(card => {
-                let rafId = null;
-                let isHovered = false;
-                let bounds = null;
-
-                // Physics state
-                let targetX = 0;
-                let targetY = 0;
-                let currentX = 0;
-                let currentY = 0;
-                let targetScale = 1;
-                let currentScale = 1;
-
-                const isMetric = card.classList.contains('metrics-fade-up');
-                const maxTilt = isMetric ? 6.0 : 3.8;
-                const maxScale = 1.015;
-                const lerpFactor = 0.12; // 120 FPS silky physical inertia
-
-                function updateBounds() {
-                    const r = card.getBoundingClientRect();
-                    bounds = {
-                        left: r.left + window.scrollX,
-                        top: r.top + window.scrollY,
-                        width: r.width,
-                        height: r.height
-                    };
-                }
-
-                function renderPhysics() {
-                    currentX += (targetX - currentX) * lerpFactor;
-                    currentY += (targetY - currentY) * lerpFactor;
-                    currentScale += (targetScale - currentScale) * lerpFactor;
-
-                    const rotX = (-currentY * maxTilt).toFixed(3);
-                    const rotY = (currentX * maxTilt).toFixed(3);
-                    const scale = currentScale.toFixed(4);
-
-                    card.style.transform = 'perspective(1000px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) scale3d(' + scale + ', ' + scale + ', ' + scale + ')';
-
-                    const diff = Math.abs(targetX - currentX) + Math.abs(targetY - currentY) + Math.abs(targetScale - currentScale);
-                    if (isHovered || diff > 0.0005) {
-                        rafId = requestAnimationFrame(renderPhysics);
-                    } else {
-                        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-                        card.style.willChange = 'auto';
-                        rafId = null;
-                    }
-                }
-
-                card.addEventListener('mouseenter', e => {
-                    if (!isDesktop()) return;
-                    if (card.dataset && card.dataset.expanded === 'true') return;
-                    isHovered = true;
-                    targetScale = maxScale;
-                    card.style.transition = 'none';
-                    card.style.willChange = 'transform';
-                    updateBounds();
-
-                    if (bounds && bounds.width > 0) {
-                        const mouseX = e.pageX - bounds.left;
-                        const mouseY = e.pageY - bounds.top;
-                        targetX = Math.max(-1, Math.min(1, (mouseX / bounds.width - 0.5) * 2));
-                        targetY = Math.max(-1, Math.min(1, (mouseY / bounds.height - 0.5) * 2));
-                        card.style.setProperty('--mouse-x', mouseX + 'px');
-                        card.style.setProperty('--mouse-y', mouseY + 'px');
-                    }
-
-                    if (!rafId) {
-                        rafId = requestAnimationFrame(renderPhysics);
-                    }
-                });
-
-                card.addEventListener('mousemove', e => {
-                    if (!isDesktop()) return;
-                    if (card.dataset && card.dataset.expanded === 'true') return;
-                    if (!bounds) updateBounds();
-
-                    const mouseX = e.pageX - bounds.left;
-                    const mouseY = e.pageY - bounds.top;
-                    targetX = Math.max(-1, Math.min(1, (mouseX / bounds.width - 0.5) * 2));
-                    targetY = Math.max(-1, Math.min(1, (mouseY / bounds.height - 0.5) * 2));
-
-                    card.style.setProperty('--mouse-x', mouseX + 'px');
-                    card.style.setProperty('--mouse-y', mouseY + 'px');
-
-                    if (!rafId) {
-                        rafId = requestAnimationFrame(renderPhysics);
-                    }
-                });
-
-                card.addEventListener('mouseleave', () => {
-                    if (!isDesktop()) return;
-                    isHovered = false;
-                    targetX = 0;
-                    targetY = 0;
-                    targetScale = 1;
-                    bounds = null;
-                    if (!rafId) {
-                        rafId = requestAnimationFrame(renderPhysics);
-                    }
-                });
-            });
-
-            function resetMobileTransforms() {
-                if (!isDesktop()) {
-                    cards.forEach(card => {
-                        if (card.style.transform && (card.style.transform.includes('perspective') || card.style.transform.includes('rotateX'))) {
-                            card.style.transform = '';
-                        }
-                        card.style.transition = 'none';
-                        card.style.willChange = 'auto';
-                    });
-                }
-            }
-            window.addEventListener('resize', resetMobileTransforms, { passive: true });
-            resetMobileTransforms();
-        })();
 
                 // Universal Mobile Hero Padding & VSL Alignment (Portrait + Landscape)
                 function alignMobileHero() {
@@ -2053,7 +1927,9 @@ iframe {
 
                     if (!isMobile) {
                         const heroBg = document.getElementById('hero-bg');
+                        const heroBgPoster = document.getElementById('hero-bg-poster');
                         if (heroBg) { heroBg.style.transform = ''; heroBg.style.left = ''; }
+                        if (heroBgPoster) { heroBgPoster.style.transform = ''; heroBgPoster.style.left = ''; }
                         const vslSection = document.getElementById('vsl-section');
                         if (vslSection && !vslSection.closest('.pin-spacer') && vslSection.style.marginTop) {
                             vslSection.style.marginTop = '';
@@ -2064,6 +1940,7 @@ iframe {
                     const heroSection = document.getElementById('hero-section');
                     const mobileButtons = document.getElementById('mobile-hero-buttons');
                     const heroBg = document.getElementById('hero-bg');
+                    const heroBgPoster = document.getElementById('hero-bg-poster');
                     const vslSection = document.getElementById('vsl-section');
 
                     if (!heroSection || !mobileButtons || !heroBg || !vslSection) return;
@@ -2079,8 +1956,13 @@ iframe {
                         const UNIVERSAL_GAP = 56;
                         const targetApex = btnBottom + UNIVERSAL_GAP;
                         const requiredTranslateY = targetApex - (baseH / 2) + (0.06 * videoHeight);
+                        const landscapeTransform = 'translate(-50%, ' + Math.round(requiredTranslateY) + 'px) rotate(0.5deg)';
                         heroBg.style.left = '50%';
-                        heroBg.style.transform = 'translate(-50%, ' + Math.round(requiredTranslateY) + 'px) rotate(0.5deg)';
+                        heroBg.style.transform = landscapeTransform;
+                        if (heroBgPoster) {
+                            heroBgPoster.style.left = '50%';
+                            heroBgPoster.style.transform = landscapeTransform;
+                        }
 
                         // Align VSL top to touch the middle horizontal equator line of the black hole video
                         const currentMidLine = targetApex + (0.075 * videoHeight);
@@ -2108,8 +1990,13 @@ iframe {
 
                     const targetApex = btnBottom + UNIVERSAL_GAP;
                     const requiredTranslateY = targetApex - (baseH / 2) + (0.06 * videoHeight);
+                    const portraitTransform = 'translateY(' + Math.round(requiredTranslateY) + 'px) rotate(0.5deg)';
                     heroBg.style.left = '';
-                    heroBg.style.transform = 'translateY(' + Math.round(requiredTranslateY) + 'px) rotate(0.5deg)';
+                    heroBg.style.transform = portraitTransform;
+                    if (heroBgPoster) {
+                        heroBgPoster.style.left = '';
+                        heroBgPoster.style.transform = portraitTransform;
+                    }
 
                     const vslOffsetFromMidLine = (540 - 64) - (baseApex + (0.14 * baseVideoHeight));
                     const currentMidLine = targetApex + (0.14 * videoHeight);
@@ -2134,8 +2021,10 @@ iframe {
                     // Desktop & Tablet Landscape (min-width: 768px): Cinematic Gemini 4 pinned scrubbing sequence
                     "(min-width: 768px) and (min-height: 501px)": function() {
                         const heroBgClean = document.getElementById('hero-bg');
+                        const heroBgPosterClean = document.getElementById('hero-bg-poster');
                         // vslSection margin managed by pin spacer on desktop
                         if (heroBgClean) heroBgClean.style.transform = '';
+                        if (heroBgPosterClean) heroBgPosterClean.style.transform = '';
                         // 1. Pin the background
                         ScrollTrigger.create({
                             trigger: "body",
@@ -2209,7 +2098,7 @@ iframe {
                         );
 
                         // 5. Hero elements blur and fade out cleanly as VSL arrives, and ALWAYS restore to full opacity when scrolling back up
-                        tl.fromTo('#hero-bg', 
+                        tl.fromTo(['#hero-bg', '#hero-bg-poster'], 
                             { filter: "blur(0px)", opacity: 1 },
                             { filter: "blur(15px)", opacity: 0, ease: "none", duration: 0.8 }, 
                             0
@@ -2225,11 +2114,13 @@ iframe {
                             gsap.set(["#vsl-wrapper", "#vsl-scaler", "#hero-content"], {
                                 clearProps: "all"
                             });
-                            const bg = document.getElementById('hero-bg');
-                            if (bg) {
-                                bg.style.filter = '';
-                                bg.style.opacity = '1';
-                            }
+                            ['#hero-bg', '#hero-bg-poster'].forEach(sel => {
+                                const el = document.querySelector(sel);
+                                if (el) {
+                                    el.style.filter = '';
+                                    el.style.opacity = '1';
+                                }
+                            });
                         };
                     },
 
@@ -2249,27 +2140,39 @@ iframe {
                             }
                         });
 
-                        gsap.set(["#vsl-wrapper", "#vsl-scaler", "#hero-bg", "#hero-content"], {
+                        gsap.set(["#vsl-wrapper", "#vsl-scaler", "#hero-bg", "#hero-bg-poster", "#hero-content"], {
                             clearProps: "all"
                         });
                         alignMobileHero();
                     }
                 });
 
-                                // Sequential staggered animation for Our Work (normal scroll when not landed on hash)
-                if (window.location.hash !== "#work") {
-                    gsap.to('#work-grid .fade-up-card', {
-                        scrollTrigger: {
-                            trigger: "#work-grid",
-                            start: "top 75%",
-                            once: true
-                        },
-                        y: 0,
-                        opacity: 1,
-                        duration: 1.5,
-                        stagger: 0.25, 
-                        force3D: true, rotationZ: 0.01, ease: "expo.out"
-                    });
+                // Animate hero text & VSL strictly once AFTER ScrollTrigger pins have stabilized DOM
+                gsap.utils.toArray(".hero-fade-up").forEach((el, i) => {
+                    gsap.fromTo(el,
+                        { opacity: 0, y: 28, autoAlpha: 0 },
+                        { opacity: 1, y: 0, autoAlpha: 1, duration: 0.9, delay: 0.08 * i + 0.04, force3D: true, rotationZ: 0.01, ease: "power3.out" }
+                    );
+                });
+
+                                // Sequential staggered animation for Our Work (normal scroll when not landed directly on /ourwork)
+                if (!window.__omIsWorkEntry) {
+                    gsap.fromTo('#work-grid .fade-up-card',
+                        { y: 80, opacity: 0, autoAlpha: 0 },
+                        {
+                            scrollTrigger: {
+                                trigger: "#work-grid",
+                                start: "top 78%",
+                                once: true
+                            },
+                            y: 0,
+                            opacity: 1,
+                            autoAlpha: 1,
+                            duration: 1.4,
+                            stagger: 0.22, 
+                            force3D: true, rotationZ: 0.01, ease: "expo.out"
+                        }
+                    );
 
                     gsap.fromTo('.fade-up-element', { y: 35, opacity: 0, autoAlpha: 0 }, {
                         scrollTrigger: {
@@ -2614,13 +2517,14 @@ iframe {
 
                 // --- PAGE LOAD TRANSITION ---
         let hasRouted = false;
+        const initialTarget = window.__omTargetSelector || null;
         const revealPage = () => {
             if (!hasRouted) {
                 hasRouted = true;
-                if (window.location.hash && window.location.hash !== "#") {
-                    const target = document.querySelector(window.location.hash);
+                if (initialTarget) {
+                    const target = document.querySelector(initialTarget);
                     if (target) {
-                        if (window.location.hash === "#book-a-call") {
+                        if (initialTarget === "#book-a-call") {
                             setTimeout(() => {
                                 const offset = 220;
                                 const targetPos = target.getBoundingClientRect().top + window.scrollY - offset;
@@ -2637,37 +2541,37 @@ iframe {
                     document.body.style.opacity = "1";
                 });
 
-                // When arriving directly at #work from a subpage, trigger the entrance animation so user sees it
-                if (window.location.hash === "#work" && typeof gsap !== "undefined") {
+                // When arriving directly at /ourwork from a subpage, trigger the entrance animation so user sees it
+                if (initialTarget === "#work" && typeof gsap !== "undefined") {
                     setTimeout(() => {
                         gsap.fromTo('.fade-up-element', 
                             { y: 35, opacity: 0, autoAlpha: 0 }, 
                             { y: 0, opacity: 1, autoAlpha: 1, duration: 1.15, stagger: 0.12, ease: "power3.out" }
                         );
                         gsap.fromTo('#work-grid .fade-up-card', 
-                            { y: 60, opacity: 0 }, 
-                            { y: 0, opacity: 1, duration: 1.3, stagger: 0.2, ease: "expo.out" }
+                            { y: 60, opacity: 0, autoAlpha: 0 }, 
+                            { y: 0, opacity: 1, autoAlpha: 1, duration: 1.3, stagger: 0.2, force3D: true, rotationZ: 0.01, ease: "expo.out" }
                         );
                     }, 80);
                 }
             }
         };
 
-        if (!window.location.hash || window.location.hash === "#") {
+        if (!initialTarget) {
             requestAnimationFrame(() => {
                 document.body.style.transition = "opacity 0.35s ease";
                 document.body.style.opacity = "1";
             });
             hasRouted = true;
         } else {
-            // Instant positioning and reveal for hash navigation - zero blank screen lag
+            // Instant positioning and reveal for clean sub-route navigation - zero blank screen lag
             requestAnimationFrame(revealPage);
             setTimeout(revealPage, 80);
         }
 
             } else {
                 document.body.style.opacity = "1";
-                document.querySelectorAll('.hero-fade-in, #hero-bg-wrapper, .book-call-fade-up, .fade-up-element, .metrics-fade-up, .testimonial-fade-up, .faq-fade-up, .process-fade-up, .process-step, .fade-up-card').forEach(el => {
+                document.querySelectorAll('.hero-fade-in, .hero-fade-up, #hero-bg-wrapper, .book-call-fade-up, .fade-up-element, .metrics-fade-up, .testimonial-fade-up, .faq-fade-up, .process-fade-up, .process-step, .fade-up-card').forEach(el => {
                     el.style.opacity = "1";
                     el.style.visibility = "visible";
                     el.style.transform = "none";
@@ -2679,30 +2583,8 @@ iframe {
         });
     </script>
 
-<!-- Native Smooth Scroll Interceptor -->
+<!-- Book a call button reset -->
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll('a[href^="#"]:not([href="#"]), a[href="index.html#work"]').forEach(anchor => {
-        anchor.addEventListener("click", function (e) {
-            const rawHref = this.getAttribute("href");
-            if (rawHref === "#") return;
-            const targetId = rawHref.startsWith("index.html") ? rawHref.replace("index.html", "") : rawHref;
-            const target = document.querySelector(targetId);
-            if (target) {
-                e.preventDefault();
-                if (targetId === "#book-a-call") {
-                    const offset = 220;
-                    const targetPos = target.getBoundingClientRect().top + window.scrollY - offset;
-                    window.scrollTo({ top: targetPos, behavior: "smooth" });
-                } else {
-                    target.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
-                // Update URL without jumping
-                history.pushState(null, null, targetId);
-            }
-        });
-    });
-});
 // Book a call button - Anti-stuck touch & click animation reset
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll('a[href*="book-a-call"]').forEach(btn => {
@@ -2847,40 +2729,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 </script>
-<!-- Vimeo Official API + Auto-Pause Script -->
-<script src="https://player.vimeo.com/api/player.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const iframes = document.querySelectorAll('iframe[src*="player.vimeo.com"]');
-    const players = new Map();
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            const iframe = entry.target;
-            const player = players.get(iframe);
-            if (!player) return;
-
-            // Checks if the video is a silent autoplay loop
-            const isBackgroundLoop = iframe.src.includes("background=1") || iframe.src.includes("autoplay=1&muted=1");
-
-            if (entry.isIntersecting) {
-                // If it's a background loop, play it when visible on screen
-                if (isBackgroundLoop) {
-                    player.play().catch(() => {});
-                }
-            } else {
-                // Always pause ANY Vimeo video when the user scrolls past it
-                player.pause().catch(() => {});
-            }
-        });
-    }, { threshold: 0.2 }); // Triggers when less than 20% of the video is visible
-
-    iframes.forEach((iframe) => {
-        players.set(iframe, new Vimeo.Player(iframe));
-        observer.observe(iframe);
-    });
-});
-</script>
+<!-- Vimeo Official API + Auto-Pause + Mobile Controls -->
+<script src="https://player.vimeo.com/api/player.js" defer></script>
+<script src="code/mobile-video-controls.js" defer></script>
 <!-- Metric Cards Equal Height & Accordion Logic -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
