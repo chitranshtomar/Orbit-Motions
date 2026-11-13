@@ -8,6 +8,14 @@
   status = 301
   force = true
 
+# Fallback redirect for crawlers looking for root favicon
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/assets/images/Agency%20Assets/Profile%20picture.jpeg"
+  status = 301
+  force = true
+
+
 # Clean URLs (Zero .html, Zero #hashtags)
 [[redirects]]
   from = "/services"

@@ -216,4 +216,22 @@
             }
         }, { once: true });
     });
+
+    // Neutralize third-party Netlify badge injections
+    const killNlBadge = () => {
+        document.querySelectorAll("#nl-badge-frame, #nl-hud-frame, iframe[title*='Netlify']").forEach(el => el.remove());
+    };
+    if (typeof MutationObserver !== "undefined" && document.documentElement) {
+        new MutationObserver((mutations) => {
+            for (const m of mutations) {
+                for (const node of m.addedNodes) {
+                    if (node && (node.id === "nl-badge-frame" || node.id === "nl-hud-frame" || (node.tagName === "IFRAME" && (node.title || "").includes("Netlify")))) {
+                        node.remove();
+                    }
+                }
+            }
+        }).observe(document.documentElement, { childList: true, subtree: true });
+    }
+    window.addEventListener("DOMContentLoaded", killNlBadge);
+    window.addEventListener("load", killNlBadge);
 })();
