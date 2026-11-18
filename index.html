@@ -1,13 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J3LZJ2T969"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-J3LZJ2T969');
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Favicon & Icons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/Agency Assets/logo 2.png">
-    <link rel="shortcut icon" type="image/png" href="assets/images/Agency Assets/logo 2.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/Agency Assets/Profile picture.jpeg">
-    <link rel="icon" sizes="192x192" href="assets/images/Agency Assets/Profile picture.jpeg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="canonical" href="https://orbitmotions.com/">
 
     <!-- SEO Meta -->
@@ -95,7 +104,7 @@
     <link rel="dns-prefetch" href="https://f.vimeocdn.com">
     <link rel="dns-prefetch" href="https://i.vimeocdn.com">
     <link rel="preload" as="image" href="assets/images/Agency Assets/hero-bg-poster.webp">
-    <link rel="preload" as="image" href="assets/images/Agency Assets/vsl-poster.webp">
+    <link rel="preload" as="image" href="assets/images/Agency Assets/vsl-poster.webp" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="code/tailwind.css">
     <link rel="stylesheet" href="code/styles.css">    <style>
@@ -333,7 +342,7 @@ iframe {
           
           <section id="hero-section" class="relative min-h-[540px] sm:min-h-[600px] md:min-h-screen flex flex-col justify-start md:justify-center items-center text-center px-4 sm:px-6 overflow-x-clip overflow-y-visible md:overflow-hidden pt-[128px] sm:pt-28 md:pt-20 z-10">
               <div id="hero-bg-wrapper" class="absolute inset-0 w-full h-full pointer-events-none -z-20 flex items-center justify-center md:block overflow-visible md:overflow-hidden">
-                  <img id="hero-bg-poster" src="assets/images/Agency Assets/hero-bg-poster.webp" alt="" aria-hidden="true" decoding="sync" fetchpriority="high" class="pointer-events-none absolute w-[155vw] max-w-none h-auto md:inset-0 md:w-full md:h-full md:object-cover scale-100 sm:scale-[0.9] md:scale-[0.53] lg:scale-[0.65] rotate-[0.5deg] translate-y-[176px] sm:translate-y-[180px] md:translate-y-[13.4vh] lg:translate-y-[25vh] shrink-0" style="-webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%); mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%);">
+                  <img id="hero-bg-poster" src="assets/images/Agency Assets/hero-bg-poster.webp" alt="" aria-hidden="true" decoding="sync" class="pointer-events-none absolute w-[155vw] max-w-none h-auto md:inset-0 md:w-full md:h-full md:object-cover scale-100 sm:scale-[0.9] md:scale-[0.53] lg:scale-[0.65] rotate-[0.5deg] translate-y-[176px] sm:translate-y-[180px] md:translate-y-[13.4vh] lg:translate-y-[25vh] shrink-0" style="-webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%); mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%);">
                   <video id="hero-bg" class="w-[155vw] max-w-none h-auto md:absolute md:inset-0 md:w-full md:h-full md:object-cover scale-100 sm:scale-[0.9] md:scale-[0.53] lg:scale-[0.65] rotate-[0.5deg] translate-y-[176px] sm:translate-y-[180px] md:translate-y-[13.4vh] lg:translate-y-[25vh] shrink-0" autoplay loop muted playsinline webkit-playsinline="true" preload="metadata" poster="assets/images/Agency Assets/hero-bg-poster.webp" disablePictureInPicture disableRemotePlayback style="-webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%); mask-image: radial-gradient(ellipse 52% 48% at 50% 48%, black 28%, transparent 92%);">
                       <source src="assets/videos/Background video.mp4" type="video/mp4">
                   </video>
@@ -390,7 +399,7 @@ iframe {
                             <div class="absolute inset-0 rounded-[36px] bg-gradient-to-b from-white/10 to-transparent opacity-0 group-hover/frame:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                             
                             <div class="relative w-full aspect-video rounded-[24px] overflow-hidden bg-black" style="background: #000 url('assets/images/Agency Assets/vsl-poster.webp') center center / cover no-repeat;">
-                                <iframe src="https://player.vimeo.com/video/1246592679?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1&transparent=1" loading="eager" fetchpriority="high" class="absolute inset-0 w-full h-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                                <iframe src="https://player.vimeo.com/video/1246592679?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1&transparent=1" title="Orbit Motions SaaS Showreel &amp; VSL" loading="eager" class="absolute inset-0 w-full h-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                             </div>
   
                         </div>
@@ -444,7 +453,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236158889?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1236158889?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Live Tourney - Product Demo Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Live Tourney</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Product Demo</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">We made a 50-second product demo for a golf tournament management platform that helps organizers manage players, pairings, QR-code scoring, and live leaderboards.</p>
@@ -456,22 +465,22 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236158887?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1236158887?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Capacity - AI Website Builder Explainer Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Capacity</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Explainer Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">We made a 40-second explainer for an AI tool that turns a prompt into a website, landing page, or SaaS product. One of our best videos.</p>
                   </div>
               </div>
-              <!-- Work Item 3: Brainwind AI -->
+              <!-- Work Item 3: Causa Prima -->
               <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
                     <!-- Premium Black Background with Internal Corner Glows -->
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236158888?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1247333186?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Causa Prima - Ad Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
-                      <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Brainwind AI</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Ad Video</span></h3>
-                      <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">Made a short 18-second ad for an AI copywriting tool.</p>
+                      <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Causa Prima</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Ad Video</span></h3>
+                      <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">We made a 21-second ad for an AI-powered financial operations platform.</p>
                   </div>
               </div>
               <!-- Work Item 4: Artizent -->
@@ -480,7 +489,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1245052864?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1245052864?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Artizent - Enterprise AI Explainer Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Artizent</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Explainer Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">We made an explainer for an enterprise AI platform that connects software, data, AI agents, and cloud into one governed system. One of our best videos.</p>
@@ -492,7 +501,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236159235?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1236159235?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Skydo - Cross-Border Payments Explainer Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Skydo</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Explainer Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">A 35-second explainer for a cross-border payments platform.</p>
@@ -504,7 +513,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe src="https://player.vimeo.com/video/1236159230?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe src="https://player.vimeo.com/video/1236159230?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Orbit Motions - Motion Design Showreel" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Orbit Motions</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Showreel</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">A 40-second showreel showcasing how we turn complex SaaS products, real customer pain points, and product workflows into clear stories through motion.</p>
@@ -520,7 +529,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe data-src="https://player.vimeo.com/video/1236158987?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236158987?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Memvid - Launch Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Memvid</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Launch Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">This was our 1st video for Memvid, launching its portable AI memory layer that replaces complex RAG infrastructure with a single file, giving AI agents persistent memory while reducing infrastructure costs.</p>
@@ -532,7 +541,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe data-src="https://player.vimeo.com/video/1236159119?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236159119?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Nubra - Launch Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Nubra</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Launch Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">This was our 1st video for Nubra, launching its new Scalper Terminal with custom layouts, live P&L tracking, real-time market insights, and rapid order execution.</p>
@@ -544,7 +553,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe data-src="https://player.vimeo.com/video/1236159116?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236159116?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Nubra - Product Demo Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Nubra</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Product Demo</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">This was our 2nd video for Nubra, demonstrating how traders build options baskets, analyze payoff charts, track strategy-level P&L, and trade directly through its native product UI.</p>
@@ -556,7 +565,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe data-src="https://player.vimeo.com/video/1236159258?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236159258?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Teal HQ - Ad Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Teal HQ</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Ad Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">A short 20-second ad made for paid advertising, using visuals and music instead of voiceover to promote an AI resume builder and job application tracker.</p>
@@ -568,7 +577,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe data-src="https://player.vimeo.com/video/1236158744?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236158744?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Memvid - Product Demo Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Memvid</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Product Demo</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">This was our 2nd video for Memvid, demonstrating how developers can create a persistent memory file, add data, and search by meaning, keywords, tags, and time, all without cloud dependencies.</p>
@@ -580,7 +589,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe data-src="https://player.vimeo.com/video/1236159301?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236159301?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Worth - Platform Intro Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Worth</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Platform Intro Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">We made a 15-second video introducing a financial platform focused on improving merchant onboarding, revenue generation, compliance, and risk management for financial institutions.</p>
@@ -592,7 +601,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe data-src="https://player.vimeo.com/video/1236158942?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236158942?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Save - Explainer Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Save</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Explainer Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">We made an explainer for Save Technologies, showcasing how its savings solution combines FDIC-protected bank deposits with market-linked investment potential.</p>
@@ -604,7 +613,7 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe data-src="https://player.vimeo.com/video/1236159006?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236159006?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Memvid - Explainer Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Memvid</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Explainer Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">This was our 3rd video for Memvid, showcasing how its portable AI memory powers real world applications, from coding assistants and enterprise knowledge tools to customer support, offline diagnostics, and legal AI.</p>
@@ -616,10 +625,22 @@ iframe {
                     <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
                     <div class="relative z-20">
                       <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
-                          <iframe data-src="https://player.vimeo.com/video/1236159156?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                          <iframe data-src="https://player.vimeo.com/video/1236159156?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Operartis - Ad Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
                       </div>
                       <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Operartis</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Ad Video</span></h3>
                       <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">A short 15-second ad made for paid advertising for an AI tool that automates transaction reconciliation, reducing manual matching and helping finance teams complete workflows more efficiently each day.</p>
+                  </div>
+              </div>
+              <!-- Work Item 16: Brainwind AI -->
+              <div class="fade-up-card opacity-0 translate-y-24 group cursor-pointer p-4 sm:p-5 xl:p-6 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] border border-[#1f1f26] shadow-[0_10px_40px_rgba(0,0,0,0.8)] card-3d relative overflow-visible">
+                    <!-- Premium Black Background with Internal Corner Glows -->
+                    <div class="pointer-events-none absolute inset-0 rounded-[24px] xl:rounded-[32px] bg-[#0b0b0f] z-10"></div>
+                    <div class="relative z-20">
+                      <div class="relative rounded-xl xl:rounded-2xl overflow-hidden aspect-[16/9] mb-5 xl:mb-8 bg-black">
+                          <iframe data-src="https://player.vimeo.com/video/1236158888?autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Brainwind AI - Copywriting Ad Video" loading="lazy" class="absolute inset-0 w-full h-full object-cover" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+                      </div>
+                      <h3 class="text-[clamp(19px,1.4vw,26px)] mb-2 xl:mb-3 tracking-tight font-['Archivo']"><span class="text-white font-semibold">Brainwind AI</span><span class="text-white/30 font-light">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="text-white/50 font-normal">Ad Video</span></h3>
+                      <p class="font-['Archivo'] font-normal text-gray-400 text-[clamp(14.5px,0.95vw,18px)] leading-relaxed">Made a short 18-second ad for an AI copywriting tool.</p>
                   </div>
               </div>
           </div>
@@ -1744,7 +1765,7 @@ iframe {
                 <div class="footer-nav-group w-full sm:w-auto grid grid-cols-2 gap-8 sm:flex sm:flex-row sm:gap-10 md:gap-16 lg:gap-24 xl:gap-36 2xl:gap-[200px]">
                     <!-- Explore (Left) -->
                     <div class="flex flex-col gap-5 xl:gap-6 w-auto shrink-0">
-                        <h4 class="text-[#8a8f98] text-[15.5px] xl:text-[16.8px] font-medium">Explore</h4>
+                        <h3 class="text-[#8a8f98] text-[15.5px] xl:text-[16.8px] font-medium">Explore</h3>
                         <nav class="flex flex-col gap-3.5 xl:gap-4">
                             <a href="/" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Home</a>
                             <a href="/ourwork" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit whitespace-nowrap">Our Work</a>
@@ -1755,7 +1776,7 @@ iframe {
 
                     <!-- Connect (Right) -->
                     <div class="flex flex-col gap-5 xl:gap-6 w-auto shrink-0">
-                        <h4 class="text-[#8a8f98] text-[15.5px] xl:text-[16.8px] font-medium">Connect</h4>
+                        <h3 class="text-[#8a8f98] text-[15.5px] xl:text-[16.8px] font-medium">Connect</h3>
                         <div class="flex flex-col gap-3.5 xl:gap-4">
                             <a href="https://www.linkedin.com/company/orbitmotions/" target="_blank" rel="noopener noreferrer" class="social-link text-gray-300 hover:text-white text-[15px] transition-colors w-fit">LinkedIn</a>
                             <a href="https://x.com/orbit_motions?s=11" target="_blank" rel="noopener noreferrer" class="social-link text-gray-300 hover:text-white text-[15px] transition-colors w-fit">X.com</a>

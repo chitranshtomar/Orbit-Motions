@@ -30,3 +30,7 @@ Gemini 4/
 extracted-navbar.html
 *.rar
 *.zip
+
+# Audit and documentation files
+*.md
+Orbit_Motions_AI_Audit_Files/
