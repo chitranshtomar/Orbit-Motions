@@ -80,3 +80,9 @@
   for = "/why-us"
   [headers.values]
     Cache-Control = "public, max-age=60, stale-while-revalidate=86400"
+
+# Prevent search engines from indexing staging branch deploys
+[[context.staging.headers]]
+  for = "/*"
+  [context.staging.headers.values]
+    X-Robots-Tag = "noindex, nofollow"
