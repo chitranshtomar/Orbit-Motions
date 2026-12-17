@@ -1,0 +1,4287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J3LZJ2T969"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-J3LZJ2T969');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <title>Launch Vault — Top Performing Launch Videos | Orbit Motions</title>
+    <meta name="description" content="Study top performing startup launch videos, scene breakdowns, hooks, and pacing from YC and leading tech teams — curated by Orbit Motions.">
+
+    <style>
+        :root {
+            --bg-page: #090b10;
+            --bg-sidebar: #0b0e14;
+            --bg-surface: #10141d;
+            --bg-surface-2: #151b27;
+            --bg-elevated: #182030;
+            --border-subtle: rgba(255, 255, 255, 0.075);
+            --border-hover: rgba(96, 165, 250, 0.28);
+            --border-strong: rgba(255, 255, 255, 0.14);
+
+            --text-primary: #f4f6fb;
+            --text-secondary: #98a3b8;
+            --text-muted: #667289;
+
+            --brand-blue: #0068ff;
+            --brand-blue-soft: #3b82f6;
+            --brand-blue-tint: rgba(0, 104, 255, 0.14);
+            --brand-blue-glow: rgba(59, 130, 246, 0.26);
+
+            /* Segment role palette */
+            --role-hook: #f59e0b;
+            --role-problem: #f97316;
+            --role-intro: #3b82f6;
+            --role-feature: #a855f7;
+            --role-demo: #ec4899;
+            --role-proof: #10b981;
+            --role-cta: #ef4444;
+            --role-other: #64748b;
+
+            --topbar-h: 64px;
+            --sidebar-w: 248px;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 26px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            overflow-x: clip;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* ================= TOPBAR ================= */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            height: var(--topbar-h);
+            background: rgba(9, 11, 16, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 0 20px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            flex-shrink: 0;
+        }
+        .menu-toggle:hover {
+            border-color: var(--border-hover);
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .brand-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: -0.015em;
+            color: var(--text-secondary);
+            transition: color 0.18s ease;
+        }
+        .brand-home:hover {
+            color: var(--text-primary);
+        }
+        .brand-home img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        .brand-slash {
+            color: rgba(255, 255, 255, 0.2);
+            font-weight: 400;
+            user-select: none;
+        }
+
+        .brand-vault {
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: -0.015em;
+            color: var(--text-primary);
+        }
+
+        .search-wrap {
+            position: relative;
+            width: 300px;
+            max-width: 100%;
+            margin-left: 12px;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 15px;
+            height: 15px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 36px;
+            padding: 0 46px 0 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.035);
+            color: var(--text-primary);
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+        }
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+        .search-input:focus {
+            border-color: rgba(59, 130, 246, 0.55);
+            background: rgba(255, 255, 255, 0.055);
+            box-shadow: 0 0 0 3px rgba(0, 104, 255, 0.14);
+        }
+
+        .search-kbd {
+            position: absolute;
+            right: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.04);
+            pointer-events: none;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .nav-link {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 7px 11px;
+            border-radius: 8px;
+            transition: color 0.18s ease, background 0.18s ease;
+            white-space: nowrap;
+        }
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 16px;
+            background: var(--border-subtle);
+            margin: 0 4px;
+        }
+
+        .btn-cta-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 15px;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #090b10;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.18s ease;
+            white-space: nowrap;
+        }
+        .btn-cta-nav:hover {
+            background: #eaf1ff;
+            box-shadow: 0 0 22px rgba(0, 104, 255, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .mobile-search-bar {
+            display: none;
+            padding: 10px 14px;
+            background: var(--bg-page);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        /* ================= APP SHELL ================= */
+        .app-shell {
+            display: flex;
+            min-height: calc(100vh - var(--topbar-h));
+            position: relative;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 69;
+            background: rgba(4, 6, 10, 0.72);
+            backdrop-filter: blur(4px);
+        }
+        .sidebar-backdrop.open {
+            display: block;
+        }
+
+        .sidebar {
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            border-right: 1px solid var(--border-subtle);
+            background: var(--bg-sidebar);
+            position: sticky;
+            top: var(--topbar-h);
+            height: calc(100vh - var(--topbar-h));
+            overflow-y: auto;
+            padding: 16px 12px 28px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+        }
+
+        .sidebar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-bottom: 18px;
+        }
+
+        .side-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 11px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: background 0.16s ease, color 0.16s ease;
+            text-align: left;
+        }
+        .side-item:hover {
+            background: rgba(255, 255, 255, 0.045);
+            color: var(--text-primary);
+        }
+        .side-item.active {
+            background: rgba(0, 104, 255, 0.14);
+            color: #ffffff;
+            box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.28);
+        }
+
+        .side-item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .side-item-left span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .side-item svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            opacity: 0.82;
+        }
+        .side-item.active svg {
+            color: #60a5fa;
+            opacity: 1;
+        }
+
+        .side-count {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
+        }
+        .side-item.active .side-count {
+            background: rgba(59, 130, 246, 0.22);
+            color: #bfdbfe;
+        }
+
+        .sidebar-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 11px 8px;
+            margin-top: 6px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--text-muted);
+        }
+
+        .brand-logo-chip {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .brand-logo-chip img {
+            width: 15px;
+            height: 15px;
+            object-fit: contain;
+        }
+
+        /* ================= MAIN CONTENT ================= */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 20px 28px 64px;
+            max-width: 1460px;
+            margin: 0 auto;
+        }
+
+        .view-hidden {
+            display: none !important;
+        }
+
+        /* ================= HERO CARD WITH BOTTOM WIPE & ANIMATED BLUE GOD RAYS ================= */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            padding: 52px 44px 68px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 36px;
+            background: transparent;
+        }
+
+        /* Hero surface fill that smoothly fades/wipes into the page background at the bottom */
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            background:
+                radial-gradient(ellipse 68% 58% at 50% 0%, rgba(0, 104, 255, 0.22) 0%, rgba(16, 26, 46, 0.52) 48%, rgba(11, 14, 20, 0.2) 82%, transparent 100%),
+                linear-gradient(180deg, #161e2e 0%, #111622 44%, #0c1018 76%, rgba(9, 11, 16, 0) 100%);
+            -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 54%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 54%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* Hairline top + side border that wipes away cleanly toward the bottom */
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            padding: 1px;
+            background: linear-gradient(180deg,
+                rgba(147, 197, 253, 0.22) 0%,
+                rgba(255, 255, 255, 0.08) 42%,
+                rgba(255, 255, 255, 0.02) 72%,
+                rgba(255, 255, 255, 0) 94%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* ---------- WIDE, HEAVILY BLURRED BLUE GOD RAYS (WIPES WITH CARD) ---------- */
+        .godrays {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            /* Matches the hero card bottom wipe so the rays dissolve smoothly into the page */
+            -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, 0.42) 72%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, 0.42) 72%, transparent 100%);
+            animation: rays-breathe 10s ease-in-out infinite;
+        }
+
+        .godrays span {
+            position: absolute;
+            left: -32%;
+            right: -32%;
+            top: -520px;
+            bottom: -140px;
+            transform-origin: 50% 0;
+            mix-blend-mode: screen;
+            will-change: transform, opacity;
+        }
+
+        /* Layer 1: few sweeping, wide, heavily blurred blue rays */
+        .godrays .r1 {
+            background: repeating-conic-gradient(from -12deg at 52% 0%,
+                rgba(59, 130, 246, 0.34) 0deg 9deg,
+                transparent 9deg 26deg,
+                rgba(96, 165, 250, 0.24) 26deg 36deg,
+                transparent 36deg 56deg);
+            filter: blur(36px);
+            animation: ray-sweep-a 16s ease-in-out infinite alternate;
+        }
+
+        /* Layer 2: ultra-wide deep cobalt atmospheric light curtain */
+        .godrays .r2 {
+            background: repeating-conic-gradient(from 8deg at 48% 0%,
+                rgba(0, 104, 255, 0.30) 0deg 16deg,
+                transparent 16deg 42deg);
+            filter: blur(54px);
+            animation: ray-sweep-b 22s ease-in-out infinite alternate;
+        }
+
+        /* Broad top blue light crest */
+        .godrays .glow {
+            top: -36px;
+            left: 0;
+            right: 0;
+            bottom: auto;
+            height: 78%;
+            background:
+                radial-gradient(ellipse 48% 54% at 50% 0%, rgba(147, 197, 253, 0.32) 0%, rgba(0, 104, 255, 0.20) 46%, transparent 80%),
+                radial-gradient(ellipse 78% 72% at 50% 0%, rgba(0, 104, 255, 0.18) 0%, transparent 78%);
+            filter: blur(40px);
+            animation: glow-pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes ray-sweep-a {
+            0%   { transform: rotate(-4.5deg) translateX(-28px); opacity: 0.82; }
+            50%  { transform: rotate(1deg) translateX(8px); opacity: 1; }
+            100% { transform: rotate(4.5deg) translateX(30px); opacity: 0.86; }
+        }
+        @keyframes ray-sweep-b {
+            0%   { transform: rotate(4deg) translateX(26px); opacity: 0.78; }
+            100% { transform: rotate(-4.5deg) translateX(-26px); opacity: 0.96; }
+        }
+        @keyframes rays-breathe {
+            0%, 100% { opacity: 0.88; }
+            50% { opacity: 1; }
+        }
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.80; transform: scaleX(0.96); }
+            50% { opacity: 1; transform: scaleX(1.05); }
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+            max-width: 560px;
+        }
+
+        .hero-copy h1 {
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-size: clamp(30px, 3.8vw, 48px);
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -0.028em;
+            margin: 0 0 16px;
+            color: #ffffff;
+            text-shadow: 0 4px 28px rgba(5, 8, 15, 0.72);
+        }
+
+        .hero-copy p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #b4bfd4;
+            margin: 0;
+            max-width: 490px;
+            text-shadow: 0 2px 18px rgba(5, 8, 15, 0.75);
+        }
+
+        .hero-cta-card {
+            position: relative;
+            z-index: 2;
+            width: 390px;
+            max-width: 100%;
+            padding: 24px;
+            border-radius: 20px;
+            background: rgba(13, 17, 26, 0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(147, 197, 253, 0.12);
+            flex-shrink: 0;
+        }
+
+        .hero-cta-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .hero-cta-brand img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+
+        .hero-cta-card h2 {
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            margin: 0 0 8px;
+            color: #ffffff;
+        }
+
+        .hero-cta-card p {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            margin: 0 0 18px;
+        }
+
+        .hero-cta-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 38px;
+            padding: 0 16px;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #090b10;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.18s ease;
+        }
+        .btn-primary:hover {
+            background: #e8f1ff;
+            box-shadow: 0 0 24px rgba(0, 104, 255, 0.26);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 38px;
+            padding: 0 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: background 0.16s ease, border-color 0.16s ease;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(96, 165, 250, 0.4);
+        }
+
+        /* ================= FILTER BAR ================= */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin: 8px 0 16px;
+        }
+
+        .category-pills {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 2px 0;
+            min-width: 0;
+        }
+        .category-pills::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid transparent;
+            white-space: nowrap;
+            transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+            flex-shrink: 0;
+        }
+        .cat-pill:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .cat-pill.active {
+            color: #ffffff;
+            background: rgba(0, 104, 255, 0.16);
+            border-color: rgba(59, 130, 246, 0.42);
+        }
+        .cat-pill .pill-num {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .cat-pill.active .pill-num {
+            color: #93c5fd;
+        }
+
+        .filter-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .sort-select {
+            height: 34px;
+            padding: 0 30px 0 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2398a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+        .sort-select:hover, .sort-select:focus {
+            border-color: var(--border-hover);
+        }
+
+        .results-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .clear-filter-btn {
+            font-size: 12.5px;
+            color: #60a5fa;
+            font-weight: 500;
+        }
+        .clear-filter-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= VIDEO FEED GRID ================= */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px 18px;
+        }
+
+        .video-card {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            cursor: pointer;
+            group: true;
+        }
+
+        .thumb-wrap {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #111622;
+            border: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .video-card:hover .thumb-wrap {
+            border-color: rgba(96, 165, 250, 0.36);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(0, 104, 255, 0.14);
+        }
+
+        .thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+        .video-card:hover .thumb-img {
+            transform: scale(1.03);
+        }
+
+        .thumb-overlay-bottom {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 28px 10px 10px;
+            background: linear-gradient(180deg, transparent 0%, rgba(6, 9, 14, 0.82) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .thumb-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border-radius: 7px;
+            background: rgba(9, 11, 16, 0.78);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 11px;
+            font-weight: 500;
+            color: #e2e8f0;
+            max-width: 65%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .thumb-badge.yc-badge {
+            border-color: rgba(249, 115, 22, 0.42);
+            color: #fdba74;
+        }
+
+        .thumb-duration {
+            position: absolute;
+            top: 9px;
+            right: 9px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(9, 11, 16, 0.78);
+            backdrop-filter: blur(8px);
+            font-size: 11px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: #f1f5f9;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .thumb-save-btn {
+            position: absolute;
+            top: 9px;
+            left: 9px;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: rgba(9, 11, 16, 0.74);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e1;
+            opacity: 0;
+            transition: opacity 0.16s ease, background 0.16s ease, color 0.16s ease;
+        }
+        .video-card:hover .thumb-save-btn,
+        .thumb-save-btn.saved {
+            opacity: 1;
+        }
+        .thumb-save-btn.saved {
+            background: rgba(0, 104, 255, 0.9);
+            border-color: rgba(96, 165, 250, 0.7);
+            color: #ffffff;
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 0 2px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.38;
+            color: var(--text-primary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .card-company {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .card-metrics {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .card-metrics-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .metric-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .metric-inline svg {
+            width: 13px;
+            height: 13px;
+            opacity: 0.75;
+        }
+
+        /* ================= PAGINATION ================= */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 36px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 11px;
+            border-radius: 9px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+        .page-btn.active {
+            background: rgba(0, 104, 255, 0.18);
+            border-color: rgba(59, 130, 246, 0.5);
+            color: #ffffff;
+        }
+        .page-btn:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+        }
+
+        /* ================= VIDEO DETAIL PLAYER VIEW ================= */
+        .detail-view {
+            max-width: 1340px;
+            margin: 0 auto;
+        }
+
+        .back-explore-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 6px 10px 6px 4px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            transition: color 0.16s ease, background 0.16s ease;
+        }
+        .back-explore-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .detail-header-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .detail-logo-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #141925;
+            border: 1px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #ffffff;
+        }
+        .detail-logo-box img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .detail-title-col {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .detail-title-col h1 {
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-size: clamp(20px, 2.2vw, 27px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin: 0 0 6px;
+            color: #ffffff;
+        }
+
+        .detail-submeta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+        .detail-submeta .company-name {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        .detail-submeta .dot-sep {
+            opacity: 0.45;
+        }
+        .detail-annotated {
+            color: var(--text-muted);
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.25);
+        }
+
+        .detail-metrics-strip {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .detail-metrics-strip strong {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        .detail-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .icon-action-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+        }
+        .icon-action-btn:hover {
+            color: #ffffff;
+            border-color: var(--border-hover);
+            background: var(--bg-surface-2);
+        }
+
+        .save-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 38px;
+            padding: 0 16px;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #090b10;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: background 0.16s ease, color 0.16s ease, box-shadow 0.18s ease;
+        }
+        .save-pill-btn:hover {
+            background: #e9f1ff;
+        }
+        .save-pill-btn.saved {
+            background: var(--brand-blue);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 104, 255, 0.35);
+        }
+
+        /* Two-column Player + Breakdown Layout */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 390px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .player-col {
+            min-width: 0;
+        }
+
+        .video-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #07090e;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .video-stage video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #05070b;
+            display: block;
+        }
+
+        .player-center-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #090b10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            transition: transform 0.18s ease, opacity 0.18s ease;
+            z-index: 4;
+        }
+        .player-center-play:hover {
+            transform: translate(-50%, -50%) scale(1.06);
+        }
+        .player-center-play.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .video-fallback-banner {
+            position: absolute;
+            inset: auto 14px 14px 14px;
+            z-index: 5;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(9, 11, 16, 0.88);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-strong);
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+        .video-fallback-banner.show {
+            display: flex;
+        }
+        .video-fallback-banner a {
+            color: #60a5fa;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Interactive Color-Coded Segment Timeline */
+        .timeline-block {
+            margin-top: 14px;
+            padding: 12px 14px 10px;
+            border-radius: 14px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .timeline-chapters {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .timeline-chapter-label {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 2px 6px 2px 6px;
+            border-left: 1px solid rgba(255, 255, 255, 0.14);
+            text-align: left;
+            transition: color 0.15s ease;
+            min-width: 0;
+        }
+        .timeline-chapter-label:hover,
+        .timeline-chapter-label.active {
+            color: #ffffff;
+        }
+
+        .timeline-track-wrap {
+            position: relative;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .timeline-segments {
+            width: 100%;
+            height: 6px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .timeline-seg-bar {
+            height: 100%;
+            border-radius: 999px;
+            opacity: 0.72;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+            min-width: 4px;
+        }
+        .timeline-seg-bar:hover,
+        .timeline-seg-bar.active {
+            opacity: 1;
+            transform: scaleY(1.35);
+        }
+
+        .timeline-playhead {
+            position: absolute;
+            top: 50%;
+            left: 0%;
+            width: 13px;
+            height: 13px;
+            border-radius: 999px;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(9, 11, 16, 0.75), 0 0 12px rgba(59, 130, 246, 0.7);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+        }
+
+        .controls-left, .controls-right {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .ctrl-btn {
+            height: 32px;
+            min-width: 32px;
+            padding: 0 7px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 12.5px;
+            font-weight: 600;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .ctrl-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+        }
+        .ctrl-btn.active {
+            color: #60a5fa;
+            background: rgba(0, 104, 255, 0.14);
+        }
+
+        .time-readout {
+            font-size: 12.5px;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-secondary);
+            margin-left: 6px;
+        }
+
+        /* Summary & Verdict Block */
+        .detail-summary-card {
+            margin-top: 18px;
+            padding: 20px 22px;
+            border-radius: 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .detail-summary-lead {
+            font-size: 15px;
+            line-height: 1.65;
+            color: #d4dce9;
+            margin: 0 0 16px;
+        }
+        .detail-summary-lead strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .verdict-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .verdict-box {
+            padding: 13px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border-subtle);
+        }
+        .verdict-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .verdict-label.worked { color: #34d399; }
+        .verdict-label.hurt { color: #f87171; }
+        .verdict-box p {
+            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+        }
+
+        .observations-list {
+            margin: 14px 0 0;
+            padding: 14px 0 0;
+            border-top: 1px solid var(--border-subtle);
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .observations-list li {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            padding-left: 14px;
+            position: relative;
+        }
+        .observations-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 5px;
+            height: 5px;
+            border-radius: 99px;
+            background: #3b82f6;
+        }
+
+        /* ================= RIGHT PANEL: SCENES & STRUCTURE TABS ================= */
+        .breakdown-panel {
+            border-radius: 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            position: sticky;
+            top: calc(var(--topbar-h) + 16px);
+            max-height: calc(100vh - var(--topbar-h) - 32px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+
+        .panel-tab {
+            padding: 13px 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            position: relative;
+            transition: color 0.16s ease;
+        }
+        .panel-tab:hover {
+            color: var(--text-primary);
+        }
+        .panel-tab.active {
+            color: #ffffff;
+        }
+        .panel-tab.active::after {
+            content: "";
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 0;
+            height: 2px;
+            border-radius: 2px 2px 0 0;
+            background: #ffffff;
+        }
+
+        .panel-body {
+            overflow-y: auto;
+            padding: 14px 16px 20px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+        }
+
+        /* Scenes List */
+        .scenes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .scene-card {
+            width: 100%;
+            text-align: left;
+            padding: 13px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border-subtle);
+            transition: background 0.16s ease, border-color 0.16s ease;
+        }
+        .scene-card:hover {
+            background: rgba(255, 255, 255, 0.045);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+        .scene-card.active {
+            background: rgba(0, 104, 255, 0.11);
+            border-color: rgba(59, 130, 246, 0.45);
+        }
+
+        .scene-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .scene-head-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .scene-index {
+            font-size: 12px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-muted);
+        }
+
+        .role-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        .scene-role-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .scene-time-meta {
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .scene-note {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        /* Structure Tab */
+        .struct-section {
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .struct-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 4px;
+        }
+
+        .struct-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .struct-head h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .struct-head span {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .duration-chart {
+            height: 124px;
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            padding-top: 8px;
+        }
+
+        .dur-bar-col {
+            flex: 1;
+            min-width: 14px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .dur-bar {
+            width: 100%;
+            max-width: 16px;
+            border-radius: 999px 999px 3px 3px;
+            min-height: 6px;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        .dur-bar-col:hover .dur-bar {
+            transform: scaleY(1.06);
+            filter: brightness(1.18);
+        }
+
+        .dur-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .role-stacked-bar {
+            height: 9px;
+            width: 100%;
+            border-radius: 999px;
+            overflow: hidden;
+            display: flex;
+            gap: 2px;
+            margin-bottom: 14px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .role-stacked-seg {
+            height: 100%;
+            min-width: 4px;
+        }
+
+        .role-rows {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .role-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 13px;
+        }
+        .role-row:last-child {
+            border-bottom: none;
+        }
+
+        .role-row-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .role-row-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-variant-numeric: tabular-nums;
+        }
+        .role-row-sec {
+            color: var(--text-muted);
+        }
+        .role-row-pct {
+            color: #ffffff;
+            font-weight: 600;
+            min-width: 36px;
+            text-align: right;
+        }
+
+        .pace-big {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .pace-big .num {
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+        }
+        .pace-big .unit {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .pace-median {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .pace-hist {
+            height: 56px;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+        .pace-hist-bar {
+            flex: 1;
+            border-radius: 3px 3px 1px 1px;
+            background: rgba(255, 255, 255, 0.14);
+            min-height: 4px;
+        }
+        .pace-hist-bar.current {
+            background: #3b82f6;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
+        }
+
+        .pace-axis {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 14px;
+        }
+
+        .signal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .signal-tag {
+            font-size: 12px;
+            color: var(--text-secondary);
+            padding: 4px 9px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #141c2c;
+            color: #ffffff;
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 999;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 56px 20px;
+            border-radius: 16px;
+            border: 1px dashed var(--border-strong);
+            color: var(--text-secondary);
+        }
+
+        /* ================= RESPONSIVE BREAKPOINTS ================= */
+        @media (max-width: 1180px) {
+            .video-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            .breakdown-panel {
+                position: static;
+                max-height: none;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .menu-toggle {
+                display: inline-flex;
+            }
+            .topbar-right .nav-link,
+            .topbar-right .nav-divider {
+                display: none;
+            }
+            .search-wrap {
+                display: none;
+            }
+            .mobile-search-bar {
+                display: block;
+            }
+            .mobile-search-bar .search-wrap {
+                display: block;
+                width: 100%;
+                margin-left: 0;
+            }
+            .sidebar {
+                position: fixed;
+                top: var(--topbar-h);
+                left: 0;
+                bottom: 0;
+                height: auto;
+                z-index: 70;
+                transform: translateX(-105%);
+                transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+                box-shadow: 16px 0 40px rgba(0, 0, 0, 0.55);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                padding: 16px 16px 52px;
+            }
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 36px 24px 44px;
+                gap: 24px;
+            }
+            .hero-cta-card {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .topbar {
+                padding: 0 12px;
+                gap: 8px;
+            }
+            .brand-home span {
+                display: none;
+            }
+            .btn-cta-nav {
+                height: 33px;
+                padding: 0 12px;
+                font-size: 12.5px;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .filter-right {
+                justify-content: flex-end;
+            }
+            .verdict-grid {
+                grid-template-columns: 1fr;
+            }
+            .detail-header {
+                flex-direction: column;
+                gap: 14px;
+            }
+            .detail-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .hero {
+                padding: 28px 18px 36px;
+                border-radius: 20px 20px 0 0;
+            }
+            .hero::before,
+            .hero::after {
+                border-radius: 20px 20px 0 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .godrays, .godrays span {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP NAVIGATION BAR (Consistent across Feed & Video Player) -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+            </button>
+
+            <div class="brand-lockup">
+                <a href="/" class="brand-home" title="Back to Orbit Motions">
+                    <img src="assets/images/Agency Assets/logo.webp" alt="Orbit Motions" onerror="this.style.display='none'">
+                    <span>Orbit Motions</span>
+                </a>
+                <span class="brand-slash">/</span>
+                <a href="/launch-vault" class="brand-vault" id="vaultLogoReset">Launch Vault</a>
+            </div>
+
+            <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input type="search" id="searchInput" class="search-input" placeholder="Search videos, companies, hooks..." autocomplete="off">
+                <span class="search-kbd">⌘K</span>
+            </div>
+        </div>
+
+        <nav class="topbar-right" aria-label="Primary">
+            <a href="/contact" class="nav-link">Feedback</a>
+            <a href="/why-us" class="nav-link">About</a>
+            <a href="/blog" class="nav-link">Blog</a>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <a href="/services" class="nav-link">Services</a>
+            <a href="/ourwork" class="nav-link">Our work</a>
+            <a href="/book-a-call" class="btn-cta-nav">Book a call</a>
+        </nav>
+    </header>
+
+    <!-- MOBILE SEARCH ROW -->
+    <div class="mobile-search-bar">
+        <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="mobileSearchInput" class="search-input" placeholder="Search videos, companies, hooks..." autocomplete="off">
+        </div>
+    </div>
+
+    <div class="app-shell">
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar" id="sidebar" aria-label="Vault filters">
+            <div class="sidebar-group">
+                <button class="side-item active" data-nav="all">
+                    <span class="side-item-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>
+                        <span>All Videos</span>
+                    </span>
+                    <span class="side-count" id="countAll">0</span>
+                </button>
+
+                <button class="side-item" data-nav="latest">
+                    <span class="side-item-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <polyline points="12 7 12 12 15 14"></polyline>
+                        </svg>
+                        <span>Latest</span>
+                    </span>
+                </button>
+
+                <button class="side-item" data-nav="yc">
+                    <span class="side-item-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                        <span>YC Batches</span>
+                    </span>
+                    <span class="side-count" id="countYc">0</span>
+                </button>
+
+                <button class="side-item" data-nav="saved">
+                    <span class="side-item-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span>Saved</span>
+                    </span>
+                    <span class="side-count" id="countSaved">0</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section-header">
+                <span>Brands</span>
+                <span id="brandsTotal">0</span>
+            </div>
+            <div class="sidebar-group" id="brandsList"></div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="main-content">
+            <!-- FEED VIEW -->
+            <section id="feedView">
+                <section class="hero">
+                    <div class="godrays" aria-hidden="true">
+                        <span class="r2"></span>
+                        <span class="r1"></span>
+                        <span class="glow"></span>
+                    </div>
+
+                    <div class="hero-copy">
+                        <h1>Top Performing Launch Videos</h1>
+                        <p>Study high-performing startup launch videos, opening hooks, and product demos from YC and top tech teams before you ship your next release.</p>
+                    </div>
+
+                    <div class="hero-cta-card">
+                        <div class="hero-cta-brand">
+                            <img src="assets/images/Agency Assets/logo.webp" alt="Orbit Motions" onerror="this.style.display='none'">
+                            <span>Orbit Motions Studio</span>
+                        </div>
+                        <h2>Looking for a launch video?</h2>
+                        <p>We handle strategy, scripting, motion design, and sound for SaaS and AI launches that convert attention into pipeline.</p>
+                        <div class="hero-cta-actions">
+                            <a href="/book-a-call" class="btn-primary">
+                                Book a call
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </a>
+                            <a href="/ourwork" class="btn-secondary">See our work</a>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="filter-bar">
+                    <div class="category-pills" id="categoryPills"></div>
+                    <div class="filter-right">
+                        <select id="sortSelect" class="sort-select" aria-label="Sort videos">
+                            <option value="latest">Sort by: Latest</option>
+                            <option value="views">Sort by: Most Viewed</option>
+                            <option value="likes">Sort by: Most Liked</option>
+                            <option value="pacing">Sort by: Highest Pacing</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="results-meta">
+                    <span id="resultsSummary">Loading library...</span>
+                    <button id="clearFiltersBtn" class="clear-filter-btn view-hidden">Clear filters</button>
+                </div>
+
+                <div class="video-grid" id="videoGrid"></div>
+                <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+            </section>
+
+            <!-- VIDEO PLAYER & BREAKDOWN VIEW -->
+            <section id="detailView" class="detail-view view-hidden" aria-live="polite">
+                <button class="back-explore-btn" id="backToExplore">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6"></path>
+                    </svg>
+                    <span>Explore</span>
+                </button>
+
+                <div class="detail-header">
+                    <div class="detail-header-left">
+                        <div class="detail-logo-box" id="detailLogoBox"></div>
+                        <div class="detail-title-col">
+                            <h1 id="detailTitle"></h1>
+                            <div class="detail-submeta" id="detailSubmeta"></div>
+                            <div class="detail-metrics-strip" id="detailMetrics"></div>
+                        </div>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button class="icon-action-btn" id="detailShareBtn" title="Copy share link" aria-label="Share video">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                            </svg>
+                        </button>
+                        <a class="icon-action-btn" id="detailPostLink" target="_blank" rel="noopener noreferrer" title="View original post on X" aria-label="Open original post">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                        <button class="save-pill-btn" id="detailSaveBtn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            <span id="detailSaveLabel">Save</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="detail-grid">
+                    <!-- LEFT: VIDEO PLAYER + TIMELINE + CONTROLS + SUMMARY -->
+                    <div class="player-col">
+                        <div class="video-stage" id="videoStage">
+                            <video id="vaultVideo" playsinline preload="metadata"></video>
+                            <button class="player-center-play" id="centerPlayBtn" aria-label="Play video">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                                </svg>
+                            </button>
+                            <div class="video-fallback-banner" id="videoFallbackBanner">
+                                <span>Local video file not found in this preview — you can still scrub scenes below.</span>
+                                <a id="fallbackPostLink" target="_blank" rel="noopener noreferrer">Watch on X ↗</a>
+                            </div>
+                        </div>
+
+                        <div class="timeline-block">
+                            <div class="timeline-chapters" id="timelineChapters"></div>
+                            <div class="timeline-track-wrap" id="timelineTrack" role="slider" aria-label="Video timeline" tabindex="0">
+                                <div class="timeline-segments" id="timelineSegments"></div>
+                                <div class="timeline-playhead" id="timelinePlayhead"></div>
+                            </div>
+
+                            <div class="player-controls">
+                                <div class="controls-left">
+                                    <button class="ctrl-btn" id="ctrlPlayPause" title="Play / Pause (Space)" aria-label="Play or pause">
+                                        <svg id="iconPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                                        <svg id="iconPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="view-hidden"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                                    </button>
+                                    <button class="ctrl-btn" id="ctrlPrevSeg" title="Previous segment" aria-label="Previous segment">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+                                    </button>
+                                    <button class="ctrl-btn" id="ctrlNextSeg" title="Next segment" aria-label="Next segment">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                                    </button>
+                                    <button class="ctrl-btn" id="ctrlMute" title="Mute / Unmute" aria-label="Toggle mute">
+                                        <svg id="iconVolOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                                        <svg id="iconVolOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="view-hidden"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                                    </button>
+                                    <button class="ctrl-btn" id="ctrlLoop" title="Loop video" aria-label="Toggle loop">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                                    </button>
+                                    <button class="ctrl-btn" id="ctrlCopyTs" title="Copy link at current timestamp" aria-label="Copy timestamp link">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                                    </button>
+                                    <span class="time-readout" id="timeReadout">00:00 / 00:00</span>
+                                </div>
+
+                                <div class="controls-right">
+                                    <button class="ctrl-btn" id="ctrlSpeed" title="Change playback speed">1x</button>
+                                    <button class="ctrl-btn" id="ctrlFullscreen" title="Fullscreen" aria-label="Fullscreen">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-summary-card" id="detailSummaryCard"></div>
+                    </div>
+
+                    <!-- RIGHT: SCENES & STRUCTURE ONLY -->
+                    <aside class="breakdown-panel" aria-label="Video breakdown">
+                        <div class="panel-tabs" role="tablist">
+                            <button class="panel-tab active" role="tab" aria-selected="true" data-tab="scenes">Scenes</button>
+                            <button class="panel-tab" role="tab" aria-selected="false" data-tab="structure">Structure</button>
+                        </div>
+                        <div class="panel-body">
+                            <div id="tabScenes" class="scenes-list"></div>
+                            <div id="tabStructure" class="view-hidden"></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="code/clean-routing.js"></script>
+    <script>
+    (function () {
+        "use strict";
+
+        const ROLE_COLORS = {
+            "Hook": "#f59e0b",
+            "Problem": "#f97316",
+            "Product Intro": "#3b82f6",
+            "Feature Reveal": "#a855f7",
+            "Demo": "#ec4899",
+            "Social Proof": "#10b981",
+            "CTA": "#ef4444"
+        };
+
+        const FALLBACK_SAMPLE = [
+            {
+                        "id": "x_2132557293476823050",
+                        "title": "Introducing Cursor 2.0: Multi-Agent Workspace for Production Codebases",
+                        "company": "Cursor",
+                        "handle": "cursor_ai",
+                        "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/cursor/default.svg",
+                        "local_video_path": "vault_build/videos/x_2132557293476823050.mp4",
+                        "local_thumb_path": "vault_build/thumbs/x_2132557293476823050.jpg",
+                        "video_url": "",
+                        "thumb_url": "",
+                        "source_video_url": "",
+                        "post_url": "https://x.com/cursor_ai",
+                        "duration_sec": 118.4,
+                        "orientation": "landscape",
+                        "created_at": "Mon Dec 14 19:24:14 +0000 2026",
+                        "human_reviewed": true,
+                        "is_yc": false,
+                        "pacing_score": 88,
+                        "industry": "DevTools",
+                        "format": "UI-First",
+                        "video_type": "Product Launch",
+                        "tone": "Technical",
+                        "quality_tier": "Standout",
+                        "metrics": {
+                                    "likes": 4820,
+                                    "views": 642000,
+                                    "bookmarks": 1940,
+                                    "retweets": 812
+                        },
+                        "motion_signals": {
+                                    "has_ui_demo": true,
+                                    "ui_first_seconds": 3,
+                                    "hook_style": "Direct IDE split-screen with crisp kinetic type",
+                                    "motion_style_notes": "Tight 3D cursor camera push-ins with dark IDE contrast and snappy easing.",
+                                    "visual_observations": [
+                                                "Opens directly inside the editor within 3 seconds — zero abstract filler.",
+                                                "Uses subtle sound risers to separate multi-agent diffs and terminal runs."
+                                    ]
+                        },
+                        "segments": [
+                                    {
+                                                "type": "Hook",
+                                                "start": 0,
+                                                "end": 9,
+                                                "note": "Instant split-screen of parallel agents resolving a real PR."
+                                    },
+                                    {
+                                                "type": "Product Intro",
+                                                "start": 9,
+                                                "end": 24,
+                                                "note": "Introduces the new multi-agent workspace and composer bar."
+                                    },
+                                    {
+                                                "type": "Demo",
+                                                "start": 24,
+                                                "end": 68,
+                                                "note": "Live walkthrough of background diffs, test runner, and inline review."
+                                    },
+                                    {
+                                                "type": "Feature Reveal",
+                                                "start": 68,
+                                                "end": 96,
+                                                "note": "Fast montage of custom rules, MCP tools, and model routing."
+                                    },
+                                    {
+                                                "type": "CTA",
+                                                "start": 96,
+                                                "end": 118,
+                                                "note": "Clean end slate with download link and release changelog."
+                                    }
+                        ],
+                        "verdict": {
+                                    "what_worked": "Shows real developer value inside the first 3 seconds without over-explaining.",
+                                    "what_hurt": "Final CTA slate lingers slightly longer than needed."
+                        },
+                        "tags": [
+                                    "DevTools",
+                                    "UI-First (<5s)",
+                                    "Fast-Paced",
+                                    "UI Demo"
+                        ]
+            },
+            {
+                        "id": "x_2132557293476823051",
+                        "title": "Firecrawl v2: Turn Any Website Into Clean LLM-Ready Data",
+                        "company": "Firecrawl",
+                        "handle": "firecrawl_dev",
+                        "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/firecrawl/default.svg",
+                        "local_video_path": "vault_build/videos/x_2132557293476823051.mp4",
+                        "local_thumb_path": "vault_build/thumbs/x_2132557293476823051.jpg",
+                        "video_url": "",
+                        "thumb_url": "",
+                        "source_video_url": "",
+                        "post_url": "https://x.com/firecrawl_dev",
+                        "duration_sec": 74.0,
+                        "orientation": "landscape",
+                        "created_at": "Sun Dec 13 15:30:00 +0000 2026",
+                        "human_reviewed": true,
+                        "is_yc": true,
+                        "pacing_score": 91,
+                        "industry": "AI & Agents",
+                        "format": "Hybrid",
+                        "video_type": "Product Launch",
+                        "tone": "High-Energy",
+                        "quality_tier": "Standout",
+                        "metrics": {
+                                    "likes": 1620,
+                                    "views": 218000,
+                                    "bookmarks": 790,
+                                    "retweets": 295
+                        },
+                        "motion_signals": {
+                                    "has_ui_demo": true,
+                                    "ui_first_seconds": 5,
+                                    "hook_style": "Problem-to-API visual transformation",
+                                    "motion_style_notes": "High-contrast kinetic typography paired with rapid JSON output animations.",
+                                    "visual_observations": [
+                                                "Clear before/after framing of brittle scrapers vs. single endpoint.",
+                                                "Pacing stays brisk with zero dead air between feature beats."
+                                    ]
+                        },
+                        "segments": [
+                                    {
+                                                "type": "Hook",
+                                                "start": 0,
+                                                "end": 7,
+                                                "note": "Messy HTML breaks instantly into clean structured markdown."
+                                    },
+                                    {
+                                                "type": "Problem",
+                                                "start": 7,
+                                                "end": 18,
+                                                "note": "Calls out headless browser flakiness and rate-limit headaches."
+                                    },
+                                    {
+                                                "type": "Demo",
+                                                "start": 18,
+                                                "end": 52,
+                                                "note": "Single API call crawling docs and streaming structured JSON."
+                                    },
+                                    {
+                                                "type": "Social Proof",
+                                                "start": 52,
+                                                "end": 64,
+                                                "note": "Developer adoption stats and YC startup logos."
+                                    },
+                                    {
+                                                "type": "CTA",
+                                                "start": 64,
+                                                "end": 74,
+                                                "note": "Start free API key prompt and clean logo lockup."
+                                    }
+                        ],
+                        "verdict": {
+                                    "what_worked": "Crystal-clear developer pain point followed immediately by a live API payoff.",
+                                    "what_hurt": "Some terminal code blocks move a touch fast on smaller screens."
+                        },
+                        "tags": [
+                                    "AI & Agents",
+                                    "YC",
+                                    "Fast-Paced",
+                                    "UI Demo"
+                        ]
+            },
+            {
+                        "id": "x_2132557293476823052",
+                        "title": "Linear Asks & Cycles: Calm Product Planning at Scale",
+                        "company": "Linear",
+                        "handle": "linear",
+                        "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/linear/default.svg",
+                        "local_video_path": "vault_build/videos/x_2132557293476823052.mp4",
+                        "local_thumb_path": "vault_build/thumbs/x_2132557293476823052.jpg",
+                        "video_url": "",
+                        "thumb_url": "",
+                        "source_video_url": "",
+                        "post_url": "https://x.com/linear",
+                        "duration_sec": 92.5,
+                        "orientation": "landscape",
+                        "created_at": "Sat Dec 12 16:00:00 +0000 2026",
+                        "human_reviewed": false,
+                        "is_yc": false,
+                        "pacing_score": 79,
+                        "industry": "Design",
+                        "format": "UI-First",
+                        "video_type": "Feature Drop",
+                        "tone": "Premium",
+                        "quality_tier": "Standout",
+                        "metrics": {
+                                    "likes": 2340,
+                                    "views": 312000,
+                                    "bookmarks": 1120,
+                                    "retweets": 380
+                        },
+                        "motion_signals": {
+                                    "has_ui_demo": true,
+                                    "ui_first_seconds": 4,
+                                    "hook_style": "Minimalist typographic reveal into silky UI macro shots",
+                                    "motion_style_notes": "Signature eased camera glides and restrained monochrome lighting.",
+                                    "visual_observations": [
+                                                "Macro perspective zooms make dense UI tables feel effortless to scan.",
+                                                "Voiceover and visual transitions land cleanly on every phrase."
+                                    ]
+                        },
+                        "segments": [
+                                    {
+                                                "type": "Hook",
+                                                "start": 0,
+                                                "end": 10,
+                                                "note": "Clean typographic opener establishing calm engineering velocity."
+                                    },
+                                    {
+                                                "type": "Product Intro",
+                                                "start": 10,
+                                                "end": 26,
+                                                "note": "Introduces unified intake workflows and roadmap milestones."
+                                    },
+                                    {
+                                                "type": "Demo",
+                                                "start": 26,
+                                                "end": 76,
+                                                "note": "Macro UI walkthrough of Slack triage, cycles, and live progress."
+                                    },
+                                    {
+                                                "type": "CTA",
+                                                "start": 76,
+                                                "end": 92.5,
+                                                "note": "Minimalist Linear lockup and availability note."
+                                    }
+                        ],
+                        "verdict": {
+                                    "what_worked": "Unmatched craft and visual restraint that reinforces brand positioning.",
+                                    "what_hurt": "Slower middle beat could trim 6–8 seconds for tighter retention."
+                        },
+                        "tags": [
+                                    "Design",
+                                    "UI-First (<5s)",
+                                    "Premium"
+                        ]
+            },
+            {
+                        "id": "x_2132557293476823053",
+                        "title": "Stripe Billing v3: Usage-Based Pricing Without Engineering Overhead",
+                        "company": "Stripe",
+                        "handle": "stripe",
+                        "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/stripe/default.svg",
+                        "local_video_path": "vault_build/videos/x_2132557293476823053.mp4",
+                        "local_thumb_path": "vault_build/thumbs/x_2132557293476823053.jpg",
+                        "video_url": "",
+                        "thumb_url": "",
+                        "source_video_url": "",
+                        "post_url": "https://x.com/stripe",
+                        "duration_sec": 86.0,
+                        "orientation": "landscape",
+                        "created_at": "Fri Dec 11 14:15:00 +0000 2026",
+                        "human_reviewed": true,
+                        "is_yc": true,
+                        "pacing_score": 84,
+                        "industry": "Fintech",
+                        "format": "Kinetic Type",
+                        "video_type": "Product Launch",
+                        "tone": "Premium",
+                        "quality_tier": "Standout",
+                        "metrics": {
+                                    "likes": 3180,
+                                    "views": 540000,
+                                    "bookmarks": 1410,
+                                    "retweets": 520
+                        },
+                        "motion_signals": {
+                                    "has_ui_demo": true,
+                                    "ui_first_seconds": 6,
+                                    "hook_style": "Data-driven revenue counter morphing into dashboard UI",
+                                    "motion_style_notes": "Crisp isometric cards, luminous gradients, and tight editorial rhythm.",
+                                    "visual_observations": [
+                                                "Translates complex metering logic into a 3-step visual flow.",
+                                                "Consistent grid alignment across every screen transition."
+                                    ]
+                        },
+                        "segments": [
+                                    {
+                                                "type": "Hook",
+                                                "start": 0,
+                                                "end": 8,
+                                                "note": "Live API meter ticks upward as pricing tiers auto-scale."
+                                    },
+                                    {
+                                                "type": "Problem",
+                                                "start": 8,
+                                                "end": 20,
+                                                "note": "Shows fragmented billing scripts and invoice reconciliation bugs."
+                                    },
+                                    {
+                                                "type": "Demo",
+                                                "start": 20,
+                                                "end": 62,
+                                                "note": "Walks through meters, credit grants, and real-time revenue charts."
+                                    },
+                                    {
+                                                "type": "Social Proof",
+                                                "start": 62,
+                                                "end": 74,
+                                                "note": "Enterprise AI teams running usage billing at scale."
+                                    },
+                                    {
+                                                "type": "CTA",
+                                                "start": 74,
+                                                "end": 86,
+                                                "note": "Clean Stripe wordmark and docs URL."
+                                    }
+                        ],
+                        "verdict": {
+                                    "what_worked": "Makes infrastructure-heavy fintech feel visually tangible and fast.",
+                                    "what_hurt": "Could highlight migration time from legacy subscriptions sooner."
+                        },
+                        "tags": [
+                                    "Fintech",
+                                    "YC",
+                                    "UI Demo",
+                                    "Premium"
+                        ]
+            },
+            {
+                        "id": "x_2132557293476823054",
+                        "title": "OpenAI Realtime Studio: Voice-to-Action Workflows in Milliseconds",
+                        "company": "OpenAI",
+                        "handle": "openai",
+                        "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/openai/default.svg",
+                        "local_video_path": "vault_build/videos/x_2132557293476823054.mp4",
+                        "local_thumb_path": "vault_build/thumbs/x_2132557293476823054.jpg",
+                        "video_url": "",
+                        "thumb_url": "",
+                        "source_video_url": "",
+                        "post_url": "https://x.com/openai",
+                        "duration_sec": 139.8,
+                        "orientation": "landscape",
+                        "created_at": "Thu Dec 10 17:45:00 +0000 2026",
+                        "human_reviewed": false,
+                        "is_yc": false,
+                        "pacing_score": 82,
+                        "industry": "AI & Agents",
+                        "format": "Live-Action",
+                        "video_type": "Product Launch",
+                        "tone": "Cinematic",
+                        "quality_tier": "Standout",
+                        "metrics": {
+                                    "likes": 19400,
+                                    "views": 4200000,
+                                    "bookmarks": 6800,
+                                    "retweets": 3900
+                        },
+                        "motion_signals": {
+                                    "has_ui_demo": true,
+                                    "ui_first_seconds": 18,
+                                    "hook_style": "Human-first lifestyle opener cutting into live voice demo",
+                                    "motion_style_notes": "Warm live-action cinematography intercut with clean 3D screen inserts.",
+                                    "visual_observations": [
+                                                "Strong narrative continuity keeps a 2+ minute launch film engaging.",
+                                                "Audio ducking between room ambience and UI voice response is seamless."
+                                    ]
+                        },
+                        "segments": [
+                                    {
+                                                "type": "Hook",
+                                                "start": 0,
+                                                "end": 14,
+                                                "note": "Founder talks naturally to desktop assistant during morning prep."
+                                    },
+                                    {
+                                                "type": "Product Intro",
+                                                "start": 14,
+                                                "end": 34,
+                                                "note": "Reveals zero-latency voice waveform and live screen context."
+                                    },
+                                    {
+                                                "type": "Demo",
+                                                "start": 34,
+                                                "end": 108,
+                                                "note": "End-to-end live-action and UI walkthrough across email, calendar, and code."
+                                    },
+                                    {
+                                                "type": "Feature Reveal",
+                                                "start": 108,
+                                                "end": 126,
+                                                "note": "Shows custom tool connectors and privacy controls."
+                                    },
+                                    {
+                                                "type": "CTA",
+                                                "start": 126,
+                                                "end": 139.8,
+                                                "note": "Clean end card with availability across desktop and mobile."
+                                    }
+                        ],
+                        "verdict": {
+                                    "what_worked": "Feels like a mini-film while still demonstrating real product capability.",
+                                    "what_hurt": "Product UI takes 18 seconds to appear—risky for cold X feeds."
+                        },
+                        "tags": [
+                                    "AI & Agents",
+                                    "Cinematic",
+                                    "UI Demo"
+                        ]
+            },
+            {
+                        "id": "x_2132557293476823055",
+                        "title": "Supabase Branching 2.0: Instant Preview Databases for Every PR",
+                        "company": "Supabase",
+                        "handle": "supabase",
+                        "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/supabase/default.svg",
+                        "local_video_path": "vault_build/videos/x_2132557293476823055.mp4",
+                        "local_thumb_path": "vault_build/thumbs/x_2132557293476823055.jpg",
+                        "video_url": "",
+                        "thumb_url": "",
+                        "source_video_url": "",
+                        "post_url": "https://x.com/supabase",
+                        "duration_sec": 68.0,
+                        "orientation": "landscape",
+                        "created_at": "Wed Dec 09 16:20:00 +0000 2026",
+                        "human_reviewed": false,
+                        "is_yc": true,
+                        "pacing_score": 89,
+                        "industry": "Data",
+                        "format": "3D Product Film",
+                        "video_type": "Feature Drop",
+                        "tone": "Technical",
+                        "quality_tier": "Standout",
+                        "metrics": {
+                                    "likes": 2150,
+                                    "views": 284000,
+                                    "bookmarks": 920,
+                                    "retweets": 410
+                        },
+                        "motion_signals": {
+                                    "has_ui_demo": true,
+                                    "ui_first_seconds": 6,
+                                    "hook_style": "3D git-branch node splitting into live Postgres instances",
+                                    "motion_style_notes": "Dark emerald lighting accents with razor-sharp terminal overlays.",
+                                    "visual_observations": [
+                                                "Visual metaphor of git branches maps 1-to-1 to database forks.",
+                                                "Tight 68-second runtime leaves zero wasted frames."
+                                    ]
+                        },
+                        "segments": [
+                                    {
+                                                "type": "Hook",
+                                                "start": 0,
+                                                "end": 6,
+                                                "note": "A single GitHub PR triggers an isolated Postgres branch in 3D."
+                                    },
+                                    {
+                                                "type": "Demo",
+                                                "start": 6,
+                                                "end": 44,
+                                                "note": "Live schema migration, seed data, and automatic merge cleanup."
+                                    },
+                                    {
+                                                "type": "Feature Reveal",
+                                                "start": 44,
+                                                "end": 58,
+                                                "note": "Edge functions and auth policies cloned automatically per branch."
+                                    },
+                                    {
+                                                "type": "CTA",
+                                                "start": 58,
+                                                "end": 68,
+                                                "note": "Enable in dashboard CTA with Supabase Launch Week badge."
+                                    }
+                        ],
+                        "verdict": {
+                                    "what_worked": "Punchy runtime and unmistakable developer-first visual language.",
+                                    "what_hurt": "Could show rollback safety in one quick 3-second beat."
+                        },
+                        "tags": [
+                                    "Data",
+                                    "YC",
+                                    "Fast-Paced",
+                                    "3D"
+                        ]
+            },
+            {
+                        "id": "x_2132557293476823056",
+                        "title": "Figma Sites: Ship Responsive Production Pages Straight From Canvas",
+                        "company": "Figma",
+                        "handle": "figma",
+                        "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg",
+                        "local_video_path": "vault_build/videos/x_2132557293476823056.mp4",
+                        "local_thumb_path": "vault_build/thumbs/x_2132557293476823056.jpg",
+                        "video_url": "",
+                        "thumb_url": "",
+                        "source_video_url": "",
+                        "post_url": "https://x.com/figma",
+                        "duration_sec": 95.0,
+                        "orientation": "landscape",
+                        "created_at": "Tue Dec 08 18:10:00 +0000 2026",
+                        "human_reviewed": true,
+                        "is_yc": false,
+                        "pacing_score": 86,
+                        "industry": "Marketing",
+                        "format": "Kinetic Type",
+                        "video_type": "Product Launch",
+                        "tone": "Playful",
+                        "quality_tier": "Standout",
+                        "metrics": {
+                                    "likes": 5410,
+                                    "views": 890000,
+                                    "bookmarks": 2230,
+                                    "retweets": 980
+                        },
+                        "motion_signals": {
+                                    "has_ui_demo": true,
+                                    "ui_first_seconds": 4,
+                                    "hook_style": "Playful multiplayer cursors snapping a layout straight to live URL",
+                                    "motion_style_notes": "Bouncy spring physics, bold brand color accents, and rhythmic beat cuts.",
+                                    "visual_observations": [
+                                                "Multiplayer cursor choreography immediately signals Figma's identity.",
+                                                "Smooth morph from desktop breakpoint to mobile frame."
+                                    ]
+                        },
+                        "segments": [
+                                    {
+                                                "type": "Hook",
+                                                "start": 0,
+                                                "end": 8,
+                                                "note": "Four cursors drag a hero frame and hit Publish straight to a live domain."
+                                    },
+                                    {
+                                                "type": "Product Intro",
+                                                "start": 8,
+                                                "end": 22,
+                                                "note": "Positions Figma Sites as zero-handoff web publishing."
+                                    },
+                                    {
+                                                "type": "Demo",
+                                                "start": 22,
+                                                "end": 68,
+                                                "note": "Responsive breakpoints, scroll interactions, and CMS collections."
+                                    },
+                                    {
+                                                "type": "Feature Reveal",
+                                                "start": 68,
+                                                "end": 84,
+                                                "note": "Custom code components and instant SEO metadata."
+                                    },
+                                    {
+                                                "type": "CTA",
+                                                "start": 84,
+                                                "end": 95,
+                                                "note": "Try Figma Sites today end card."
+                                    }
+                        ],
+                        "verdict": {
+                                    "what_worked": "Energetic pacing and unmistakable brand craft that drives massive shares.",
+                                    "what_hurt": "Rapid feature montage at 0:68 flashes past CMS details quickly."
+                        },
+                        "tags": [
+                                    "Marketing",
+                                    "UI-First (<5s)",
+                                    "Playful"
+                        ]
+            },
+            {
+                        "id": "x_2132557293476823057",
+                        "title": "PostHog Max AI: Ask Your Product Analytics Anything",
+                        "company": "PostHog",
+                        "handle": "posthog",
+                        "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/posthog/default.svg",
+                        "local_video_path": "vault_build/videos/x_2132557293476823057.mp4",
+                        "local_thumb_path": "vault_build/thumbs/x_2132557293476823057.jpg",
+                        "video_url": "",
+                        "thumb_url": "",
+                        "source_video_url": "",
+                        "post_url": "https://x.com/posthog",
+                        "duration_sec": 64.0,
+                        "orientation": "landscape",
+                        "created_at": "Mon Dec 07 13:40:00 +0000 2026",
+                        "human_reviewed": false,
+                        "is_yc": true,
+                        "pacing_score": 83,
+                        "industry": "B2B SaaS",
+                        "format": "Cinematic / Parody",
+                        "video_type": "Feature Drop",
+                        "tone": "Playful",
+                        "quality_tier": "Solid",
+                        "metrics": {
+                                    "likes": 1390,
+                                    "views": 176000,
+                                    "bookmarks": 510,
+                                    "retweets": 215
+                        },
+                        "motion_signals": {
+                                    "has_ui_demo": true,
+                                    "ui_first_seconds": 11,
+                                    "hook_style": "Deadpan founder skit contrasting SQL headaches with one-line prompt",
+                                    "motion_style_notes": "Snappy jump cuts from live skit directly into zoomed-in analytics charts.",
+                                    "visual_observations": [
+                                                "Self-aware humor earns attention in the first 10 seconds.",
+                                                "Instant payoff when plain English generates a working funnel + SQL."
+                                    ]
+                        },
+                        "segments": [
+                                    {
+                                                "type": "Hook",
+                                                "start": 0,
+                                                "end": 11,
+                                                "note": "Engineer stares at a 90-line broken SQL query before tossing the keyboard."
+                                    },
+                                    {
+                                                "type": "Demo",
+                                                "start": 11,
+                                                "end": 44,
+                                                "note": "Types one question into Max AI and gets funnel charts + session replays."
+                                    },
+                                    {
+                                                "type": "Feature Reveal",
+                                                "start": 44,
+                                                "end": 55,
+                                                "note": "One-click dashboard pinning and alert setup."
+                                    },
+                                    {
+                                                "type": "CTA",
+                                                "start": 55,
+                                                "end": 64,
+                                                "note": "Hedgehog mascot wink and free tier CTA."
+                                    }
+                        ],
+                        "verdict": {
+                                    "what_worked": "Memorable founder personality that stands out from generic SaaS reels.",
+                                    "what_hurt": "Opening skit slightly delays first glimpse of the product UI."
+                        },
+                        "tags": [
+                                    "B2B SaaS",
+                                    "YC",
+                                    "Playful"
+                        ]
+            },
+            {
+                        "id": "x_2132557293476823058",
+                        "title": "Cloudflare AI Firewall: Real-Time Prompt Injection Defense at the Edge",
+                        "company": "Cloudflare",
+                        "handle": "cloudflare",
+                        "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/cloudflare/default.svg",
+                        "local_video_path": "vault_build/videos/x_2132557293476823058.mp4",
+                        "local_thumb_path": "vault_build/thumbs/x_2132557293476823058.jpg",
+                        "video_url": "",
+                        "thumb_url": "",
+                        "source_video_url": "",
+                        "post_url": "https://x.com/cloudflare",
+                        "duration_sec": 78.0,
+                        "orientation": "landscape",
+                        "created_at": "Sun Dec 06 11:05:00 +0000 2026",
+                        "human_reviewed": false,
+                        "is_yc": false,
+                        "pacing_score": 76,
+                        "industry": "Security",
+                        "format": "Hybrid",
+                        "video_type": "Product Launch",
+                        "tone": "Technical",
+                        "quality_tier": "Solid",
+                        "metrics": {
+                                    "likes": 980,
+                                    "views": 148000,
+                                    "bookmarks": 430,
+                                    "retweets": 190
+                        },
+                        "motion_signals": {
+                                    "has_ui_demo": true,
+                                    "ui_first_seconds": 8,
+                                    "hook_style": "Live attack packet intercepted at global edge map",
+                                    "motion_style_notes": "Clean schematic network graphics transitioning into security logs.",
+                                    "visual_observations": [
+                                                "Visualizes invisible prompt-injection payloads with clear red/green state shifts.",
+                                                "Calm, authoritative pacing suits enterprise security buyers."
+                                    ]
+                        },
+                        "segments": [
+                                    {
+                                                "type": "Hook",
+                                                "start": 0,
+                                                "end": 8,
+                                                "note": "Malicious prompt payload hits an LLM endpoint and gets blocked in 4ms."
+                                    },
+                                    {
+                                                "type": "Problem",
+                                                "start": 8,
+                                                "end": 22,
+                                                "note": "Explains PII leakage and jailbreak risks in production AI apps."
+                                    },
+                                    {
+                                                "type": "Demo",
+                                                "start": 22,
+                                                "end": 58,
+                                                "note": "Shows one-toggle gateway rules, PII redaction, and live audit logs."
+                                    },
+                                    {
+                                                "type": "CTA",
+                                                "start": 58,
+                                                "end": 78,
+                                                "note": "Deploy on Cloudflare AI Gateway end slate."
+                                    }
+                        ],
+                        "verdict": {
+                                    "what_worked": "Communicates security urgency clearly without fearmongering.",
+                                    "what_hurt": "Outro CTA runs 20 seconds—could end 10 seconds tighter."
+                        },
+                        "tags": [
+                                    "Security",
+                                    "UI Demo",
+                                    "Enterprise"
+                        ]
+            },
+            {
+                        "id": "x_2132557293476823059",
+                        "title": "Raycast for iOS: Your Desktop Command Bar, Now in Your Pocket",
+                        "company": "Raycast",
+                        "handle": "raycastapp",
+                        "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/raycast/default.svg",
+                        "local_video_path": "vault_build/videos/x_2132557293476823059.mp4",
+                        "local_thumb_path": "vault_build/thumbs/x_2132557293476823059.jpg",
+                        "video_url": "",
+                        "thumb_url": "",
+                        "source_video_url": "",
+                        "post_url": "https://x.com/raycastapp",
+                        "duration_sec": 82.0,
+                        "orientation": "landscape",
+                        "created_at": "Sat Dec 05 15:00:00 +0000 2026",
+                        "human_reviewed": true,
+                        "is_yc": false,
+                        "pacing_score": 93,
+                        "industry": "Consumer",
+                        "format": "3D Product Film",
+                        "video_type": "Product Launch",
+                        "tone": "High-Energy",
+                        "quality_tier": "Standout",
+                        "metrics": {
+                                    "likes": 6250,
+                                    "views": 960000,
+                                    "bookmarks": 2740,
+                                    "retweets": 1120
+                        },
+                        "motion_signals": {
+                                    "has_ui_demo": true,
+                                    "ui_first_seconds": 2,
+                                    "hook_style": "Desktop command bar folding seamlessly into a 3D iPhone silhouette",
+                                    "motion_style_notes": "Razor-sharp match cuts on percussive drum hits with crimson highlights.",
+                                    "visual_observations": [
+                                                "Match-cut from MacBook screen to iPhone screen at 0:02 is an instant scroll-stopper.",
+                                                "Every feature beat lands tightly on the soundtrack pulse."
+                                    ]
+                        },
+                        "segments": [
+                                    {
+                                                "type": "Hook",
+                                                "start": 0,
+                                                "end": 7,
+                                                "note": "Command bar folds off a Mac screen straight into an iPhone in hand."
+                                    },
+                                    {
+                                                "type": "Product Intro",
+                                                "start": 7,
+                                                "end": 19,
+                                                "note": "Introduces synced snippets, quick links, and AI chat on iOS."
+                                    },
+                                    {
+                                                "type": "Demo",
+                                                "start": 19,
+                                                "end": 58,
+                                                "note": "Rapid-fire walkthrough of widgets, voice notes, and Cloud Sync."
+                                    },
+                                    {
+                                                "type": "Feature Reveal",
+                                                "start": 58,
+                                                "end": 72,
+                                                "note": "Action button integration and dark-mode keyboard shortcuts."
+                                    },
+                                    {
+                                                "type": "CTA",
+                                                "start": 72,
+                                                "end": 82,
+                                                "note": "App Store download badge and signature Raycast sonic logo."
+                                    }
+                        ],
+                        "verdict": {
+                                    "what_worked": "Best-in-class 2-second visual hook and relentless rhythmic energy.",
+                                    "what_hurt": "Very few flaws—fast cuts reward rewatching."
+                        },
+                        "tags": [
+                                    "Consumer",
+                                    "UI-First (<5s)",
+                                    "Fast-Paced",
+                                    "3D"
+                        ]
+            }
+];
+
+        const STATE = {
+            videos: [],
+            savedIds: new Set(),
+            nav: "all",        // all | latest | yc | saved
+            brand: null,       // company name or null
+            category: "all",   // all | yc | <industry>
+            sort: "latest",    // latest | views | likes | pacing
+            query: "",
+            page: 1,
+            perPage: 18,
+            activeVideoId: null,
+            activeTab: "scenes",
+            simulatedTime: 0,
+            usingFallbackPlayer: false,
+            playbackRates: [0.75, 1, 1.25, 1.5, 2],
+            rateIdx: 1
+        };
+
+        // Load saved IDs from localStorage
+        try {
+            const rawSaved = JSON.parse(localStorage.getItem("om_vault_saved") || "[]");
+            if (Array.isArray(rawSaved)) rawSaved.forEach((id) => STATE.savedIds.add(id));
+        } catch (_) {}
+
+        function persistSaved() {
+            try {
+                localStorage.setItem("om_vault_saved", JSON.stringify(Array.from(STATE.savedIds)));
+            } catch (_) {}
+        }
+
+        // Helpers
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function formatCompact(num) {
+            const n = Number(num) || 0;
+            if (n >= 1000000) return (n / 1000000).toFixed(n >= 10000000 ? 0 : 1).replace(/\.0$/, "") + "M";
+            if (n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "K";
+            return String(n);
+        }
+
+        function formatClock(sec) {
+            const s = Math.max(0, Math.floor(Number(sec) || 0));
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+        }
+
+        function formatShortTime(sec) {
+            const s = Math.max(0, Math.round(Number(sec) || 0));
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return m + ":" + String(r).padStart(2, "0");
+        }
+
+        function formatSecLabel(sec) {
+            const v = Number(sec) || 0;
+            if (v < 10 && v % 1 !== 0) return v.toFixed(1) + "s";
+            return Math.round(v) + "s";
+        }
+
+        function parseDateValue(dateStr) {
+            if (!dateStr) return 0;
+            const t = Date.parse(dateStr);
+            return Number.isNaN(t) ? 0 : t;
+        }
+
+        function formatMonthYear(dateStr) {
+            const ts = parseDateValue(dateStr);
+            if (!ts) return "2026";
+            const d = new Date(ts);
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            return months[d.getMonth()] + " " + d.getFullYear();
+        }
+
+        function formatRelativeDate(dateStr) {
+            const ts = parseDateValue(dateStr);
+            if (!ts) return "Recent";
+            const diffDays = Math.floor((Date.now() - ts) / 86400000);
+            if (diffDays <= 0) return "Today";
+            if (diffDays === 1) return "1d ago";
+            if (diffDays < 30) return diffDays + "d ago";
+            return formatMonthYear(dateStr);
+        }
+
+        function getInitials(name) {
+            const parts = String(name || "?").trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+
+        function getRoleColor(type) {
+            return ROLE_COLORS[type] || "#64748b";
+        }
+
+        function makeFallbackThumbSvg(video) {
+            const safeTitle = escapeHtml((video.title || "").slice(0, 44));
+            const safeCompany = escapeHtml((video.company || "").toUpperCase());
+            const safeFormat = escapeHtml(video.format || video.industry || "Launch Film");
+            const svg =
+                `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">` +
+                `<defs>` +
+                `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
+                `<stop offset="0%" stop-color="#141c2e"/>` +
+                `<stop offset="55%" stop-color="#0d111a"/>` +
+                `<stop offset="100%" stop-color="#090b10"/>` +
+                `</linearGradient>` +
+                `<radialGradient id="r" cx="50%" cy="0%" r="75%">` +
+                `<stop offset="0%" stop-color="#0068ff" stop-opacity="0.24"/>` +
+                `<stop offset="100%" stop-color="#0068ff" stop-opacity="0"/>` +
+                `</radialGradient>` +
+                `</defs>` +
+                `<rect width="640" height="360" fill="url(#g)"/>` +
+                `<rect width="640" height="360" fill="url(#r)"/>` +
+                `<text x="320" y="152" text-anchor="middle" fill="#60a5fa" font-family="Inter,sans-serif" font-size="13" font-weight="600" letter-spacing="2">${safeCompany}</text>` +
+                `<text x="320" y="190" text-anchor="middle" fill="#f4f6fb" font-family="Archivo,Inter,sans-serif" font-size="22" font-weight="700">${safeTitle}</text>` +
+                `<text x="320" y="220" text-anchor="middle" fill="#8895ad" font-family="Inter,sans-serif" font-size="14">${safeFormat}</text>` +
+                `</svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        const THESVG_BASE = "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/";
+        const THESVG_SLUGS = {
+            "openai": "openai",
+            "google": "google",
+            "claude": "claude",
+            "anthropic": "anthropic",
+            "figma": "figma",
+            "linear": "linear",
+            "framer": "framer",
+            "perplexity": "perplexity",
+            "elevenlabs": "elevenlabs",
+            "replit": "replit",
+            "runway": "runway",
+            "firecrawl": "firecrawl",
+            "lovable": "lovable",
+            "cursor": "cursor",
+            "mistral ai": "mistral",
+            "mistral": "mistral",
+            "deel": "deel",
+            "vercel": "vercel",
+            "supabase": "supabase",
+            "stripe": "stripe",
+            "notion": "notion",
+            "raycast": "raycast",
+            "loom": "loom",
+            "resend": "resend",
+            "posthog": "posthog",
+            "clerk": "clerk",
+            "neon": "neon",
+            "xai": "xai",
+            "grok": "grok",
+            "midjourney": "midjourney",
+            "ramp": "ramp",
+            "brex": "brex",
+            "retool": "retool",
+            "browser use": "browser-use",
+            "pika": "pika",
+            "arc": "arc",
+            "shopify": "shopify",
+            "cloudflare": "cloudflare",
+            "github": "github",
+            "slack": "slack",
+            "discord": "discord"
+        };
+
+        function resolveBrandLogo(raw) {
+            if (raw.logo_url) return raw.logo_url;
+            const key = String(raw.company || "").trim().toLowerCase();
+            if (THESVG_SLUGS[key]) {
+                return THESVG_BASE + THESVG_SLUGS[key] + "/default.svg";
+            }
+            return "";
+        }
+
+        function parseDurationSec(raw) {
+            if (typeof raw.duration_sec === "number" && raw.duration_sec > 0) return raw.duration_sec;
+            if (typeof raw.duration === "number" && raw.duration > 0) return raw.duration;
+            if (typeof raw.duration === "string" && raw.duration.includes(":")) {
+                const parts = raw.duration.split(":").map(Number);
+                if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
+                    return Math.max(1, parts[0] * 60 + parts[1]);
+                }
+            }
+            return 60;
+        }
+
+        function normalizeVideo(raw) {
+            const duration = parseDurationSec(raw);
+            const rawSegments = Array.isArray(raw.segments) ? raw.segments : [];
+            const segments = rawSegments
+                .map((s) => {
+                    const start = Math.max(0, Math.min(duration, Number(s.start) || 0));
+                    const end = Math.max(start + 0.5, Math.min(duration, Number(s.end) || duration));
+                    return {
+                        type: s.type || "Demo",
+                        start: start,
+                        end: end,
+                        note: s.note || ""
+                    };
+                })
+                .filter((s) => s.start < duration)
+                .sort((a, b) => a.start - b.start);
+
+            const metrics = raw.metrics || {};
+            const categories = Array.isArray(raw.categories) && raw.categories.length
+                ? raw.categories.map((c) => String(c).trim()).filter(Boolean)
+                : [String(raw.industry || raw.category || "AI & Agents").trim()];
+
+            const primaryIndustry = raw.industry || categories[0] || "AI & Agents";
+            const isYc = Boolean(
+                raw.is_yc ||
+                (Array.isArray(raw.tags) && raw.tags.some((t) => /^yc/i.test(String(t)))) ||
+                (raw.batch && /^yc/i.test(String(raw.batch))) ||
+                (raw.batchGroup && /^yc/i.test(String(raw.batchGroup)))
+            );
+
+            const createdStr = raw.created_at || raw.publishedAt || raw.published_at || "";
+
+            return {
+                id: String(raw.id || Math.random().toString(36).slice(2)),
+                title: raw.title || "Untitled Launch Video",
+                company: raw.company || "Startup",
+                handle: raw.handle || "",
+                logo_url: resolveBrandLogo(raw),
+                thumb_url: raw.thumb_url || raw.thumbnailUrl || raw.local_thumb_path || raw.thumbnail || "",
+                local_thumb_path: raw.local_thumb_path || "",
+                video_url: raw.video_url || raw.videoUrl || "",
+                source_video_url: raw.source_video_url || "",
+                local_video_path: raw.local_video_path || "",
+                post_url: raw.post_url || "",
+                duration_sec: duration,
+                orientation: raw.orientation || "landscape",
+                created_at: createdStr,
+                relative_time: raw.relativeTime || "",
+                timestamp: parseDateValue(createdStr),
+                human_reviewed: Boolean(raw.human_reviewed),
+                is_yc: isYc,
+                batch: raw.batch || null,
+                pacing_score: Number(raw.pacing_score) || 75,
+                industry: primaryIndustry,
+                categories: categories,
+                format: raw.format || raw.posterSub || "Product Demo",
+                video_type: raw.video_type || "Product Launch",
+                tone: raw.tone || "Premium",
+                quality_tier: raw.quality_tier || "Solid",
+                metrics: {
+                    likes: Number(metrics.likes ?? raw.likes) || 0,
+                    views: Number(metrics.views ?? raw.views) || 0,
+                    bookmarks: Number(metrics.bookmarks ?? raw.comments) || 0,
+                    retweets: Number(metrics.retweets ?? raw.reposts) || 0
+                },
+                motion_signals: raw.motion_signals || null,
+                segments: segments,
+                verdict: raw.verdict || null,
+                tags: Array.isArray(raw.tags) ? raw.tags : []
+            };
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.add("show");
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+        }
+
+        function renderBrandLogoHtml(video, sizeClass) {
+            const initials = escapeHtml(getInitials(video.company));
+            if (video.logo_url) {
+                return `<span class="${sizeClass}"><img src="${escapeHtml(video.logo_url)}" alt="${escapeHtml(video.company)}" loading="lazy" onerror="this.parentElement.textContent='${initials}'"></span>`;
+            }
+            return `<span class="${sizeClass}">${initials}</span>`;
+        }
+
+        // ================= DATA LOADING =================
+        async function loadVaultData() {
+            const candidates = ["vault_database.json", "./vault_database.json", "launch-vault-data.json", "./launch-vault-data.json"];
+            for (const url of candidates) {
+                try {
+                    const res = await fetch(url, { cache: "no-cache" });
+                    if (!res.ok) continue;
+                    const json = await res.json();
+                    const list = Array.isArray(json) ? json : (Array.isArray(json.videos) ? json.videos : null);
+                    if (list && list.length > 0) {
+                        return list.map(normalizeVideo);
+                    }
+                } catch (_) {}
+            }
+            return FALLBACK_SAMPLE.map(normalizeVideo);
+        }
+
+        // ================= FILTERING & SORTING =================
+        function getFilteredVideos() {
+            let list = STATE.videos.slice();
+
+            if (STATE.nav === "yc" || STATE.category === "yc") {
+                list = list.filter((v) => v.is_yc);
+            } else if (STATE.nav === "saved") {
+                list = list.filter((v) => STATE.savedIds.has(v.id));
+            }
+
+            if (STATE.brand) {
+                list = list.filter((v) => v.company === STATE.brand);
+            }
+
+            if (STATE.category !== "all" && STATE.category !== "yc") {
+                list = list.filter((v) => v.categories.includes(STATE.category) || v.industry === STATE.category);
+            }
+
+            if (STATE.query) {
+                const q = STATE.query.toLowerCase();
+                list = list.filter((v) => {
+                    const hay = [
+                        v.title, v.company, v.handle, v.industry, v.format, v.tone,
+                        v.tags.join(" "),
+                        v.motion_signals ? v.motion_signals.hook_style : ""
+                    ].join(" ").toLowerCase();
+                    return hay.includes(q);
+                });
+            }
+
+            if (STATE.sort === "views") {
+                list.sort((a, b) => b.metrics.views - a.metrics.views);
+            } else if (STATE.sort === "likes") {
+                list.sort((a, b) => b.metrics.likes - a.metrics.likes);
+            } else if (STATE.sort === "pacing") {
+                list.sort((a, b) => b.pacing_score - a.pacing_score);
+            } else {
+                list.sort((a, b) => b.timestamp - a.timestamp);
+            }
+
+            return list;
+        }
+
+        // ================= SIDEBAR & CATEGORIES RENDER =================
+        function renderSidebar() {
+            document.getElementById("countAll").textContent = STATE.videos.length;
+            document.getElementById("countYc").textContent = STATE.videos.filter((v) => v.is_yc).length;
+            document.getElementById("countSaved").textContent = STATE.savedIds.size;
+
+            document.querySelectorAll(".side-item[data-nav]").forEach((btn) => {
+                const active = !STATE.brand && btn.dataset.nav === STATE.nav;
+                btn.classList.toggle("active", active);
+            });
+
+            const brandMap = new Map();
+            STATE.videos.forEach((v) => {
+                if (!brandMap.has(v.company)) {
+                    brandMap.set(v.company, { company: v.company, count: 0, logo_url: v.logo_url });
+                }
+                const entry = brandMap.get(v.company);
+                entry.count += 1;
+                if (!entry.logo_url && v.logo_url) entry.logo_url = v.logo_url;
+            });
+
+            const brands = Array.from(brandMap.values()).sort((a, b) => b.count - a.count || a.company.localeCompare(b.company));
+            document.getElementById("brandsTotal").textContent = brands.length;
+
+            const brandsList = document.getElementById("brandsList");
+            brandsList.innerHTML = brands.map((b) => {
+                const isActive = STATE.brand === b.company;
+                return `
+                    <button class="side-item ${isActive ? "active" : ""}" data-brand="${escapeHtml(b.company)}">
+                        <span class="side-item-left">
+                            ${renderBrandLogoHtml(b, "brand-logo-chip")}
+                            <span>${escapeHtml(b.company)}</span>
+                        </span>
+                        <span class="side-count">${b.count}</span>
+                    </button>
+                `;
+            }).join("");
+
+            brandsList.querySelectorAll("[data-brand]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const company = btn.dataset.brand;
+                    STATE.brand = STATE.brand === company ? null : company;
+                    STATE.nav = "all";
+                    STATE.page = 1;
+                    closeMobileSidebar();
+                    if (STATE.activeVideoId) closeVideoDetail(true);
+                    renderAll();
+                });
+            });
+        }
+
+        function renderCategories() {
+            const ycCount = STATE.videos.filter((v) => v.is_yc).length;
+            const industryCounts = new Map();
+            STATE.videos.forEach((v) => {
+                const cats = v.categories && v.categories.length ? v.categories : [v.industry];
+                cats.forEach((c) => {
+                    if (c) industryCounts.set(c, (industryCounts.get(c) || 0) + 1);
+                });
+            });
+            const industries = Array.from(industryCounts.entries())
+                .sort((a, b) => b[1] - a[1]);
+
+            const pills = [
+                { key: "all", label: "All Categories", count: null },
+                { key: "yc", label: "YC Batches", count: ycCount }
+            ].concat(industries.map(([name, count]) => ({ key: name, label: name, count: null })));
+
+            const container = document.getElementById("categoryPills");
+            container.innerHTML = pills.map((p) => {
+                const active = STATE.category === p.key;
+                return `
+                    <button class="cat-pill ${active ? "active" : ""}" data-cat="${escapeHtml(p.key)}">
+                        <span>${escapeHtml(p.label)}</span>
+                        ${p.count !== null ? `<span class="pill-num">${p.count}</span>` : ""}
+                    </button>
+                `;
+            }).join("");
+
+            container.querySelectorAll("[data-cat]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    STATE.category = btn.dataset.cat;
+                    STATE.page = 1;
+                    renderAll();
+                });
+            });
+        }
+
+        // ================= FEED GRID RENDER =================
+        function renderFeed() {
+            const filtered = getFilteredVideos();
+            const total = filtered.length;
+            const totalPages = Math.max(1, Math.ceil(total / STATE.perPage));
+            if (STATE.page > totalPages) STATE.page = totalPages;
+
+            const startIdx = (STATE.page - 1) * STATE.perPage;
+            const pageItems = filtered.slice(startIdx, startIdx + STATE.perPage);
+
+            const summaryEl = document.getElementById("resultsSummary");
+            if (total === 0) {
+                summaryEl.textContent = "0 videos found";
+            } else {
+                summaryEl.textContent = `Showing ${startIdx + 1}–${Math.min(startIdx + pageItems.length, total)} of ${total} videos`;
+            }
+
+            const hasFilter = Boolean(STATE.brand || STATE.category !== "all" || STATE.nav !== "all" || STATE.query);
+            document.getElementById("clearFiltersBtn").classList.toggle("view-hidden", !hasFilter);
+
+            const grid = document.getElementById("videoGrid");
+            if (pageItems.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <p style="margin:0 0 8px;color:#fff;font-weight:600;">No launch videos match those filters.</p>
+                        <p style="margin:0;font-size:13px;">Try clearing your search or switching categories.</p>
+                    </div>
+                `;
+                document.getElementById("pagination").innerHTML = "";
+                return;
+            }
+
+            grid.innerHTML = pageItems.map((v) => {
+                const isSaved = STATE.savedIds.has(v.id);
+                const fallbackSvg = makeFallbackThumbSvg(v);
+                const thumbSrc = v.thumb_url ? escapeHtml(v.thumb_url) : fallbackSvg;
+                const badgeText = v.is_yc ? `YC · ${v.industry}` : v.industry;
+
+                return `
+                    <article class="video-card" data-video-id="${escapeHtml(v.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(v.title)}">
+                        <div class="thumb-wrap">
+                            <img class="thumb-img" src="${thumbSrc}" alt="${escapeHtml(v.title)}" loading="lazy" data-fallback="${escapeHtml(fallbackSvg)}">
+                            <button class="thumb-save-btn ${isSaved ? "saved" : ""}" data-save-id="${escapeHtml(v.id)}" title="${isSaved ? "Remove from saved" : "Save video"}" aria-label="Save video">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                            </button>
+                            <span class="thumb-duration">${formatShortTime(v.duration_sec)}</span>
+                            <div class="thumb-overlay-bottom">
+                                <span class="thumb-badge ${v.is_yc ? "yc-badge" : ""}">${escapeHtml(badgeText)}</span>
+                                <span class="thumb-badge">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    ${formatCompact(v.metrics.views)}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <h3 class="card-title">${escapeHtml(v.title)}</h3>
+                            <div class="card-company">
+                                ${renderBrandLogoHtml(v, "brand-logo-chip")}
+                                <span>${escapeHtml(v.company)}</span>
+                            </div>
+                            <div class="card-metrics">
+                                <div class="card-metrics-left">
+                                    <span class="metric-inline" title="Likes">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                        ${formatCompact(v.metrics.likes)}
+                                    </span>
+                                    <span class="metric-inline" title="Reposts">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                                        ${formatCompact(v.metrics.retweets)}
+                                    </span>
+                                    <span class="metric-inline" title="Bookmarks">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                                        ${formatCompact(v.metrics.bookmarks)}
+                                    </span>
+                                </div>
+                                <span>${v.relative_time || formatRelativeDate(v.created_at)}</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            // Attach fallback image handler safely without inline attribute quoting issues
+            grid.querySelectorAll(".thumb-img").forEach((img) => {
+                img.addEventListener("error", function () {
+                    const fb = this.getAttribute("data-fallback");
+                    if (fb && this.src !== fb) this.src = fb;
+                }, { once: true });
+            });
+
+            // Save button click
+            grid.querySelectorAll("[data-save-id]").forEach((btn) => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    toggleSaveVideo(btn.dataset.saveId);
+                });
+            });
+
+            // Card click -> open video player
+            grid.querySelectorAll("[data-video-id]").forEach((card) => {
+                const open = () => openVideoDetail(card.dataset.videoId, true);
+                card.addEventListener("click", open);
+                card.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        open();
+                    }
+                });
+            });
+
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            const nav = document.getElementById("pagination");
+            if (totalPages <= 1) {
+                nav.innerHTML = "";
+                return;
+            }
+
+            let html = `<button class="page-btn" data-page="${STATE.page - 1}" ${STATE.page === 1 ? "disabled" : ""}>Prev</button>`;
+            const maxVisible = 5;
+            let start = Math.max(1, STATE.page - 2);
+            let end = Math.min(totalPages, start + maxVisible - 1);
+            if (end - start < maxVisible - 1) start = Math.max(1, end - maxVisible + 1);
+
+            for (let p = start; p <= end; p++) {
+                html += `<button class="page-btn ${p === STATE.page ? "active" : ""}" data-page="${p}">${p}</button>`;
+            }
+            html += `<button class="page-btn" data-page="${STATE.page + 1}" ${STATE.page === totalPages ? "disabled" : ""}>Next</button>`;
+
+            nav.innerHTML = html;
+            nav.querySelectorAll("[data-page]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const p = Number(btn.dataset.page);
+                    if (p >= 1 && p <= totalPages) {
+                        STATE.page = p;
+                        renderFeed();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                });
+            });
+        }
+
+        function toggleSaveVideo(id) {
+            if (STATE.savedIds.has(id)) {
+                STATE.savedIds.delete(id);
+                showToast("Removed from Saved");
+            } else {
+                STATE.savedIds.add(id);
+                showToast("Saved to Launch Vault");
+            }
+            persistSaved();
+            renderSidebar();
+            if (STATE.activeVideoId === id) {
+                updateDetailSaveButton(id);
+            }
+            if (!STATE.activeVideoId) {
+                renderFeed();
+            }
+        }
+
+        // ================= VIDEO PLAYER & BREAKDOWN VIEW =================
+        const videoEl = document.getElementById("vaultVideo");
+        const centerPlayBtn = document.getElementById("centerPlayBtn");
+        const fallbackBanner = document.getElementById("videoFallbackBanner");
+
+        function getActiveVideo() {
+            return STATE.videos.find((v) => v.id === STATE.activeVideoId) || null;
+        }
+
+        function getCurrentPlayerTime(v) {
+            if (!STATE.usingFallbackPlayer && videoEl.readyState >= 1 && !Number.isNaN(videoEl.currentTime)) {
+                return videoEl.currentTime;
+            }
+            return STATE.simulatedTime;
+        }
+
+        function getPlayerDuration(v) {
+            if (!STATE.usingFallbackPlayer && videoEl.duration && Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
+                return videoEl.duration;
+            }
+            return v ? v.duration_sec : 60;
+        }
+
+        function seekPlayer(seconds) {
+            const v = getActiveVideo();
+            if (!v) return;
+            const dur = getPlayerDuration(v);
+            const clamped = Math.max(0, Math.min(dur, seconds));
+            STATE.simulatedTime = clamped;
+            if (!STATE.usingFallbackPlayer && videoEl.readyState >= 1) {
+                try { videoEl.currentTime = clamped; } catch (_) {}
+            }
+            syncTimelineUI();
+        }
+
+        function updateDetailSaveButton(id) {
+            const btn = document.getElementById("detailSaveBtn");
+            const label = document.getElementById("detailSaveLabel");
+            const saved = STATE.savedIds.has(id);
+            btn.classList.toggle("saved", saved);
+            label.textContent = saved ? "Saved" : "Save";
+        }
+
+        function computeLibraryMedianPacing() {
+            const scores = STATE.videos.map((v) => v.pacing_score).filter((n) => n > 0).sort((a, b) => a - b);
+            if (!scores.length) return 75;
+            const mid = Math.floor(scores.length / 2);
+            return scores.length % 2 === 0 ? Math.round((scores[mid - 1] + scores[mid]) / 2) : scores[mid];
+        }
+
+        function openVideoDetail(id, pushUrl, startAtSec) {
+            const v = STATE.videos.find((item) => item.id === id);
+            if (!v) return;
+
+            STATE.activeVideoId = id;
+            STATE.simulatedTime = Number(startAtSec) || 0;
+            STATE.usingFallbackPlayer = false;
+            STATE.rateIdx = 1;
+
+            document.getElementById("feedView").classList.add("view-hidden");
+            document.getElementById("detailView").classList.remove("view-hidden");
+            window.scrollTo(0, 0);
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+            requestAnimationFrame(() => {
+                window.scrollTo(0, 0);
+                document.documentElement.scrollTop = 0;
+                document.body.scrollTop = 0;
+            });
+
+            if (pushUrl) {
+                const url = new URL(window.location.href);
+                url.searchParams.set("v", id);
+                url.searchParams.delete("t");
+                history.pushState({ videoId: id }, "", url.pathname + url.search);
+            }
+
+            // Header logo + title + submeta
+            const logoBox = document.getElementById("detailLogoBox");
+            const initials = escapeHtml(getInitials(v.company));
+            logoBox.innerHTML = v.logo_url
+                ? `<img src="${escapeHtml(v.logo_url)}" alt="${escapeHtml(v.company)}" onerror="this.parentElement.textContent='${initials}'">`
+                : initials;
+
+            document.getElementById("detailTitle").textContent = v.title;
+            document.getElementById("detailSubmeta").innerHTML = `
+                <span class="company-name">${escapeHtml(v.company)}</span>
+                <span class="dot-sep">·</span>
+                <span>${formatMonthYear(v.created_at)}</span>
+                <span class="dot-sep">·</span>
+                <span class="detail-annotated">${v.human_reviewed ? "Human-reviewed" : "AI-annotated"}</span>
+            `;
+
+            // Metrics strip
+            const segCount = v.segments.length;
+            const avgSeg = segCount ? (v.duration_sec / segCount) : v.duration_sec;
+            const uiFirst = v.motion_signals && typeof v.motion_signals.ui_first_seconds === "number"
+                ? formatShortTime(v.motion_signals.ui_first_seconds)
+                : null;
+            const ctaSeg = v.segments.find((s) => s.type === "CTA");
+            const ctaInfo = ctaSeg
+                ? `${formatShortTime(ctaSeg.start)} · ${Math.round((ctaSeg.start / v.duration_sec) * 100)}%`
+                : null;
+
+            const metricItems = [
+                `<span>Length <strong>${formatShortTime(v.duration_sec)}</strong></span>`,
+                segCount ? `<span>Segments <strong>${segCount} · ${formatSecLabel(avgSeg)} avg</strong></span>` : "",
+                uiFirst ? `<span>Product on screen <strong>${uiFirst}</strong></span>` : "",
+                ctaInfo ? `<span>Call to action <strong>${ctaInfo}</strong></span>` : "",
+                `<span>Format <strong>${escapeHtml(v.format)}</strong></span>`,
+                `<span>Views <strong>${formatCompact(v.metrics.views)}</strong></span>`
+            ].filter(Boolean);
+
+            document.getElementById("detailMetrics").innerHTML = metricItems.join("");
+
+            // Actions
+            const postLink = document.getElementById("detailPostLink");
+            const fallbackPost = document.getElementById("fallbackPostLink");
+            if (v.post_url) {
+                postLink.href = v.post_url;
+                postLink.style.display = "inline-flex";
+                fallbackPost.href = v.post_url;
+                fallbackPost.style.display = "inline";
+            } else {
+                postLink.style.display = "none";
+                fallbackPost.style.display = "none";
+            }
+            updateDetailSaveButton(v.id);
+
+            // Configure HTML5 Video sources with graceful fallback chain
+            fallbackBanner.classList.remove("show");
+            centerPlayBtn.classList.remove("hidden");
+            document.getElementById("ctrlSpeed").textContent = "1x";
+            videoEl.pause();
+            videoEl.playbackRate = 1;
+            videoEl.loop = false;
+            document.getElementById("ctrlLoop").classList.remove("active");
+
+            const posterUrl = v.thumb_url || makeFallbackThumbSvg(v);
+            videoEl.poster = posterUrl;
+
+            const videoSources = [v.video_url, v.source_video_url, v.local_video_path].filter(Boolean);
+            let sourceIdx = 0;
+
+            function tryNextVideoSource() {
+                if (sourceIdx < videoSources.length) {
+                    videoEl.src = videoSources[sourceIdx++];
+                    videoEl.load();
+                } else {
+                    STATE.usingFallbackPlayer = true;
+                    videoEl.removeAttribute("src");
+                    videoEl.load();
+                    fallbackBanner.classList.add("show");
+                }
+            }
+
+            videoEl.onerror = tryNextVideoSource;
+            videoEl.onloadedmetadata = () => {
+                STATE.usingFallbackPlayer = false;
+                fallbackBanner.classList.remove("show");
+                if (STATE.simulatedTime > 0) {
+                    try { videoEl.currentTime = STATE.simulatedTime; } catch (_) {}
+                }
+                syncTimelineUI();
+            };
+
+            tryNextVideoSource();
+
+            // Build Timeline, Summary, Scenes & Structure
+            renderTimeline(v);
+            renderSummaryCard(v, uiFirst, ctaInfo);
+            renderScenesTab(v);
+            renderStructureTab(v);
+            setActivePanelTab("scenes");
+            syncTimelineUI();
+        }
+
+        function closeVideoDetail(pushUrl) {
+            videoEl.pause();
+            STATE.activeVideoId = null;
+            document.getElementById("detailView").classList.add("view-hidden");
+            document.getElementById("feedView").classList.remove("view-hidden");
+
+            if (pushUrl) {
+                const url = new URL(window.location.href);
+                url.searchParams.delete("v");
+                url.searchParams.delete("t");
+                history.pushState({}, "", url.pathname + url.search);
+            }
+            renderFeed();
+        }
+
+        function renderTimeline(v) {
+            const chaptersEl = document.getElementById("timelineChapters");
+            const segmentsEl = document.getElementById("timelineSegments");
+            const segs = v.segments.length
+                ? v.segments
+                : [{ type: "Demo", start: 0, end: v.duration_sec, note: "Full launch video" }];
+
+            chaptersEl.innerHTML = segs.map((s, idx) => {
+                const pct = Math.max(6, ((s.end - s.start) / v.duration_sec) * 100);
+                return `<button class="timeline-chapter-label" data-seg-idx="${idx}" style="flex:${pct} 1 0%;" title="${escapeHtml(s.type)} (${formatShortTime(s.start)})">${escapeHtml(s.type)}</button>`;
+            }).join("");
+
+            segmentsEl.innerHTML = segs.map((s, idx) => {
+                const pct = Math.max(2, ((s.end - s.start) / v.duration_sec) * 100);
+                return `<div class="timeline-seg-bar" data-seg-idx="${idx}" style="flex:${pct} 1 0%;background:${getRoleColor(s.type)};" title="${escapeHtml(s.type)} · ${formatSecLabel(s.end - s.start)}"></div>`;
+            }).join("");
+
+            chaptersEl.querySelectorAll("[data-seg-idx]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const seg = segs[Number(btn.dataset.segIdx)];
+                    if (seg) seekPlayer(seg.start);
+                });
+            });
+        }
+
+        function renderSummaryCard(v, uiFirst, ctaInfo) {
+            const parts = [
+                `<strong>${escapeHtml(v.company)}'s ${formatShortTime(v.duration_sec)} ${escapeHtml(v.video_type.toLowerCase())}</strong>`,
+                v.segments.length ? ` runs ${v.segments.length} segments, averaging ${formatSecLabel(v.duration_sec / v.segments.length)} each.` : "."
+            ];
+            if (uiFirst) parts.push(` The product UI appears on screen at <strong>${uiFirst}</strong>.`);
+            if (ctaInfo) parts.push(` The call to action lands at <strong>${ctaInfo}</strong>.`);
+            if (v.motion_signals && v.motion_signals.motion_style_notes) {
+                parts.push(" " + escapeHtml(v.motion_signals.motion_style_notes));
+            }
+
+            let verdictHtml = "";
+            if (v.verdict && (v.verdict.what_worked || v.verdict.what_hurt)) {
+                verdictHtml = `
+                    <div class="verdict-grid">
+                        ${v.verdict.what_worked ? `
+                            <div class="verdict-box">
+                                <div class="verdict-label worked">What worked</div>
+                                <p>${escapeHtml(v.verdict.what_worked)}</p>
+                            </div>` : ""}
+                        ${v.verdict.what_hurt ? `
+                            <div class="verdict-box">
+                                <div class="verdict-label hurt">What could be tighter</div>
+                                <p>${escapeHtml(v.verdict.what_hurt)}</p>
+                            </div>` : ""}
+                    </div>
+                `;
+            }
+
+            let obsHtml = "";
+            const obs = v.motion_signals && Array.isArray(v.motion_signals.visual_observations)
+                ? v.motion_signals.visual_observations
+                : [];
+            if (obs.length) {
+                obsHtml = `<ul class="observations-list">${obs.map((o) => `<li>${escapeHtml(o)}</li>`).join("")}</ul>`;
+            }
+
+            document.getElementById("detailSummaryCard").innerHTML = `
+                <p class="detail-summary-lead">${parts.join("")}</p>
+                ${verdictHtml}
+                ${obsHtml}
+            `;
+        }
+
+        function renderScenesTab(v) {
+            const container = document.getElementById("tabScenes");
+            if (!v.segments.length) {
+                container.innerHTML = `<p style="color:var(--text-muted);font-size:13px;margin:8px 0;">No scene segments annotated for this video yet.</p>`;
+                return;
+            }
+
+            container.innerHTML = v.segments.map((s, idx) => {
+                const dur = Math.max(0.5, s.end - s.start);
+                const color = getRoleColor(s.type);
+                return `
+                    <button class="scene-card" data-scene-idx="${idx}">
+                        <div class="scene-card-head">
+                            <div class="scene-head-left">
+                                <span class="scene-index">${String(idx + 1).padStart(2, "0")}</span>
+                                <span class="role-dot" style="background:${color};"></span>
+                                <span class="scene-role-name">${escapeHtml(s.type)}</span>
+                            </div>
+                            <span class="scene-time-meta">${formatShortTime(s.start)} · ${formatSecLabel(dur)}</span>
+                        </div>
+                        ${s.note ? `<p class="scene-note">${escapeHtml(s.note)}</p>` : ""}
+                    </button>
+                `;
+            }).join("");
+
+            container.querySelectorAll("[data-scene-idx]").forEach((card) => {
+                card.addEventListener("click", () => {
+                    const seg = v.segments[Number(card.dataset.sceneIdx)];
+                    if (seg) {
+                        seekPlayer(seg.start);
+                        if (!STATE.usingFallbackPlayer && videoEl.paused) {
+                            videoEl.play().catch(() => {});
+                        }
+                    }
+                });
+            });
+        }
+
+        function renderStructureTab(v) {
+            const container = document.getElementById("tabStructure");
+            const segs = v.segments;
+            const maxDur = segs.length ? Math.max(...segs.map((s) => s.end - s.start)) : v.duration_sec;
+
+            // 1. Scene duration vertical bar chart
+            const barsHtml = segs.length
+                ? segs.map((s, idx) => {
+                    const dur = Math.max(0.5, s.end - s.start);
+                    const pct = Math.max(8, Math.round((dur / maxDur) * 100));
+                    return `
+                        <div class="dur-bar-col" data-struct-seg="${idx}" title="${escapeHtml(s.type)}: ${formatSecLabel(dur)}">
+                            <div class="dur-bar" style="height:${pct}%;background:${getRoleColor(s.type)};"></div>
+                            <span class="dur-label">${String(idx + 1).padStart(2, "0")}</span>
+                        </div>
+                    `;
+                }).join("")
+                : `<p style="color:var(--text-muted);font-size:12.5px;">No segment durations available.</p>`;
+
+            // 2. Time per role aggregation
+            const roleTotals = new Map();
+            let totalSegTime = 0;
+            segs.forEach((s) => {
+                const dur = Math.max(0.5, s.end - s.start);
+                roleTotals.set(s.type, (roleTotals.get(s.type) || 0) + dur);
+                totalSegTime += dur;
+            });
+            const denom = totalSegTime || v.duration_sec || 1;
+            const sortedRoles = Array.from(roleTotals.entries()).sort((a, b) => b[1] - a[1]);
+
+            const stackedHtml = sortedRoles.map(([role, sec]) => {
+                const pct = Math.max(2, (sec / denom) * 100);
+                return `<div class="role-stacked-seg" style="width:${pct}%;background:${getRoleColor(role)};" title="${escapeHtml(role)} (${Math.round(pct)}%)"></div>`;
+            }).join("");
+
+            const roleRowsHtml = sortedRoles.map(([role, sec]) => {
+                const pct = Math.round((sec / denom) * 100);
+                return `
+                    <div class="role-row">
+                        <span class="role-row-left">
+                            <span class="role-dot" style="background:${getRoleColor(role)};"></span>
+                            <span>${escapeHtml(role)}</span>
+                        </span>
+                        <span class="role-row-right">
+                            <span class="role-row-sec">${formatSecLabel(sec)}</span>
+                            <span class="role-row-pct">${pct}%</span>
+                        </span>
+                    </div>
+                `;
+            }).join("");
+
+            // 3. Pacing score vs library median + histogram
+            const median = computeLibraryMedianPacing();
+            const diffPct = median ? Math.round(((v.pacing_score - median) / median) * 100) : 0;
+            const diffLabel = diffPct >= 0 ? `+${diffPct}%` : `${diffPct}%`;
+
+            const buckets = new Array(10).fill(0);
+            STATE.videos.forEach((item) => {
+                const b = Math.min(9, Math.max(0, Math.floor((item.pacing_score || 0) / 10)));
+                buckets[b] += 1;
+            });
+            const maxBucket = Math.max(1, ...buckets);
+            const activeBucket = Math.min(9, Math.max(0, Math.floor((v.pacing_score || 0) / 10)));
+
+            const histHtml = buckets.map((cnt, idx) => {
+                const h = Math.max(10, Math.round((cnt / maxBucket) * 100));
+                return `<div class="pace-hist-bar ${idx === activeBucket ? "current" : ""}" style="height:${h}%;" title="${idx * 10}–${idx * 10 + 9}: ${cnt} videos"></div>`;
+            }).join("");
+
+            const tags = [
+                v.tone ? `Tone: ${v.tone}` : "",
+                v.format ? `Format: ${v.format}` : "",
+                v.motion_signals && v.motion_signals.hook_style ? `Hook: ${v.motion_signals.hook_style}` : ""
+            ].filter(Boolean);
+
+            container.innerHTML = `
+                <div class="struct-section">
+                    <div class="struct-head">
+                        <h3>Scene duration</h3>
+                        <span>max ${formatSecLabel(maxDur)}</span>
+                    </div>
+                    <div class="duration-chart">${barsHtml}</div>
+                </div>
+
+                <div class="struct-section">
+                    <div class="struct-head">
+                        <h3>Time per role</h3>
+                        <span>${segs.length} segments</span>
+                    </div>
+                    <div class="role-stacked-bar">${stackedHtml}</div>
+                    <div class="role-rows">${roleRowsHtml || '<span style="color:var(--text-muted);font-size:12.5px;">No role breakdown available.</span>'}</div>
+                </div>
+
+                <div class="struct-section">
+                    <div class="struct-head">
+                        <h3>Pace</h3>
+                        <span>AI pacing score</span>
+                    </div>
+                    <div class="pace-big">
+                        <span class="num">${v.pacing_score}</span>
+                        <span class="unit">/ 100</span>
+                    </div>
+                    <div class="pace-median">Library median: ${median} · ${diffLabel}</div>
+                    <div class="pace-hist">${histHtml}</div>
+                    <div class="pace-axis"><span>0</span><span>50</span><span>100</span></div>
+                    ${tags.length ? `<div class="signal-tags">${tags.map((t) => `<span class="signal-tag">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
+                </div>
+            `;
+
+            container.querySelectorAll("[data-struct-seg]").forEach((bar) => {
+                bar.addEventListener("click", () => {
+                    const seg = segs[Number(bar.dataset.structSeg)];
+                    if (seg) seekPlayer(seg.start);
+                });
+            });
+        }
+
+        function setActivePanelTab(tabName) {
+            STATE.activeTab = tabName;
+            document.querySelectorAll(".panel-tab").forEach((t) => {
+                const isActive = t.dataset.tab === tabName;
+                t.classList.toggle("active", isActive);
+                t.setAttribute("aria-selected", String(isActive));
+            });
+            document.getElementById("tabScenes").classList.toggle("view-hidden", tabName !== "scenes");
+            document.getElementById("tabStructure").classList.toggle("view-hidden", tabName !== "structure");
+        }
+
+        function syncTimelineUI() {
+            const v = getActiveVideo();
+            if (!v) return;
+            const cur = getCurrentPlayerTime(v);
+            const dur = getPlayerDuration(v);
+            const pct = Math.max(0, Math.min(100, (cur / dur) * 100));
+
+            document.getElementById("timelinePlayhead").style.left = pct + "%";
+            document.getElementById("timeReadout").textContent = `${formatClock(cur)} / ${formatClock(dur)}`;
+
+            // Highlight active segment across timeline & Scenes list
+            let activeIdx = -1;
+            for (let i = 0; i < v.segments.length; i++) {
+                if (cur >= v.segments[i].start && cur < v.segments[i].end) {
+                    activeIdx = i;
+                    break;
+                }
+            }
+            if (activeIdx === -1 && v.segments.length && cur >= v.segments[v.segments.length - 1].start) {
+                activeIdx = v.segments.length - 1;
+            }
+
+            document.querySelectorAll(".timeline-seg-bar").forEach((el, i) => el.classList.toggle("active", i === activeIdx));
+            document.querySelectorAll(".timeline-chapter-label").forEach((el, i) => el.classList.toggle("active", i === activeIdx));
+            document.querySelectorAll(".scene-card").forEach((el, i) => el.classList.toggle("active", i === activeIdx));
+        }
+
+        function updatePlayIcons() {
+            const playing = !videoEl.paused && !videoEl.ended;
+            document.getElementById("iconPlay").classList.toggle("view-hidden", playing);
+            document.getElementById("iconPause").classList.toggle("view-hidden", !playing);
+            centerPlayBtn.classList.toggle("hidden", playing);
+        }
+
+        function togglePlayPause() {
+            if (STATE.usingFallbackPlayer) {
+                showToast("Preview video file not loaded locally — use Watch on X");
+                return;
+            }
+            if (videoEl.paused) {
+                videoEl.play().catch(() => {});
+            } else {
+                videoEl.pause();
+            }
+        }
+
+        // ================= EVENT BINDINGS =================
+        function closeMobileSidebar() {
+            document.getElementById("sidebar").classList.remove("open");
+            document.getElementById("sidebarBackdrop").classList.remove("open");
+            document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+        }
+
+        document.getElementById("menuToggle").addEventListener("click", () => {
+            const sidebar = document.getElementById("sidebar");
+            const isOpen = sidebar.classList.toggle("open");
+            document.getElementById("sidebarBackdrop").classList.toggle("open", isOpen);
+            document.getElementById("menuToggle").setAttribute("aria-expanded", String(isOpen));
+        });
+        document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+
+        // Sidebar primary nav
+        document.querySelectorAll(".side-item[data-nav]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                STATE.nav = btn.dataset.nav;
+                STATE.brand = null;
+                STATE.page = 1;
+                if (STATE.nav === "latest") STATE.sort = "latest";
+                if (STATE.nav === "yc") STATE.category = "yc";
+                else if (STATE.category === "yc") STATE.category = "all";
+                closeMobileSidebar();
+                if (STATE.activeVideoId) closeVideoDetail(true);
+                renderAll();
+            });
+        });
+
+        // Search inputs (desktop + mobile synced)
+        const searchInput = document.getElementById("searchInput");
+        const mobileSearchInput = document.getElementById("mobileSearchInput");
+        function handleSearch(val) {
+            STATE.query = val.trim();
+            STATE.page = 1;
+            if (searchInput.value !== val) searchInput.value = val;
+            if (mobileSearchInput.value !== val) mobileSearchInput.value = val;
+            if (STATE.activeVideoId && STATE.query) closeVideoDetail(true);
+            renderFeed();
+        }
+        searchInput.addEventListener("input", (e) => handleSearch(e.target.value));
+        mobileSearchInput.addEventListener("input", (e) => handleSearch(e.target.value));
+
+        // Sort select
+        document.getElementById("sortSelect").addEventListener("change", (e) => {
+            STATE.sort = e.target.value;
+            STATE.page = 1;
+            renderFeed();
+        });
+
+        // Clear filters
+        document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+            STATE.nav = "all";
+            STATE.brand = null;
+            STATE.category = "all";
+            STATE.query = "";
+            STATE.page = 1;
+            searchInput.value = "";
+            mobileSearchInput.value = "";
+            renderAll();
+        });
+
+        // Logo reset
+        document.getElementById("vaultLogoReset").addEventListener("click", (e) => {
+            e.preventDefault();
+            if (STATE.activeVideoId) closeVideoDetail(true);
+            else window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Detail view controls
+        document.getElementById("backToExplore").addEventListener("click", () => closeVideoDetail(true));
+
+        document.getElementById("detailShareBtn").addEventListener("click", () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast("Video link copied");
+            }).catch(() => showToast("Copy link from address bar"));
+        });
+
+        document.getElementById("detailSaveBtn").addEventListener("click", () => {
+            if (STATE.activeVideoId) toggleSaveVideo(STATE.activeVideoId);
+        });
+
+        document.querySelectorAll(".panel-tab").forEach((tab) => {
+            tab.addEventListener("click", () => setActivePanelTab(tab.dataset.tab));
+        });
+
+        centerPlayBtn.addEventListener("click", togglePlayPause);
+        videoEl.addEventListener("click", togglePlayPause);
+        document.getElementById("ctrlPlayPause").addEventListener("click", togglePlayPause);
+        videoEl.addEventListener("play", updatePlayIcons);
+        videoEl.addEventListener("pause", updatePlayIcons);
+        videoEl.addEventListener("ended", updatePlayIcons);
+        videoEl.addEventListener("timeupdate", syncTimelineUI);
+
+        document.getElementById("ctrlPrevSeg").addEventListener("click", () => {
+            const v = getActiveVideo();
+            if (!v || !v.segments.length) return;
+            const cur = getCurrentPlayerTime(v);
+            let target = 0;
+            for (let i = v.segments.length - 1; i >= 0; i--) {
+                if (v.segments[i].start < cur - 1.2) {
+                    target = v.segments[i].start;
+                    break;
+                }
+            }
+            seekPlayer(target);
+        });
+
+        document.getElementById("ctrlNextSeg").addEventListener("click", () => {
+            const v = getActiveVideo();
+            if (!v || !v.segments.length) return;
+            const cur = getCurrentPlayerTime(v);
+            const next = v.segments.find((s) => s.start > cur + 0.4);
+            if (next) seekPlayer(next.start);
+        });
+
+        document.getElementById("ctrlMute").addEventListener("click", () => {
+            videoEl.muted = !videoEl.muted;
+            document.getElementById("iconVolOn").classList.toggle("view-hidden", videoEl.muted);
+            document.getElementById("iconVolOff").classList.toggle("view-hidden", !videoEl.muted);
+        });
+
+        document.getElementById("ctrlLoop").addEventListener("click", (e) => {
+            videoEl.loop = !videoEl.loop;
+            e.currentTarget.classList.toggle("active", videoEl.loop);
+        });
+
+        document.getElementById("ctrlCopyTs").addEventListener("click", () => {
+            const v = getActiveVideo();
+            if (!v) return;
+            const url = new URL(window.location.href);
+            url.searchParams.set("v", v.id);
+            url.searchParams.set("t", String(Math.floor(getCurrentPlayerTime(v))));
+            navigator.clipboard.writeText(url.toString()).then(() => {
+                showToast("Timestamp link copied");
+            }).catch(() => showToast("Could not copy link"));
+        });
+
+        document.getElementById("ctrlSpeed").addEventListener("click", (e) => {
+            STATE.rateIdx = (STATE.rateIdx + 1) % STATE.playbackRates.length;
+            const rate = STATE.playbackRates[STATE.rateIdx];
+            videoEl.playbackRate = rate;
+            e.currentTarget.textContent = rate + "x";
+        });
+
+        document.getElementById("ctrlFullscreen").addEventListener("click", () => {
+            const stage = document.getElementById("videoStage");
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+            } else if (stage.requestFullscreen) {
+                stage.requestFullscreen().catch(() => {});
+            }
+        });
+
+        // Timeline click-to-seek
+        document.getElementById("timelineTrack").addEventListener("click", (e) => {
+            const v = getActiveVideo();
+            if (!v) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            seekPlayer(ratio * getPlayerDuration(v));
+        });
+
+        // Keyboard shortcuts (Cmd/Ctrl+K search, Space play/pause in player, Esc back)
+        document.addEventListener("keydown", (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+                e.preventDefault();
+                const target = window.innerWidth <= 960 ? mobileSearchInput : searchInput;
+                target.focus();
+                return;
+            }
+            if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+            if (STATE.activeVideoId && e.code === "Space") {
+                e.preventDefault();
+                togglePlayPause();
+            } else if (STATE.activeVideoId && e.key === "Escape") {
+                closeVideoDetail(true);
+            }
+        });
+
+        // Browser Back / Forward sync
+        window.addEventListener("popstate", () => {
+            const params = new URLSearchParams(window.location.search);
+            const vid = params.get("v");
+            if (vid) {
+                openVideoDetail(vid, false, Number(params.get("t")) || 0);
+            } else if (STATE.activeVideoId) {
+                closeVideoDetail(false);
+            }
+        });
+
+        function renderAll() {
+            renderSidebar();
+            renderCategories();
+            renderFeed();
+        }
+
+        // Initialize
+        loadVaultData().then((videos) => {
+            STATE.videos = videos;
+            renderAll();
+
+            const params = new URLSearchParams(window.location.search);
+            const initialVid = params.get("v");
+            if (initialVid && STATE.videos.some((v) => v.id === initialVid)) {
+                openVideoDetail(initialVid, false, Number(params.get("t")) || 0);
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

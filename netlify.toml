@@ -28,6 +28,16 @@
   status = 200
 
 [[redirects]]
+  from = "/launch-vault"
+  to = "/launch-vault.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog"
+  to = "/blog.html"
+  status = 200
+
+[[redirects]]
   from = "/ourwork"
   to = "/index.html"
   status = 200
@@ -78,6 +88,16 @@
 
 [[headers]]
   for = "/why-us"
+  [headers.values]
+    Cache-Control = "public, max-age=60, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/launch-vault"
+  [headers.values]
+    Cache-Control = "public, max-age=60, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/blog"
   [headers.values]
     Cache-Control = "public, max-age=60, stale-while-revalidate=86400"
 

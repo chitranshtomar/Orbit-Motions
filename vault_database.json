@@ -1,0 +1,793 @@
+[
+  {
+    "id": "x_2132557293476823050",
+    "title": "Introducing Cursor 2.0: Multi-Agent Workspace for Production Codebases",
+    "company": "Cursor",
+    "handle": "cursor_ai",
+    "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/cursor/default.svg",
+    "local_video_path": "vault_build/videos/x_2132557293476823050.mp4",
+    "local_thumb_path": "vault_build/thumbs/x_2132557293476823050.jpg",
+    "video_url": "",
+    "thumb_url": "",
+    "source_video_url": "",
+    "post_url": "https://x.com/cursor_ai",
+    "duration_sec": 118.4,
+    "orientation": "landscape",
+    "created_at": "Mon Dec 14 19:24:14 +0000 2026",
+    "human_reviewed": true,
+    "is_yc": false,
+    "pacing_score": 88,
+    "industry": "DevTools",
+    "format": "UI-First",
+    "video_type": "Product Launch",
+    "tone": "Technical",
+    "quality_tier": "Standout",
+    "metrics": {
+      "likes": 4820,
+      "views": 642000,
+      "bookmarks": 1940,
+      "retweets": 812
+    },
+    "motion_signals": {
+      "has_ui_demo": true,
+      "ui_first_seconds": 3,
+      "hook_style": "Direct IDE split-screen with crisp kinetic type",
+      "motion_style_notes": "Tight 3D cursor camera push-ins with dark IDE contrast and snappy easing.",
+      "visual_observations": [
+        "Opens directly inside the editor within 3 seconds \u2014 zero abstract filler.",
+        "Uses subtle sound risers to separate multi-agent diffs and terminal runs."
+      ]
+    },
+    "segments": [
+      {
+        "type": "Hook",
+        "start": 0,
+        "end": 9,
+        "note": "Instant split-screen of parallel agents resolving a real PR."
+      },
+      {
+        "type": "Product Intro",
+        "start": 9,
+        "end": 24,
+        "note": "Introduces the new multi-agent workspace and composer bar."
+      },
+      {
+        "type": "Demo",
+        "start": 24,
+        "end": 68,
+        "note": "Live walkthrough of background diffs, test runner, and inline review."
+      },
+      {
+        "type": "Feature Reveal",
+        "start": 68,
+        "end": 96,
+        "note": "Fast montage of custom rules, MCP tools, and model routing."
+      },
+      {
+        "type": "CTA",
+        "start": 96,
+        "end": 118,
+        "note": "Clean end slate with download link and release changelog."
+      }
+    ],
+    "verdict": {
+      "what_worked": "Shows real developer value inside the first 3 seconds without over-explaining.",
+      "what_hurt": "Final CTA slate lingers slightly longer than needed."
+    },
+    "tags": [
+      "DevTools",
+      "UI-First (<5s)",
+      "Fast-Paced",
+      "UI Demo"
+    ]
+  },
+  {
+    "id": "x_2132557293476823051",
+    "title": "Firecrawl v2: Turn Any Website Into Clean LLM-Ready Data",
+    "company": "Firecrawl",
+    "handle": "firecrawl_dev",
+    "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/firecrawl/default.svg",
+    "local_video_path": "vault_build/videos/x_2132557293476823051.mp4",
+    "local_thumb_path": "vault_build/thumbs/x_2132557293476823051.jpg",
+    "video_url": "",
+    "thumb_url": "",
+    "source_video_url": "",
+    "post_url": "https://x.com/firecrawl_dev",
+    "duration_sec": 74.0,
+    "orientation": "landscape",
+    "created_at": "Sun Dec 13 15:30:00 +0000 2026",
+    "human_reviewed": true,
+    "is_yc": true,
+    "pacing_score": 91,
+    "industry": "AI & Agents",
+    "format": "Hybrid",
+    "video_type": "Product Launch",
+    "tone": "High-Energy",
+    "quality_tier": "Standout",
+    "metrics": {
+      "likes": 1620,
+      "views": 218000,
+      "bookmarks": 790,
+      "retweets": 295
+    },
+    "motion_signals": {
+      "has_ui_demo": true,
+      "ui_first_seconds": 5,
+      "hook_style": "Problem-to-API visual transformation",
+      "motion_style_notes": "High-contrast kinetic typography paired with rapid JSON output animations.",
+      "visual_observations": [
+        "Clear before/after framing of brittle scrapers vs. single endpoint.",
+        "Pacing stays brisk with zero dead air between feature beats."
+      ]
+    },
+    "segments": [
+      {
+        "type": "Hook",
+        "start": 0,
+        "end": 7,
+        "note": "Messy HTML breaks instantly into clean structured markdown."
+      },
+      {
+        "type": "Problem",
+        "start": 7,
+        "end": 18,
+        "note": "Calls out headless browser flakiness and rate-limit headaches."
+      },
+      {
+        "type": "Demo",
+        "start": 18,
+        "end": 52,
+        "note": "Single API call crawling docs and streaming structured JSON."
+      },
+      {
+        "type": "Social Proof",
+        "start": 52,
+        "end": 64,
+        "note": "Developer adoption stats and YC startup logos."
+      },
+      {
+        "type": "CTA",
+        "start": 64,
+        "end": 74,
+        "note": "Start free API key prompt and clean logo lockup."
+      }
+    ],
+    "verdict": {
+      "what_worked": "Crystal-clear developer pain point followed immediately by a live API payoff.",
+      "what_hurt": "Some terminal code blocks move a touch fast on smaller screens."
+    },
+    "tags": [
+      "AI & Agents",
+      "YC",
+      "Fast-Paced",
+      "UI Demo"
+    ]
+  },
+  {
+    "id": "x_2132557293476823052",
+    "title": "Linear Asks & Cycles: Calm Product Planning at Scale",
+    "company": "Linear",
+    "handle": "linear",
+    "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/linear/default.svg",
+    "local_video_path": "vault_build/videos/x_2132557293476823052.mp4",
+    "local_thumb_path": "vault_build/thumbs/x_2132557293476823052.jpg",
+    "video_url": "",
+    "thumb_url": "",
+    "source_video_url": "",
+    "post_url": "https://x.com/linear",
+    "duration_sec": 92.5,
+    "orientation": "landscape",
+    "created_at": "Sat Dec 12 16:00:00 +0000 2026",
+    "human_reviewed": false,
+    "is_yc": false,
+    "pacing_score": 79,
+    "industry": "Design",
+    "format": "UI-First",
+    "video_type": "Feature Drop",
+    "tone": "Premium",
+    "quality_tier": "Standout",
+    "metrics": {
+      "likes": 2340,
+      "views": 312000,
+      "bookmarks": 1120,
+      "retweets": 380
+    },
+    "motion_signals": {
+      "has_ui_demo": true,
+      "ui_first_seconds": 4,
+      "hook_style": "Minimalist typographic reveal into silky UI macro shots",
+      "motion_style_notes": "Signature eased camera glides and restrained monochrome lighting.",
+      "visual_observations": [
+        "Macro perspective zooms make dense UI tables feel effortless to scan.",
+        "Voiceover and visual transitions land cleanly on every phrase."
+      ]
+    },
+    "segments": [
+      {
+        "type": "Hook",
+        "start": 0,
+        "end": 10,
+        "note": "Clean typographic opener establishing calm engineering velocity."
+      },
+      {
+        "type": "Product Intro",
+        "start": 10,
+        "end": 26,
+        "note": "Introduces unified intake workflows and roadmap milestones."
+      },
+      {
+        "type": "Demo",
+        "start": 26,
+        "end": 76,
+        "note": "Macro UI walkthrough of Slack triage, cycles, and live progress."
+      },
+      {
+        "type": "CTA",
+        "start": 76,
+        "end": 92.5,
+        "note": "Minimalist Linear lockup and availability note."
+      }
+    ],
+    "verdict": {
+      "what_worked": "Unmatched craft and visual restraint that reinforces brand positioning.",
+      "what_hurt": "Slower middle beat could trim 6\u20138 seconds for tighter retention."
+    },
+    "tags": [
+      "Design",
+      "UI-First (<5s)",
+      "Premium"
+    ]
+  },
+  {
+    "id": "x_2132557293476823053",
+    "title": "Stripe Billing v3: Usage-Based Pricing Without Engineering Overhead",
+    "company": "Stripe",
+    "handle": "stripe",
+    "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/stripe/default.svg",
+    "local_video_path": "vault_build/videos/x_2132557293476823053.mp4",
+    "local_thumb_path": "vault_build/thumbs/x_2132557293476823053.jpg",
+    "video_url": "",
+    "thumb_url": "",
+    "source_video_url": "",
+    "post_url": "https://x.com/stripe",
+    "duration_sec": 86.0,
+    "orientation": "landscape",
+    "created_at": "Fri Dec 11 14:15:00 +0000 2026",
+    "human_reviewed": true,
+    "is_yc": true,
+    "pacing_score": 84,
+    "industry": "Fintech",
+    "format": "Kinetic Type",
+    "video_type": "Product Launch",
+    "tone": "Premium",
+    "quality_tier": "Standout",
+    "metrics": {
+      "likes": 3180,
+      "views": 540000,
+      "bookmarks": 1410,
+      "retweets": 520
+    },
+    "motion_signals": {
+      "has_ui_demo": true,
+      "ui_first_seconds": 6,
+      "hook_style": "Data-driven revenue counter morphing into dashboard UI",
+      "motion_style_notes": "Crisp isometric cards, luminous gradients, and tight editorial rhythm.",
+      "visual_observations": [
+        "Translates complex metering logic into a 3-step visual flow.",
+        "Consistent grid alignment across every screen transition."
+      ]
+    },
+    "segments": [
+      {
+        "type": "Hook",
+        "start": 0,
+        "end": 8,
+        "note": "Live API meter ticks upward as pricing tiers auto-scale."
+      },
+      {
+        "type": "Problem",
+        "start": 8,
+        "end": 20,
+        "note": "Shows fragmented billing scripts and invoice reconciliation bugs."
+      },
+      {
+        "type": "Demo",
+        "start": 20,
+        "end": 62,
+        "note": "Walks through meters, credit grants, and real-time revenue charts."
+      },
+      {
+        "type": "Social Proof",
+        "start": 62,
+        "end": 74,
+        "note": "Enterprise AI teams running usage billing at scale."
+      },
+      {
+        "type": "CTA",
+        "start": 74,
+        "end": 86,
+        "note": "Clean Stripe wordmark and docs URL."
+      }
+    ],
+    "verdict": {
+      "what_worked": "Makes infrastructure-heavy fintech feel visually tangible and fast.",
+      "what_hurt": "Could highlight migration time from legacy subscriptions sooner."
+    },
+    "tags": [
+      "Fintech",
+      "YC",
+      "UI Demo",
+      "Premium"
+    ]
+  },
+  {
+    "id": "x_2132557293476823054",
+    "title": "OpenAI Realtime Studio: Voice-to-Action Workflows in Milliseconds",
+    "company": "OpenAI",
+    "handle": "openai",
+    "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/openai/default.svg",
+    "local_video_path": "vault_build/videos/x_2132557293476823054.mp4",
+    "local_thumb_path": "vault_build/thumbs/x_2132557293476823054.jpg",
+    "video_url": "",
+    "thumb_url": "",
+    "source_video_url": "",
+    "post_url": "https://x.com/openai",
+    "duration_sec": 139.8,
+    "orientation": "landscape",
+    "created_at": "Thu Dec 10 17:45:00 +0000 2026",
+    "human_reviewed": false,
+    "is_yc": false,
+    "pacing_score": 82,
+    "industry": "AI & Agents",
+    "format": "Live-Action",
+    "video_type": "Product Launch",
+    "tone": "Cinematic",
+    "quality_tier": "Standout",
+    "metrics": {
+      "likes": 19400,
+      "views": 4200000,
+      "bookmarks": 6800,
+      "retweets": 3900
+    },
+    "motion_signals": {
+      "has_ui_demo": true,
+      "ui_first_seconds": 18,
+      "hook_style": "Human-first lifestyle opener cutting into live voice demo",
+      "motion_style_notes": "Warm live-action cinematography intercut with clean 3D screen inserts.",
+      "visual_observations": [
+        "Strong narrative continuity keeps a 2+ minute launch film engaging.",
+        "Audio ducking between room ambience and UI voice response is seamless."
+      ]
+    },
+    "segments": [
+      {
+        "type": "Hook",
+        "start": 0,
+        "end": 14,
+        "note": "Founder talks naturally to desktop assistant during morning prep."
+      },
+      {
+        "type": "Product Intro",
+        "start": 14,
+        "end": 34,
+        "note": "Reveals zero-latency voice waveform and live screen context."
+      },
+      {
+        "type": "Demo",
+        "start": 34,
+        "end": 108,
+        "note": "End-to-end live-action and UI walkthrough across email, calendar, and code."
+      },
+      {
+        "type": "Feature Reveal",
+        "start": 108,
+        "end": 126,
+        "note": "Shows custom tool connectors and privacy controls."
+      },
+      {
+        "type": "CTA",
+        "start": 126,
+        "end": 139.8,
+        "note": "Clean end card with availability across desktop and mobile."
+      }
+    ],
+    "verdict": {
+      "what_worked": "Feels like a mini-film while still demonstrating real product capability.",
+      "what_hurt": "Product UI takes 18 seconds to appear\u2014risky for cold X feeds."
+    },
+    "tags": [
+      "AI & Agents",
+      "Cinematic",
+      "UI Demo"
+    ]
+  },
+  {
+    "id": "x_2132557293476823055",
+    "title": "Supabase Branching 2.0: Instant Preview Databases for Every PR",
+    "company": "Supabase",
+    "handle": "supabase",
+    "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/supabase/default.svg",
+    "local_video_path": "vault_build/videos/x_2132557293476823055.mp4",
+    "local_thumb_path": "vault_build/thumbs/x_2132557293476823055.jpg",
+    "video_url": "",
+    "thumb_url": "",
+    "source_video_url": "",
+    "post_url": "https://x.com/supabase",
+    "duration_sec": 68.0,
+    "orientation": "landscape",
+    "created_at": "Wed Dec 09 16:20:00 +0000 2026",
+    "human_reviewed": false,
+    "is_yc": true,
+    "pacing_score": 89,
+    "industry": "Data",
+    "format": "3D Product Film",
+    "video_type": "Feature Drop",
+    "tone": "Technical",
+    "quality_tier": "Standout",
+    "metrics": {
+      "likes": 2150,
+      "views": 284000,
+      "bookmarks": 920,
+      "retweets": 410
+    },
+    "motion_signals": {
+      "has_ui_demo": true,
+      "ui_first_seconds": 6,
+      "hook_style": "3D git-branch node splitting into live Postgres instances",
+      "motion_style_notes": "Dark emerald lighting accents with razor-sharp terminal overlays.",
+      "visual_observations": [
+        "Visual metaphor of git branches maps 1-to-1 to database forks.",
+        "Tight 68-second runtime leaves zero wasted frames."
+      ]
+    },
+    "segments": [
+      {
+        "type": "Hook",
+        "start": 0,
+        "end": 6,
+        "note": "A single GitHub PR triggers an isolated Postgres branch in 3D."
+      },
+      {
+        "type": "Demo",
+        "start": 6,
+        "end": 44,
+        "note": "Live schema migration, seed data, and automatic merge cleanup."
+      },
+      {
+        "type": "Feature Reveal",
+        "start": 44,
+        "end": 58,
+        "note": "Edge functions and auth policies cloned automatically per branch."
+      },
+      {
+        "type": "CTA",
+        "start": 58,
+        "end": 68,
+        "note": "Enable in dashboard CTA with Supabase Launch Week badge."
+      }
+    ],
+    "verdict": {
+      "what_worked": "Punchy runtime and unmistakable developer-first visual language.",
+      "what_hurt": "Could show rollback safety in one quick 3-second beat."
+    },
+    "tags": [
+      "Data",
+      "YC",
+      "Fast-Paced",
+      "3D"
+    ]
+  },
+  {
+    "id": "x_2132557293476823056",
+    "title": "Figma Sites: Ship Responsive Production Pages Straight From Canvas",
+    "company": "Figma",
+    "handle": "figma",
+    "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg",
+    "local_video_path": "vault_build/videos/x_2132557293476823056.mp4",
+    "local_thumb_path": "vault_build/thumbs/x_2132557293476823056.jpg",
+    "video_url": "",
+    "thumb_url": "",
+    "source_video_url": "",
+    "post_url": "https://x.com/figma",
+    "duration_sec": 95.0,
+    "orientation": "landscape",
+    "created_at": "Tue Dec 08 18:10:00 +0000 2026",
+    "human_reviewed": true,
+    "is_yc": false,
+    "pacing_score": 86,
+    "industry": "Marketing",
+    "format": "Kinetic Type",
+    "video_type": "Product Launch",
+    "tone": "Playful",
+    "quality_tier": "Standout",
+    "metrics": {
+      "likes": 5410,
+      "views": 890000,
+      "bookmarks": 2230,
+      "retweets": 980
+    },
+    "motion_signals": {
+      "has_ui_demo": true,
+      "ui_first_seconds": 4,
+      "hook_style": "Playful multiplayer cursors snapping a layout straight to live URL",
+      "motion_style_notes": "Bouncy spring physics, bold brand color accents, and rhythmic beat cuts.",
+      "visual_observations": [
+        "Multiplayer cursor choreography immediately signals Figma's identity.",
+        "Smooth morph from desktop breakpoint to mobile frame."
+      ]
+    },
+    "segments": [
+      {
+        "type": "Hook",
+        "start": 0,
+        "end": 8,
+        "note": "Four cursors drag a hero frame and hit Publish straight to a live domain."
+      },
+      {
+        "type": "Product Intro",
+        "start": 8,
+        "end": 22,
+        "note": "Positions Figma Sites as zero-handoff web publishing."
+      },
+      {
+        "type": "Demo",
+        "start": 22,
+        "end": 68,
+        "note": "Responsive breakpoints, scroll interactions, and CMS collections."
+      },
+      {
+        "type": "Feature Reveal",
+        "start": 68,
+        "end": 84,
+        "note": "Custom code components and instant SEO metadata."
+      },
+      {
+        "type": "CTA",
+        "start": 84,
+        "end": 95,
+        "note": "Try Figma Sites today end card."
+      }
+    ],
+    "verdict": {
+      "what_worked": "Energetic pacing and unmistakable brand craft that drives massive shares.",
+      "what_hurt": "Rapid feature montage at 0:68 flashes past CMS details quickly."
+    },
+    "tags": [
+      "Marketing",
+      "UI-First (<5s)",
+      "Playful"
+    ]
+  },
+  {
+    "id": "x_2132557293476823057",
+    "title": "PostHog Max AI: Ask Your Product Analytics Anything",
+    "company": "PostHog",
+    "handle": "posthog",
+    "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/posthog/default.svg",
+    "local_video_path": "vault_build/videos/x_2132557293476823057.mp4",
+    "local_thumb_path": "vault_build/thumbs/x_2132557293476823057.jpg",
+    "video_url": "",
+    "thumb_url": "",
+    "source_video_url": "",
+    "post_url": "https://x.com/posthog",
+    "duration_sec": 64.0,
+    "orientation": "landscape",
+    "created_at": "Mon Dec 07 13:40:00 +0000 2026",
+    "human_reviewed": false,
+    "is_yc": true,
+    "pacing_score": 83,
+    "industry": "B2B SaaS",
+    "format": "Cinematic / Parody",
+    "video_type": "Feature Drop",
+    "tone": "Playful",
+    "quality_tier": "Solid",
+    "metrics": {
+      "likes": 1390,
+      "views": 176000,
+      "bookmarks": 510,
+      "retweets": 215
+    },
+    "motion_signals": {
+      "has_ui_demo": true,
+      "ui_first_seconds": 11,
+      "hook_style": "Deadpan founder skit contrasting SQL headaches with one-line prompt",
+      "motion_style_notes": "Snappy jump cuts from live skit directly into zoomed-in analytics charts.",
+      "visual_observations": [
+        "Self-aware humor earns attention in the first 10 seconds.",
+        "Instant payoff when plain English generates a working funnel + SQL."
+      ]
+    },
+    "segments": [
+      {
+        "type": "Hook",
+        "start": 0,
+        "end": 11,
+        "note": "Engineer stares at a 90-line broken SQL query before tossing the keyboard."
+      },
+      {
+        "type": "Demo",
+        "start": 11,
+        "end": 44,
+        "note": "Types one question into Max AI and gets funnel charts + session replays."
+      },
+      {
+        "type": "Feature Reveal",
+        "start": 44,
+        "end": 55,
+        "note": "One-click dashboard pinning and alert setup."
+      },
+      {
+        "type": "CTA",
+        "start": 55,
+        "end": 64,
+        "note": "Hedgehog mascot wink and free tier CTA."
+      }
+    ],
+    "verdict": {
+      "what_worked": "Memorable founder personality that stands out from generic SaaS reels.",
+      "what_hurt": "Opening skit slightly delays first glimpse of the product UI."
+    },
+    "tags": [
+      "B2B SaaS",
+      "YC",
+      "Playful"
+    ]
+  },
+  {
+    "id": "x_2132557293476823058",
+    "title": "Cloudflare AI Firewall: Real-Time Prompt Injection Defense at the Edge",
+    "company": "Cloudflare",
+    "handle": "cloudflare",
+    "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/cloudflare/default.svg",
+    "local_video_path": "vault_build/videos/x_2132557293476823058.mp4",
+    "local_thumb_path": "vault_build/thumbs/x_2132557293476823058.jpg",
+    "video_url": "",
+    "thumb_url": "",
+    "source_video_url": "",
+    "post_url": "https://x.com/cloudflare",
+    "duration_sec": 78.0,
+    "orientation": "landscape",
+    "created_at": "Sun Dec 06 11:05:00 +0000 2026",
+    "human_reviewed": false,
+    "is_yc": false,
+    "pacing_score": 76,
+    "industry": "Security",
+    "format": "Hybrid",
+    "video_type": "Product Launch",
+    "tone": "Technical",
+    "quality_tier": "Solid",
+    "metrics": {
+      "likes": 980,
+      "views": 148000,
+      "bookmarks": 430,
+      "retweets": 190
+    },
+    "motion_signals": {
+      "has_ui_demo": true,
+      "ui_first_seconds": 8,
+      "hook_style": "Live attack packet intercepted at global edge map",
+      "motion_style_notes": "Clean schematic network graphics transitioning into security logs.",
+      "visual_observations": [
+        "Visualizes invisible prompt-injection payloads with clear red/green state shifts.",
+        "Calm, authoritative pacing suits enterprise security buyers."
+      ]
+    },
+    "segments": [
+      {
+        "type": "Hook",
+        "start": 0,
+        "end": 8,
+        "note": "Malicious prompt payload hits an LLM endpoint and gets blocked in 4ms."
+      },
+      {
+        "type": "Problem",
+        "start": 8,
+        "end": 22,
+        "note": "Explains PII leakage and jailbreak risks in production AI apps."
+      },
+      {
+        "type": "Demo",
+        "start": 22,
+        "end": 58,
+        "note": "Shows one-toggle gateway rules, PII redaction, and live audit logs."
+      },
+      {
+        "type": "CTA",
+        "start": 58,
+        "end": 78,
+        "note": "Deploy on Cloudflare AI Gateway end slate."
+      }
+    ],
+    "verdict": {
+      "what_worked": "Communicates security urgency clearly without fearmongering.",
+      "what_hurt": "Outro CTA runs 20 seconds\u2014could end 10 seconds tighter."
+    },
+    "tags": [
+      "Security",
+      "UI Demo",
+      "Enterprise"
+    ]
+  },
+  {
+    "id": "x_2132557293476823059",
+    "title": "Raycast for iOS: Your Desktop Command Bar, Now in Your Pocket",
+    "company": "Raycast",
+    "handle": "raycastapp",
+    "logo_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/raycast/default.svg",
+    "local_video_path": "vault_build/videos/x_2132557293476823059.mp4",
+    "local_thumb_path": "vault_build/thumbs/x_2132557293476823059.jpg",
+    "video_url": "",
+    "thumb_url": "",
+    "source_video_url": "",
+    "post_url": "https://x.com/raycastapp",
+    "duration_sec": 82.0,
+    "orientation": "landscape",
+    "created_at": "Sat Dec 05 15:00:00 +0000 2026",
+    "human_reviewed": true,
+    "is_yc": false,
+    "pacing_score": 93,
+    "industry": "Consumer",
+    "format": "3D Product Film",
+    "video_type": "Product Launch",
+    "tone": "High-Energy",
+    "quality_tier": "Standout",
+    "metrics": {
+      "likes": 6250,
+      "views": 960000,
+      "bookmarks": 2740,
+      "retweets": 1120
+    },
+    "motion_signals": {
+      "has_ui_demo": true,
+      "ui_first_seconds": 2,
+      "hook_style": "Desktop command bar folding seamlessly into a 3D iPhone silhouette",
+      "motion_style_notes": "Razor-sharp match cuts on percussive drum hits with crimson highlights.",
+      "visual_observations": [
+        "Match-cut from MacBook screen to iPhone screen at 0:02 is an instant scroll-stopper.",
+        "Every feature beat lands tightly on the soundtrack pulse."
+      ]
+    },
+    "segments": [
+      {
+        "type": "Hook",
+        "start": 0,
+        "end": 7,
+        "note": "Command bar folds off a Mac screen straight into an iPhone in hand."
+      },
+      {
+        "type": "Product Intro",
+        "start": 7,
+        "end": 19,
+        "note": "Introduces synced snippets, quick links, and AI chat on iOS."
+      },
+      {
+        "type": "Demo",
+        "start": 19,
+        "end": 58,
+        "note": "Rapid-fire walkthrough of widgets, voice notes, and Cloud Sync."
+      },
+      {
+        "type": "Feature Reveal",
+        "start": 58,
+        "end": 72,
+        "note": "Action button integration and dark-mode keyboard shortcuts."
+      },
+      {
+        "type": "CTA",
+        "start": 72,
+        "end": 82,
+        "note": "App Store download badge and signature Raycast sonic logo."
+      }
+    ],
+    "verdict": {
+      "what_worked": "Best-in-class 2-second visual hook and relentless rhythmic energy.",
+      "what_hurt": "Very few flaws\u2014fast cuts reward rewatching."
+    },
+    "tags": [
+      "Consumer",
+      "UI-First (<5s)",
+      "Fast-Paced",
+      "3D"
+    ]
+  }
+]

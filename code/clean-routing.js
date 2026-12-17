@@ -48,7 +48,7 @@
             if (!isFileProtocol && HASH_TO_ROUTE[hash] && isHomePage()) {
                 history.replaceState(null, "", HASH_TO_ROUTE[hash]);
             } else if (!isFileProtocol) {
-                history.replaceState(null, "", normalizePath(window.location.pathname));
+                history.replaceState(null, "", normalizePath(window.location.pathname) + window.location.search);
             }
             return HASH_TO_SELECTOR[hash] || hash;
         }
@@ -74,15 +74,20 @@
         }
     }
 
-    // Normalize explicit .html URLs cleanly when hosted on HTTP(S)
+    // Normalize explicit .html URLs cleanly when hosted on HTTP(S) while preserving query strings
     if (!isFileProtocol) {
         const norm = normalizePath(window.location.pathname);
+        const search = window.location.search || "";
         if (norm === "/services.html") {
-            history.replaceState(null, "", "/services");
+            history.replaceState(null, "", "/services" + search);
         } else if (norm === "/why-us.html") {
-            history.replaceState(null, "", "/why-us");
+            history.replaceState(null, "", "/why-us" + search);
+        } else if (norm === "/launch-vault.html") {
+            history.replaceState(null, "", "/launch-vault" + search);
+        } else if (norm === "/blog.html") {
+            history.replaceState(null, "", "/blog" + search);
         } else if (window.location.pathname === "/index.html") {
-            history.replaceState(null, "", "/");
+            history.replaceState(null, "", "/" + search);
         }
     }
 
@@ -100,7 +105,7 @@
     function prefetchRoute(route) {
         if (!canPrefetch()) return;
         const clean = normalizePath(route);
-        if (clean !== "/" && clean !== "/services" && clean !== "/why-us") return;
+        if (clean !== "/" && clean !== "/services" && clean !== "/why-us" && clean !== "/launch-vault" && clean !== "/blog") return;
         if (clean === normalizePath(window.location.pathname) || prefetched.has(clean)) return;
         prefetched.add(clean);
 
@@ -146,9 +151,8 @@
                     if (target) {
                         e.preventDefault();
                         scrollToSelector(rawHref, "smooth");
-                        // Keep clean URL without appending any #hash
                         if (!isFileProtocol && window.location.hash) {
-                            history.replaceState(null, "", normalizePath(window.location.pathname));
+                            history.replaceState(null, "", normalizePath(window.location.pathname) + window.location.search);
                         }
                     }
                     return;
@@ -166,6 +170,10 @@
                         window.location.href = "services.html";
                     } else if (cleanRoute === "/why-us") {
                         window.location.href = "why-us.html";
+                    } else if (cleanRoute === "/launch-vault") {
+                        window.location.href = "launch-vault.html";
+                    } else if (cleanRoute === "/blog") {
+                        window.location.href = "blog.html";
                     } else if (isHomePage()) {
                         scrollToSelector(sectionSelector || null, "smooth");
                     } else if ((cleanRoute === "/book-a-call" || cleanRoute === "/contact") && sectionSelector && document.querySelector(sectionSelector)) {
@@ -207,7 +215,7 @@
         window.addEventListener("load", () => {
             if (!canPrefetch()) return;
             const warmSiblings = () => {
-                ["/services", "/why-us", "/"].forEach(prefetchRoute);
+                ["/services", "/why-us", "/launch-vault", "/blog", "/"].forEach(prefetchRoute);
             };
             if ("requestIdleCallback" in window) {
                 window.requestIdleCallback(warmSiblings, { timeout: 2000 });

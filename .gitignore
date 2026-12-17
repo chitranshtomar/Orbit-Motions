@@ -34,3 +34,6 @@ extracted-navbar.html
 # Audit and documentation files
 *.md
 Orbit_Motions_AI_Audit_Files/
+
+# Local Netlify folder
+.netlify
