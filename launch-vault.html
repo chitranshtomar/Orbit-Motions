@@ -419,6 +419,11 @@
             height: 15px;
             object-fit: contain;
         }
+        .brand-logo-chip img.logo-invert,
+        .detail-logo-box img.logo-invert {
+            filter: brightness(0) invert(1);
+            opacity: 0.92;
+        }
 
         /* ================= MAIN CONTENT ================= */
         .main-content {
@@ -482,80 +487,54 @@
             pointer-events: none;
         }
 
-        /* ---------- WIDE, HEAVILY BLURRED BLUE GOD RAYS (WIPES WITH CARD) ---------- */
+        /* ---------- VOLUMETRIC WEBGL GOD RAYS + SHIMMERING DUST ---------- */
         .godrays {
+            --gr-wipe-solid: 35%;       /* Where bottom fade starts */
+            --gr-wipe-mid: 61%;         /* Midpoint of bottom fade */
+            --gr-wipe-mid-alpha: 0.42;  /* Opacity at midpoint */
+
             position: absolute;
             inset: 0;
             overflow: hidden;
             pointer-events: none;
             z-index: 0;
-            /* Matches the hero card bottom wipe so the rays dissolve smoothly into the page */
-            -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, 0.42) 72%, transparent 100%);
-            mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, 0.42) 72%, transparent 100%);
-            animation: rays-breathe 10s ease-in-out infinite;
+            -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 var(--gr-wipe-solid), rgba(0, 0, 0, var(--gr-wipe-mid-alpha)) var(--gr-wipe-mid), transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 var(--gr-wipe-solid), rgba(0, 0, 0, var(--gr-wipe-mid-alpha)) var(--gr-wipe-mid), transparent 100%);
+            opacity: 0;
+            animation: godrays-bloom-in 0.8s ease-out forwards;
         }
 
-        .godrays span {
+        #godraysCanvas {
             position: absolute;
-            left: -32%;
-            right: -32%;
-            top: -520px;
-            bottom: -140px;
-            transform-origin: 50% 0;
-            mix-blend-mode: screen;
-            will-change: transform, opacity;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
-        /* Layer 1: few sweeping, wide, heavily blurred blue rays */
-        .godrays .r1 {
-            background: repeating-conic-gradient(from -12deg at 52% 0%,
-                rgba(59, 130, 246, 0.34) 0deg 9deg,
-                transparent 9deg 26deg,
-                rgba(96, 165, 250, 0.24) 26deg 36deg,
-                transparent 36deg 56deg);
-            filter: blur(36px);
-            animation: ray-sweep-a 16s ease-in-out infinite alternate;
+        /* Subtle organic film-grain texture over the volumetric light */
+        .godrays::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.08;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 180px 180px;
         }
 
-        /* Layer 2: ultra-wide deep cobalt atmospheric light curtain */
-        .godrays .r2 {
-            background: repeating-conic-gradient(from 8deg at 48% 0%,
-                rgba(0, 104, 255, 0.30) 0deg 16deg,
-                transparent 16deg 42deg);
-            filter: blur(54px);
-            animation: ray-sweep-b 22s ease-in-out infinite alternate;
-        }
-
-        /* Broad top blue light crest */
-        .godrays .glow {
-            top: -36px;
-            left: 0;
-            right: 0;
-            bottom: auto;
-            height: 78%;
+        /* Fallback if WebGL is unavailable */
+        .godrays--fallback {
             background:
-                radial-gradient(ellipse 48% 54% at 50% 0%, rgba(147, 197, 253, 0.32) 0%, rgba(0, 104, 255, 0.20) 46%, transparent 80%),
-                radial-gradient(ellipse 78% 72% at 50% 0%, rgba(0, 104, 255, 0.18) 0%, transparent 78%);
-            filter: blur(40px);
-            animation: glow-pulse 8s ease-in-out infinite;
+                radial-gradient(22% 46% at 50% 0%, rgba(216, 239, 255, 0.55), rgba(56, 152, 255, 0.28) 45%, transparent 100%),
+                radial-gradient(60% 90% at 50% 0%, rgba(0, 96, 248, 0.16), transparent 100%);
         }
 
-        @keyframes ray-sweep-a {
-            0%   { transform: rotate(-4.5deg) translateX(-28px); opacity: 0.82; }
-            50%  { transform: rotate(1deg) translateX(8px); opacity: 1; }
-            100% { transform: rotate(4.5deg) translateX(30px); opacity: 0.86; }
-        }
-        @keyframes ray-sweep-b {
-            0%   { transform: rotate(4deg) translateX(26px); opacity: 0.78; }
-            100% { transform: rotate(-4.5deg) translateX(-26px); opacity: 0.96; }
-        }
-        @keyframes rays-breathe {
-            0%, 100% { opacity: 0.88; }
-            50% { opacity: 1; }
-        }
-        @keyframes glow-pulse {
-            0%, 100% { opacity: 0.80; transform: scaleX(0.96); }
-            50% { opacity: 1; transform: scaleX(1.05); }
+        @keyframes godrays-bloom-in {
+            from { opacity: 0; }
+            to   { opacity: 1; }
         }
 
         .hero-copy {
@@ -584,19 +563,75 @@
             text-shadow: 0 2px 18px rgba(5, 8, 15, 0.75);
         }
 
+        /* Apple Liquid Glass on Orbit Motions hero card
+           Settings: blur 50px, tint 10% (#0d111a), sat 110%, bright 120%, rim 20%, border 10%, sheen 0%, innerGlow 25%, radius 22px, shadow 70% */
         .hero-cta-card {
             position: relative;
             z-index: 2;
             width: 390px;
             max-width: 100%;
             padding: 24px;
-            border-radius: 20px;
-            background: rgba(13, 17, 26, 0.84);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(147, 197, 253, 0.12);
+            border-radius: 22px;
+            overflow: hidden;
+            isolation: isolate;
+            background: linear-gradient(
+                155deg,
+                rgba(13, 17, 26, 0.1) 0%,
+                rgba(13, 17, 26, 0.042) 42%,
+                rgba(110, 178, 255, 0.045) 74%,
+                rgba(13, 17, 26, 0.078) 100%
+            );
+            backdrop-filter: blur(50px) saturate(110%) brightness(1.2);
+            -webkit-backdrop-filter: blur(50px) saturate(110%) brightness(1.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.7),
+                0 6px 24px rgba(0, 104, 255, 0.17),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.25),
+                inset 0 -1px 1px rgba(147, 197, 253, 0.14),
+                inset 1px 0 1px rgba(255, 255, 255, 0.08),
+                inset -1px 0 1px rgba(255, 255, 255, 0.04),
+                inset 0 12px 24px -14px rgba(255, 255, 255, 0.06);
             flex-shrink: 0;
+        }
+
+        /* Specular refractive curved-glass rim highlight */
+        .hero-cta-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: linear-gradient(
+                140deg,
+                rgba(255, 255, 255, 0.2) 0%,
+                rgba(186, 230, 253, 0.06) 24%,
+                rgba(255, 255, 255, 0.01) 52%,
+                rgba(147, 197, 253, 0.05) 80%,
+                rgba(255, 255, 255, 0.13) 100%
+            );
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Top dome sheen disabled (sheen: 0%) */
+        .hero-cta-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: none;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-cta-card > * {
+            position: relative;
+            z-index: 1;
         }
 
         .hero-cta-brand {
@@ -606,7 +641,7 @@
             margin-bottom: 12px;
             font-size: 12.5px;
             font-weight: 600;
-            color: var(--text-secondary);
+            color: rgba(235, 243, 255, 0.88);
         }
         .hero-cta-brand img {
             width: 22px;
@@ -621,12 +656,13 @@
             letter-spacing: -0.015em;
             margin: 0 0 8px;
             color: #ffffff;
+            text-shadow: 0 1px 12px rgba(0, 0, 0, 0.28);
         }
 
         .hero-cta-card p {
             font-size: 13.5px;
             line-height: 1.55;
-            color: var(--text-secondary);
+            color: rgba(226, 236, 252, 0.82);
             margin: 0 0 18px;
         }
 
@@ -696,6 +732,14 @@
         }
         .category-pills::-webkit-scrollbar {
             display: none;
+        }
+
+        .cat-divider {
+            width: 1px;
+            height: 18px;
+            background: var(--border-strong);
+            margin: 0 4px;
+            flex-shrink: 0;
         }
 
         .cat-pill {
@@ -848,9 +892,115 @@
             white-space: nowrap;
         }
 
+        .thumb-badges-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            max-width: 68%;
+            min-width: 0;
+        }
+
+        .thumb-badges-left .thumb-badge {
+            max-width: 100%;
+        }
+
         .thumb-badge.yc-badge {
-            border-color: rgba(249, 115, 22, 0.42);
-            color: #fdba74;
+            background: #f26522;
+            border-color: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            padding: 3px 6px;
+            border-radius: 5px;
+            flex-shrink: 0;
+            backdrop-filter: none;
+        }
+
+        .thumb-hide-btn {
+            position: absolute;
+            top: 9px;
+            left: 44px;
+            z-index: 3;
+            height: 28px;
+            padding: 0 9px;
+            border-radius: 7px;
+            border: 1px solid rgba(239, 68, 68, 0.55);
+            background: rgba(127, 29, 29, 0.88);
+            backdrop-filter: blur(8px);
+            color: #fee2e2;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .thumb-hide-btn:hover {
+            background: #dc2626;
+            color: #ffffff;
+            transform: scale(1.03);
+        }
+
+        .curate-bar {
+            position: fixed;
+            left: 50%;
+            bottom: 20px;
+            transform: translateX(-50%);
+            z-index: 95;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(13, 17, 26, 0.94);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+            color: #f1f5f9;
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+
+        .curate-bar-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+            flex-shrink: 0;
+        }
+
+        .curate-bar-btn {
+            padding: 5px 10px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .curate-bar-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .curate-bar-btn.primary {
+            background: #ef4444;
+            border-color: #ef4444;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .curate-bar-btn.primary:hover {
+            background: #dc2626;
+        }
+
+        .curate-bar-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
         }
 
         .thumb-duration {
@@ -1983,14 +2133,14 @@
                     </span>
                 </button>
 
-                <button class="side-item" data-nav="yc">
+                <button class="side-item view-hidden" data-nav="yc" aria-hidden="true">
                     <span class="side-item-left">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
                             <path d="M2 17l10 5 10-5"></path>
                             <path d="M2 12l10 5 10-5"></path>
                         </svg>
-                        <span>YC Batches</span>
+                        <span>YC</span>
                     </span>
                     <span class="side-count" id="countYc">0</span>
                 </button>
@@ -2019,9 +2169,7 @@
             <section id="feedView">
                 <section class="hero">
                     <div class="godrays" aria-hidden="true">
-                        <span class="r2"></span>
-                        <span class="r1"></span>
-                        <span class="glow"></span>
+                        <canvas id="godraysCanvas"></canvas>
                     </div>
 
                     <div class="hero-copy">
@@ -2032,7 +2180,7 @@
                     <div class="hero-cta-card">
                         <div class="hero-cta-brand">
                             <img src="assets/images/Agency Assets/logo.webp" alt="Orbit Motions" onerror="this.style.display='none'">
-                            <span>Orbit Motions Studio</span>
+                            <span>Orbit Motions</span>
                         </div>
                         <h2>Looking for a launch video?</h2>
                         <p>We handle strategy, scripting, motion design, and sound for SaaS and AI launches that convert attention into pipeline.</p>
@@ -2053,8 +2201,9 @@
                     <div class="category-pills" id="categoryPills"></div>
                     <div class="filter-right">
                         <select id="sortSelect" class="sort-select" aria-label="Sort videos">
-                            <option value="latest">Sort by: Latest</option>
+                            <option value="featured" selected>Sort by: Featured</option>
                             <option value="views">Sort by: Most Viewed</option>
+                            <option value="latest">Sort by: Latest</option>
                             <option value="likes">Sort by: Most Liked</option>
                             <option value="pacing">Sort by: Highest Pacing</option>
                         </select>
@@ -2126,7 +2275,7 @@
                                 </svg>
                             </button>
                             <div class="video-fallback-banner" id="videoFallbackBanner">
-                                <span>Local video file not found in this preview — you can still scrub scenes below.</span>
+                                <span>Video stream unavailable — you can still scrub scenes below.</span>
                                 <a id="fallbackPostLink" target="_blank" rel="noopener noreferrer">Watch on X ↗</a>
                             </div>
                         </div>
@@ -2191,12 +2340,23 @@
         </main>
     </div>
 
+    <div class="curate-bar view-hidden" id="curateBar" role="region" aria-label="Curate mode controls"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="code/clean-routing.js"></script>
     <script>
     (function () {
         "use strict";
+
+        // Swap this single line when moving from r2.dev to a custom CDN domain
+        const R2_PUBLIC_URL = "https://pub-87743fb098db4ff8a6c961b4403b5156.r2.dev";
+
+        function resolveR2Asset(path) {
+            if (!path) return "";
+            if (/^https?:\/\//i.test(path) || path.startsWith("data:")) return path;
+            const clean = String(path).replace(/^\.?\//, "").replace(/^vault_build\//, "");
+            return R2_PUBLIC_URL ? `${R2_PUBLIC_URL.replace(/\/$/, "")}/${clean}` : path;
+        }
 
         const ROLE_COLORS = {
             "Hook": "#f59e0b",
@@ -3002,13 +3162,47 @@
             }
 ];
 
+        const DEFAULT_BLOCKED_IDS = [
+            "x_1986190229221298471",
+            "x_1986260567460286473",
+            "x_2132903625274102094",
+            "x_1900702026201256142",
+            "x_1893075131204796619",
+            "x_1935740906533167510",
+            "x_1886213055069229243"
+        ];
+        const CURATE_STORAGE_KEY = "om_vault_blocked_v1";
+        const IS_CURATE_MODE = new URLSearchParams(window.location.search).get("curate") === "1";
+
+        function loadBlockedIds() {
+            const set = new Set(DEFAULT_BLOCKED_IDS);
+            try {
+                const raw = localStorage.getItem(CURATE_STORAGE_KEY);
+                if (raw) {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr)) arr.forEach((id) => set.add(String(id)));
+                }
+            } catch (_) {}
+            return set;
+        }
+
+        function saveCustomBlockedIds() {
+            const defaults = new Set(DEFAULT_BLOCKED_IDS);
+            const custom = Array.from(STATE.blockedIds).filter((id) => !defaults.has(id));
+            try {
+                localStorage.setItem(CURATE_STORAGE_KEY, JSON.stringify(custom));
+            } catch (_) {}
+        }
+
         const STATE = {
             videos: [],
             savedIds: new Set(),
+            blockedIds: loadBlockedIds(),
+            blockedHistory: [],
             nav: "all",        // all | latest | yc | saved
             brand: null,       // company name or null
             category: "all",   // all | yc | <industry>
-            sort: "latest",    // latest | views | likes | pacing
+            sort: "featured",  // featured | views | latest | likes | pacing
             query: "",
             page: 1,
             perPage: 18,
@@ -3175,8 +3369,12 @@
         };
 
         function resolveBrandLogo(raw) {
-            if (raw.logo_url) return raw.logo_url;
             const key = String(raw.company || "").trim().toLowerCase();
+            // Prefer canonical thesvg brand marks over weird *-badge variants (e.g. figma-badge, notion-badge)
+            if (THESVG_SLUGS[key] && (!raw.logo_url || /-badge\//i.test(raw.logo_url))) {
+                return THESVG_BASE + THESVG_SLUGS[key] + "/default.svg";
+            }
+            if (raw.logo_url) return raw.logo_url;
             if (THESVG_SLUGS[key]) {
                 return THESVG_BASE + THESVG_SLUGS[key] + "/default.svg";
             }
@@ -3233,9 +3431,9 @@
                 company: raw.company || "Startup",
                 handle: raw.handle || "",
                 logo_url: resolveBrandLogo(raw),
-                thumb_url: raw.thumb_url || raw.thumbnailUrl || raw.local_thumb_path || raw.thumbnail || "",
+                thumb_url: resolveR2Asset(raw.thumb_url || raw.thumbnailUrl || raw.local_thumb_path || raw.thumbnail || ""),
                 local_thumb_path: raw.local_thumb_path || "",
-                video_url: raw.video_url || raw.videoUrl || "",
+                video_url: resolveR2Asset(raw.video_url || raw.videoUrl || ""),
                 source_video_url: raw.source_video_url || "",
                 local_video_path: raw.local_video_path || "",
                 post_url: raw.post_url || "",
@@ -3275,17 +3473,91 @@
             showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
         }
 
+        // Auto-invert dark monochrome (black/gray) brand logos so they stay crisp on dark UI
+        const _logoProbeCanvas = document.createElement("canvas");
+        _logoProbeCanvas.width = 24;
+        _logoProbeCanvas.height = 24;
+        const _logoProbeCtx = _logoProbeCanvas.getContext("2d", { willReadFrequently: true });
+        const _darkLogoCache = new Map();
+
+        window.__omFixDarkLogo = function (img) {
+            const src = img.currentSrc || img.src;
+            if (!src) return;
+            if (_darkLogoCache.has(src)) {
+                if (_darkLogoCache.get(src)) img.classList.add("logo-invert");
+                return;
+            }
+            if (!_logoProbeCtx) return;
+            try {
+                _logoProbeCtx.clearRect(0, 0, 24, 24);
+                _logoProbeCtx.drawImage(img, 0, 0, 24, 24);
+                const data = _logoProbeCtx.getImageData(0, 0, 24, 24).data;
+                let lumSum = 0, chromaSum = 0, count = 0;
+                for (let i = 0; i < data.length; i += 4) {
+                    const a = data[i + 3];
+                    if (a < 24) continue;
+                    const r = data[i], g = data[i + 1], b = data[i + 2];
+                    lumSum += 0.299 * r + 0.587 * g + 0.114 * b;
+                    chromaSum += Math.max(r, g, b) - Math.min(r, g, b);
+                    count++;
+                }
+                const isDarkMono = count > 0 && (lumSum / count) < 95 && (chromaSum / count) < 35;
+                _darkLogoCache.set(src, isDarkMono);
+                if (isDarkMono) img.classList.add("logo-invert");
+            } catch (_) {
+                // Non-CORS favicon; skip pixel probe silently
+            }
+        };
+
+        function isCorsLogo(url) {
+            return /^https:\/\/cdn\.jsdelivr\.net\//i.test(String(url || ""));
+        }
+
         function renderBrandLogoHtml(video, sizeClass) {
             const initials = escapeHtml(getInitials(video.company));
             if (video.logo_url) {
-                return `<span class="${sizeClass}"><img src="${escapeHtml(video.logo_url)}" alt="${escapeHtml(video.company)}" loading="lazy" onerror="this.parentElement.textContent='${initials}'"></span>`;
+                const corsAttr = isCorsLogo(video.logo_url) ? ' crossorigin="anonymous" onload="window.__omFixDarkLogo(this)"' : "";
+                return `<span class="${sizeClass}"><img src="${escapeHtml(video.logo_url)}" alt="${escapeHtml(video.company)}" loading="lazy"${corsAttr} onerror="this.parentElement.textContent='${initials}'"></span>`;
             }
             return `<span class="${sizeClass}">${initials}</span>`;
         }
 
+        function dedupeVideos(list) {
+            const sorted = list.slice().sort((a, b) => b.metrics.views - a.metrics.views);
+            const kept = [];
+            for (const v of sorted) {
+                const comp = String(v.company || "").trim().toLowerCase();
+                const src = String(v.source_video_url || "").trim();
+                let isDup = false;
+                for (const k of kept) {
+                    if (src && src === String(k.source_video_url || "").trim()) {
+                        isDup = true;
+                        break;
+                    }
+                    if (comp && comp === String(k.company || "").trim().toLowerCase()) {
+                        if (Math.abs(v.duration_sec - k.duration_sec) <= 0.35) {
+                            if (v.timestamp && k.timestamp && Math.abs(v.timestamp - k.timestamp) <= 10 * 86400000) {
+                                isDup = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (!isDup) kept.push(v);
+            }
+            return kept;
+        }
+
         // ================= DATA LOADING =================
         async function loadVaultData() {
-            const candidates = ["vault_database.json", "./vault_database.json", "launch-vault-data.json", "./launch-vault-data.json"];
+            const r2Base = R2_PUBLIC_URL ? R2_PUBLIC_URL.replace(/\/$/, "") : "";
+            const candidates = [
+                ...(r2Base ? [`${r2Base}/vault_database.json`] : []),
+                "vault_database.json",
+                "./vault_database.json",
+                "launch-vault-data.json",
+                "./launch-vault-data.json"
+            ];
             for (const url of candidates) {
                 try {
                     const res = await fetch(url, { cache: "no-cache" });
@@ -3293,16 +3565,69 @@
                     const json = await res.json();
                     const list = Array.isArray(json) ? json : (Array.isArray(json.videos) ? json.videos : null);
                     if (list && list.length > 0) {
-                        return list.map(normalizeVideo);
+                        return dedupeVideos(list.map(normalizeVideo));
                     }
                 } catch (_) {}
             }
-            return FALLBACK_SAMPLE.map(normalizeVideo);
+            return dedupeVideos(FALLBACK_SAMPLE.map(normalizeVideo));
         }
 
         // ================= FILTERING & SORTING =================
+        function isFastPaced(v) {
+            return (v.pacing_score || 0) >= 85 || (Array.isArray(v.tags) && v.tags.includes("Fast-Paced"));
+        }
+
+        function getVisibleVideos() {
+            return STATE.videos.filter((v) => !STATE.blockedIds.has(v.id));
+        }
+
+        function featuredScore(v) {
+            const views = Math.max(0, Number(v.metrics && v.metrics.views) || 0);
+            const likes = Math.max(0, Number(v.metrics && v.metrics.likes) || 0);
+            const bookmarks = Math.max(0, Number(v.metrics && v.metrics.bookmarks) || 0);
+            const reachScore = Math.log10(views + 10) * 18;
+            const bookmarkRate = views >= 500 ? Math.min(bookmarks / views, 0.08) * 320 : 0;
+            const likeRate = views >= 500 ? Math.min(likes / views, 0.12) * 80 : 0;
+            const pacing = (Number(v.pacing_score) || 5) * 2.2;
+            const tier = String(v.quality_tier || "").toLowerCase();
+            const tierBoost = tier === "standout" ? 12 : (tier === "needs work" ? -14 : 0);
+            return reachScore + bookmarkRate + likeRate + pacing + tierBoost;
+        }
+
+        function rankFeaturedDiverse(list) {
+            const groups = new Map();
+            list.forEach((v) => {
+                const key = String(v.company || v.handle || v.id).trim().toLowerCase();
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push({ v, score: featuredScore(v) });
+            });
+
+            groups.forEach((arr) => arr.sort((a, b) => b.score - a.score));
+
+            const brandQueues = Array.from(groups.values())
+                .sort((a, b) => b[0].score - a[0].score);
+
+            const ranked = [];
+            let round = 0;
+            while (true) {
+                const roundItems = [];
+                for (let i = 0; i < brandQueues.length; i++) {
+                    if (round < brandQueues[i].length) {
+                        roundItems.push(brandQueues[i][round]);
+                    }
+                }
+                if (!roundItems.length) break;
+                roundItems.sort((a, b) => b.score - a.score);
+                for (let i = 0; i < roundItems.length; i++) {
+                    ranked.push(roundItems[i].v);
+                }
+                round += 1;
+            }
+            return ranked;
+        }
+
         function getFilteredVideos() {
-            let list = STATE.videos.slice();
+            let list = getVisibleVideos();
 
             if (STATE.nav === "yc" || STATE.category === "yc") {
                 list = list.filter((v) => v.is_yc);
@@ -3310,11 +3635,15 @@
                 list = list.filter((v) => STATE.savedIds.has(v.id));
             }
 
+            if (STATE.category === "fast-paced") {
+                list = list.filter(isFastPaced);
+            }
+
             if (STATE.brand) {
                 list = list.filter((v) => v.company === STATE.brand);
             }
 
-            if (STATE.category !== "all" && STATE.category !== "yc") {
+            if (STATE.category !== "all" && STATE.category !== "yc" && STATE.category !== "fast-paced") {
                 list = list.filter((v) => v.categories.includes(STATE.category) || v.industry === STATE.category);
             }
 
@@ -3330,7 +3659,9 @@
                 });
             }
 
-            if (STATE.sort === "views") {
+            if (STATE.sort === "featured") {
+                list = rankFeaturedDiverse(list);
+            } else if (STATE.sort === "views") {
                 list.sort((a, b) => b.metrics.views - a.metrics.views);
             } else if (STATE.sort === "likes") {
                 list.sort((a, b) => b.metrics.likes - a.metrics.likes);
@@ -3345,9 +3676,10 @@
 
         // ================= SIDEBAR & CATEGORIES RENDER =================
         function renderSidebar() {
-            document.getElementById("countAll").textContent = STATE.videos.length;
-            document.getElementById("countYc").textContent = STATE.videos.filter((v) => v.is_yc).length;
-            document.getElementById("countSaved").textContent = STATE.savedIds.size;
+            const visible = getVisibleVideos();
+            document.getElementById("countAll").textContent = visible.length;
+            document.getElementById("countYc").textContent = visible.filter((v) => v.is_yc).length;
+            document.getElementById("countSaved").textContent = visible.filter((v) => STATE.savedIds.has(v.id)).length;
 
             document.querySelectorAll(".side-item[data-nav]").forEach((btn) => {
                 const active = !STATE.brand && btn.dataset.nav === STATE.nav;
@@ -3355,7 +3687,7 @@
             });
 
             const brandMap = new Map();
-            STATE.videos.forEach((v) => {
+            visible.forEach((v) => {
                 if (!brandMap.has(v.company)) {
                     brandMap.set(v.company, { company: v.company, count: 0, logo_url: v.logo_url });
                 }
@@ -3395,9 +3727,11 @@
         }
 
         function renderCategories() {
-            const ycCount = STATE.videos.filter((v) => v.is_yc).length;
+            const visible = getVisibleVideos();
+            const fastCount = visible.filter(isFastPaced).length;
+            const ycCount = visible.filter((v) => v.is_yc).length;
             const industryCounts = new Map();
-            STATE.videos.forEach((v) => {
+            visible.forEach((v) => {
                 const cats = v.categories && v.categories.length ? v.categories : [v.industry];
                 cats.forEach((c) => {
                     if (c) industryCounts.set(c, (industryCounts.get(c) || 0) + 1);
@@ -3406,13 +3740,14 @@
             const industries = Array.from(industryCounts.entries())
                 .sort((a, b) => b[1] - a[1]);
 
-            const pills = [
+            const featuredPills = [
                 { key: "all", label: "All Categories", count: null },
-                { key: "yc", label: "YC Batches", count: ycCount }
-            ].concat(industries.map(([name, count]) => ({ key: name, label: name, count: null })));
+                { key: "fast-paced", label: "Fast-Paced", count: fastCount },
+                { key: "yc", label: "YC Videos", count: ycCount }
+            ];
+            const industryPills = industries.map(([name]) => ({ key: name, label: name, count: null }));
 
-            const container = document.getElementById("categoryPills");
-            container.innerHTML = pills.map((p) => {
+            const renderPill = (p) => {
                 const active = STATE.category === p.key;
                 return `
                     <button class="cat-pill ${active ? "active" : ""}" data-cat="${escapeHtml(p.key)}">
@@ -3420,7 +3755,13 @@
                         ${p.count !== null ? `<span class="pill-num">${p.count}</span>` : ""}
                     </button>
                 `;
-            }).join("");
+            };
+
+            const container = document.getElementById("categoryPills");
+            container.innerHTML =
+                featuredPills.map(renderPill).join("") +
+                (industryPills.length ? '<span class="cat-divider" aria-hidden="true"></span>' : "") +
+                industryPills.map(renderPill).join("");
 
             container.querySelectorAll("[data-cat]").forEach((btn) => {
                 btn.addEventListener("click", () => {
@@ -3467,7 +3808,7 @@
                 const isSaved = STATE.savedIds.has(v.id);
                 const fallbackSvg = makeFallbackThumbSvg(v);
                 const thumbSrc = v.thumb_url ? escapeHtml(v.thumb_url) : fallbackSvg;
-                const badgeText = v.is_yc ? `YC · ${v.industry}` : v.industry;
+                const hideBtnHtml = IS_CURATE_MODE ? `<button class="thumb-hide-btn" data-hide-id="${escapeHtml(v.id)}" title="Hide this video from Launch Vault" aria-label="Hide video">✕ Hide</button>` : "";
 
                 return `
                     <article class="video-card" data-video-id="${escapeHtml(v.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(v.title)}">
@@ -3478,9 +3819,13 @@
                                     <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                                 </svg>
                             </button>
+                            ${hideBtnHtml}
                             <span class="thumb-duration">${formatShortTime(v.duration_sec)}</span>
                             <div class="thumb-overlay-bottom">
-                                <span class="thumb-badge ${v.is_yc ? "yc-badge" : ""}">${escapeHtml(badgeText)}</span>
+                                <div class="thumb-badges-left">
+                                    ${v.is_yc ? '<span class="thumb-badge yc-badge" title="Y Combinator">YC</span>' : ""}
+                                    <span class="thumb-badge">${escapeHtml(v.industry)}</span>
+                                </div>
                                 <span class="thumb-badge">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path>
@@ -3526,6 +3871,16 @@
                     if (fb && this.src !== fb) this.src = fb;
                 }, { once: true });
             });
+
+            // Curate mode hide button click
+            if (IS_CURATE_MODE) {
+                grid.querySelectorAll("[data-hide-id]").forEach((btn) => {
+                    btn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        hideVideo(btn.dataset.hideId);
+                    });
+                });
+            }
 
             // Save button click
             grid.querySelectorAll("[data-save-id]").forEach((btn) => {
@@ -3679,8 +4034,9 @@
             // Header logo + title + submeta
             const logoBox = document.getElementById("detailLogoBox");
             const initials = escapeHtml(getInitials(v.company));
+            const detailCors = isCorsLogo(v.logo_url) ? ' crossorigin="anonymous" onload="window.__omFixDarkLogo(this)"' : "";
             logoBox.innerHTML = v.logo_url
-                ? `<img src="${escapeHtml(v.logo_url)}" alt="${escapeHtml(v.company)}" onerror="this.parentElement.textContent='${initials}'">`
+                ? `<img src="${escapeHtml(v.logo_url)}" alt="${escapeHtml(v.company)}"${detailCors} onerror="this.parentElement.textContent='${initials}'">`
                 : initials;
 
             document.getElementById("detailTitle").textContent = v.title;
@@ -3740,7 +4096,7 @@
             const posterUrl = v.thumb_url || makeFallbackThumbSvg(v);
             videoEl.poster = posterUrl;
 
-            const videoSources = [v.video_url, v.source_video_url, v.local_video_path].filter(Boolean);
+            const videoSources = [v.video_url, v.source_video_url].filter(Boolean);
             let sourceIdx = 0;
 
             function tryNextVideoSource() {
@@ -4062,7 +4418,7 @@
 
         function togglePlayPause() {
             if (STATE.usingFallbackPlayer) {
-                showToast("Preview video file not loaded locally — use Watch on X");
+                showToast("Video stream unavailable — use Watch on X");
                 return;
             }
             if (videoEl.paused) {
@@ -4093,7 +4449,13 @@
                 STATE.nav = btn.dataset.nav;
                 STATE.brand = null;
                 STATE.page = 1;
-                if (STATE.nav === "latest") STATE.sort = "latest";
+                if (STATE.nav === "latest") {
+                    STATE.sort = "latest";
+                } else if (STATE.nav === "all" && STATE.sort === "latest") {
+                    STATE.sort = "featured";
+                }
+                const sortEl = document.getElementById("sortSelect");
+                if (sortEl) sortEl.value = STATE.sort;
                 if (STATE.nav === "yc") STATE.category = "yc";
                 else if (STATE.category === "yc") STATE.category = "all";
                 closeMobileSidebar();
@@ -4264,10 +4626,73 @@
             }
         });
 
+        function hideVideo(id) {
+            if (!id || STATE.blockedIds.has(id)) return;
+            STATE.blockedIds.add(id);
+            STATE.blockedHistory.push(id);
+            saveCustomBlockedIds();
+            renderAll();
+            showToast("Video hidden — click Download blocked_videos.json when done");
+        }
+
+        function undoHideVideo() {
+            const lastId = STATE.blockedHistory.pop();
+            if (!lastId) return;
+            STATE.blockedIds.delete(lastId);
+            saveCustomBlockedIds();
+            renderAll();
+            showToast("Restored last hidden video");
+        }
+
+        function resetCurateHidden() {
+            STATE.blockedIds = new Set(DEFAULT_BLOCKED_IDS);
+            STATE.blockedHistory = [];
+            try { localStorage.removeItem(CURATE_STORAGE_KEY); } catch (_) {}
+            renderAll();
+            showToast("Cleared local hidden videos");
+        }
+
+        function exportBlockedJson() {
+            const ids = Array.from(STATE.blockedIds).sort();
+            const blob = new Blob([JSON.stringify(ids, null, 2) + "\n"], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "blocked_videos.json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(`Downloaded blocked_videos.json (${ids.length} IDs)`);
+        }
+
+        function renderCurateBar() {
+            const bar = document.getElementById("curateBar");
+            if (!bar) return;
+            if (!IS_CURATE_MODE) {
+                bar.classList.add("view-hidden");
+                return;
+            }
+            const defaults = new Set(DEFAULT_BLOCKED_IDS);
+            const newlyHidden = Array.from(STATE.blockedIds).filter((id) => !defaults.has(id)).length;
+            bar.classList.remove("view-hidden");
+            bar.innerHTML = `
+                <span class="curate-bar-dot"></span>
+                <span><strong>Curate Mode</strong> · ${STATE.blockedIds.size} hidden (${newlyHidden} new)</span>
+                <button class="curate-bar-btn" id="curateUndoBtn" ${STATE.blockedHistory.length ? "" : "disabled"}>Undo</button>
+                <button class="curate-bar-btn primary" id="curateExportBtn">Download blocked_videos.json</button>
+                <button class="curate-bar-btn" id="curateResetBtn" ${newlyHidden ? "" : "disabled"}>Reset</button>
+            `;
+            document.getElementById("curateUndoBtn").addEventListener("click", undoHideVideo);
+            document.getElementById("curateExportBtn").addEventListener("click", exportBlockedJson);
+            document.getElementById("curateResetBtn").addEventListener("click", resetCurateHidden);
+        }
+
         function renderAll() {
             renderSidebar();
             renderCategories();
             renderFeed();
+            renderCurateBar();
         }
 
         // Initialize
@@ -4281,6 +4706,437 @@
                 openVideoDetail(initialVid, false, Number(params.get("t")) || 0);
             }
         });
+    })();
+    </script>
+
+    <!-- VOLUMETRIC WEBGL GOD RAYS + SHIMMERING DUST (CONTROL PANEL AT TOP) -->
+    <script>
+    (() => {
+        /* ==========================================================
+           GOD RAYS CONTROL PANEL — TWEAK ANY VALUE HERE
+           ========================================================== */
+        const GODRAYS_CONFIG = {
+            // Light
+            originX: 0.50,               // Light source X (0 = left, 0.5 = center, 1 = right)
+            beamWidth: 0.20,             // Half-width of the lit column at the top
+            beamFan: 1.40,               // How much the column widens going down (0 = parallel)
+            beamReach: 0.30,             // How far down the light carries
+            beamIntensity: 0.85,         // Overall shaft brightness
+            shaftDensity: 40,            // Number of streaks across the column (higher = finer)
+            shaftContrast: 0.65,         // 0 = smooth wash, 1 = distinct shafts
+            beamSpeed: 1.00,             // Shimmer speed multiplier
+            coreGlow: 0.85,              // Soft white-blue crest at the very top
+            ambient: 0.50,               // Wide coloured haze behind everything
+            exposure: 1.15,              // Filmic exposure
+
+            // Dust (Brownian motion)
+            particleCount: 2800,         // Dust motes (halved automatically on small screens)
+            particleSize: 1.05,          // Size multiplier
+            particleSpeed: 0.60,         // Brownian wander speed
+            particleGlow: 0.90,          // Sparkle brightness
+
+            // Cursor Interaction
+            mouseMode: 'attract',        // 'ripple' | 'repel' | 'attract' | 'off'
+            mouseRadius: 700,            // Feathered radius in px
+            mousePush: 7.4,              // Displacement strength in px
+            rippleFreq: 0.080,           // Wave frequency (used in 'ripple' mode)
+            mouseGlow: 0.60,             // Hover glow boost (0.60 = 60%)
+            mouseEase: 0.145,            // Cursor smoothing (lower = slower)
+            mouseDecay: 0.994,           // Energy linger / decay per frame
+            mouseTilt: 0.000,            // Ray tilt on hover (0 = off)
+
+            // Colour
+            coreColor:   [216, 239, 255], // Ice-white hotspot
+            midColor:    [56, 152, 255],  // Electric blue shafts
+            deepColor:   [0, 96, 248],    // Deep cobalt atmosphere
+            accentColor: [150, 255, 236]  // Rare off-hue flecks in the dust
+        };
+        window.GODRAYS_CONFIG = GODRAYS_CONFIG;
+        const MOUSE_MODE_MAP = { off: 0, ripple: 1, repel: 2, attract: 3 };
+
+        const canvas = document.getElementById('godraysCanvas');
+        if (!canvas) return;
+        const hero = canvas.closest('.hero') || canvas.parentElement;
+        const gl = canvas.getContext('webgl', {
+            alpha: true,
+            premultipliedAlpha: true,
+            antialias: false,
+            powerPreference: 'high-performance'
+        });
+        if (!gl) { canvas.parentElement.classList.add('godrays--fallback'); return; }
+
+        // Shared light math so dust is lit by the exact same volumetric shafts it floats through
+        const LIGHT = `
+            precision highp float;
+            uniform float uTime, uWidth, uFan, uReach, uDensity, uContrast, uTilt;
+            uniform vec2 uScale;
+
+            float hash(vec2 p) {
+                p = fract(p * vec2(123.34, 456.21));
+                p += dot(p, p + 45.32);
+                return fract(p.x * p.y);
+            }
+            float vnoise(vec2 p) {
+                vec2 i = floor(p), f = fract(p);
+                f = f * f * (3.0 - 2.0 * f);
+                return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                           mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+            }
+            float lane(vec2 q) { return q.x / (1.0 + q.y * uFan) - uTilt * q.y; }
+
+            float shafts(float s, float y) {
+                float fine = exp(-y * 6.0);
+                float a = vnoise(vec2(s * uDensity + 11.0, uTime * 0.11));
+                float b = vnoise(vec2(s * uDensity * 2.7 + 37.0, uTime * 0.19 + 5.0));
+                float c = vnoise(vec2(s * uDensity * 6.3 + 71.0, uTime * 0.31 + 9.0));
+                float v = (a * 0.55 + b * 0.30 + c * 0.15 * fine) / (0.85 + 0.15 * fine);
+                float streak = pow(smoothstep(0.22, 0.90, v), 1.35) * 1.25;
+                return mix(0.62, 0.30 + streak, uContrast);
+            }
+            float envelope(float s) {
+                float n = s / uWidth;
+                return 0.88 * exp(-n * n) + 0.12 * exp(-n * n / 4.0);
+            }
+            float beam(vec2 q) {
+                float s = lane(q);
+                float fall = exp(-q.y / uReach * 1.55);
+                return envelope(s) * fall * shafts(s, q.y);
+            }
+        `;
+
+        const RAY_VS = `
+            attribute vec2 aPos;
+            void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+        `;
+        const RAY_FS = LIGHT + `
+            uniform vec2 uRes;
+            uniform float uOrigin, uGain, uCore, uAmbient, uExposure;
+            uniform vec3 uCoreCol, uMidCol, uDeepCol;
+
+            void main() {
+                vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+                vec2 q = vec2((px.x - uOrigin) / uScale.x, max(px.y / uScale.y, 0.0));
+                float s = lane(q);
+
+                float I = beam(q) * uGain;
+
+                // Scattered bloom hugging the column
+                vec2 g = vec2(s / (uWidth * 2.1), q.y / (uReach * 0.85));
+                I += exp(-dot(g, g)) * 0.46 * uGain;
+
+                // Soft ice-white crest at the top edge
+                float n = s / (uWidth * 0.95);
+                float crest = exp(-n * n) * exp(-q.y / 0.04) * 1.45 * uCore * uGain;
+
+                // Wide atmospheric haze
+                vec2 h = vec2(q.x / 0.62, q.y / 1.05);
+                float haze = exp(-dot(h, h)) * 0.11 * uAmbient * min(uGain, 1.4);
+
+                vec3 col = mix(uDeepCol, uMidCol, smoothstep(0.0, 0.7, I)) * I * 1.15;
+                col += uCoreCol * pow(I, 2.6) * 0.30;
+                col += mix(uMidCol, uCoreCol, 0.75) * crest;
+                col += uDeepCol * haze;
+
+                col = 1.0 - exp(-col * uExposure);
+                col += (hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) * (1.6 / 255.0);
+                col = max(col, 0.0);
+                gl_FragColor = vec4(col, max(col.r, max(col.g, col.b)));
+            }
+        `;
+
+        const DUST_VS = LIGHT + `
+            attribute vec4 aA;   // lane, y0, speed, size
+            attribute vec4 aB;   // phase, twinkle, depth, kind
+            uniform vec2 uRes;
+            uniform vec4 uPointer;      // x, y in canvas px, energy, radius in canvas px
+            uniform vec4 uCursorParams; // mode (0..3), pushPx, rippleFreq, glowBoost
+            uniform float uOrigin, uGain, uDpr, uYMax, uPSize, uPSpeed, uPGlow, uStill;
+            varying float vA, vKind, vHeat;
+
+            void main() {
+                float t = uTime * uPSpeed * (1.0 - uStill);
+                float seed = aB.x * 13.7 + aB.y * 7.1;
+
+                // True 2D Brownian motion: uncorrelated multi-octave random walk in X and Y
+                float bx = (vnoise(vec2(seed + t * 0.24, aA.y * 19.3)) - 0.5) * 0.095
+                         + (vnoise(vec2(seed * 1.9 + t * 0.72, aA.x * 23.7 + 4.1)) - 0.5) * 0.032
+                         + (vnoise(vec2(seed * 3.1 + t * 1.65, aB.z * 31.1 + 9.7)) - 0.5) * 0.010;
+                float by = (vnoise(vec2(aA.x * 17.9 + 3.3, seed + t * 0.22)) - 0.5) * 0.110
+                         + (vnoise(vec2(aA.y * 27.1 + 7.7, seed * 1.7 + t * 0.68)) - 0.5) * 0.036
+                         + (vnoise(vec2(aB.z * 29.3 + 1.9, seed * 2.9 + t * 1.55)) - 0.5) * 0.011;
+
+                // Gentle individual random drift direction (some slightly up, some down, some sideways)
+                float driftDirY = sin(aB.x * 5.3) * 0.25;
+                float cycY = fract(aA.y + t * aA.z * driftDirY);
+                float y = cycY * (uYMax + 0.10) - 0.05 + by * (0.55 + 0.65 * aB.z);
+                float x = aA.x * (1.0 + max(y, 0.0) * uFan) + uTilt * max(y, 0.0) + bx * (0.55 + 0.65 * aB.z);
+                vec2 q = vec2(x, max(y, 0.0));
+
+                float lit = beam(q) + envelope(lane(q)) * exp(-q.y / uReach * 0.62) * 0.30 + 0.025;
+                float tw = 0.58 + 0.42 * sin(uTime * 0.42 * aB.y + aB.x);
+                float glint = pow(max(0.0, sin(uTime * 0.18 * aB.y + aB.x * 3.0)), 24.0) * 1.1;
+                float b = lit * (tw + glint) * uGain * uPGlow * (0.55 + 0.6 * aB.z);
+                b *= smoothstep(-0.04, 0.04, y) * smoothstep(uYMax + 0.04, uYMax - 0.06, y);
+
+                float bokeh = step(1.5, aB.w);
+                vA = clamp(b * 1.85, 0.0, 1.0) * mix(1.0, 0.22, bokeh);
+                vHeat = smoothstep(0.15, 0.85, b);
+                vKind = aB.w;
+
+                vec2 px = vec2(uOrigin + x * uScale.x, y * uScale.y);
+
+                // Configurable cursor interaction (ripple / repel / attract / off)
+                float mode = uCursorParams.x;
+                if (mode > 0.5) {
+                    vec2 away = px - uPointer.xy;
+                    float pr = length(away) + 1e-3;
+                    float rad = max(uPointer.w, 1.0);
+                    float env = uPointer.z * exp(-pr * pr / (rad * rad));
+                    float push = uCursorParams.y * uDpr * (0.4 + 0.6 * aB.z);
+                    if (mode < 1.5) {
+                        float ripple = sin(pr * uCursorParams.z / uDpr - uTime * 2.0 + aB.x * 0.4);
+                        px += (away / pr) * env * ripple * push;
+                    } else if (mode < 2.5) {
+                        px += (away / pr) * env * push;
+                    } else {
+                        px -= (away / pr) * env * push;
+                    }
+                    vA = min(vA * (1.0 + env * uCursorParams.w) + env * uCursorParams.w * 0.04, 1.0);
+                }
+
+                gl_Position = vec4(px.x / uRes.x * 2.0 - 1.0, 1.0 - px.y / uRes.y * 2.0, 0.0, 1.0);
+                gl_PointSize = vA < 0.012 ? 0.0 : min(aA.w * uPSize * uDpr * (2.5 + 1.1 * vHeat), 64.0 * uDpr);
+            }
+        `;
+        const DUST_FS = `
+            precision mediump float;
+            uniform vec3 uCoreCol, uMidCol, uAccentCol;
+            varying float vA, vKind, vHeat;
+            void main() {
+                float d = length(gl_PointCoord - 0.5) * 2.0;
+                float sharp = exp(-d * d * 11.0) + exp(-d * d * 2.6) * 0.30;
+                float soft = smoothstep(1.0, 0.55, d) * 0.55;
+                float a = mix(sharp, soft, step(1.5, vKind)) * vA * (1.0 - smoothstep(0.8, 1.0, d));
+                vec3 col = mix(uMidCol, uCoreCol, 0.35 + 0.65 * vHeat);
+                col = mix(col, uAccentCol, step(0.5, vKind) * step(vKind, 1.5) * 0.8);
+                gl_FragColor = vec4(col * a, a);
+            }
+        `;
+
+        function program(vsSrc, fsSrc) {
+            const p = gl.createProgram();
+            for (const [type, src] of [[gl.VERTEX_SHADER, vsSrc], [gl.FRAGMENT_SHADER, fsSrc]]) {
+                const s = gl.createShader(type);
+                gl.shaderSource(s, src);
+                gl.compileShader(s);
+                if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+                gl.attachShader(p, s);
+            }
+            gl.linkProgram(p);
+            if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+            const u = {};
+            const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+            for (let i = 0; i < n; i++) {
+                const name = gl.getActiveUniform(p, i).name;
+                u[name] = gl.getUniformLocation(p, name);
+            }
+            return { p, u };
+        }
+
+        let rays, dust;
+        try {
+            rays = program(RAY_VS, RAY_FS);
+            dust = program(DUST_VS, DUST_FS);
+        } catch (err) {
+            console.warn('[godrays]', err);
+            canvas.parentElement.classList.add('godrays--fallback');
+            return;
+        }
+
+        const quad = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+
+        const gauss = () => ((Math.random() + Math.random() + Math.random()) / 3 - 0.5) * 2;
+        const cfg = GODRAYS_CONFIG;
+        const count = Math.round(cfg.particleCount * (window.innerWidth < 720 ? 0.5 : 1));
+        const data = new Float32Array(count * 8);
+        for (let i = 0; i < count; i++) {
+            const inBeam = Math.random() < 0.78;
+            const r = Math.random();
+            const kind = r < 0.05 ? 1 : r < 0.068 ? 2 : 0;
+            const size = kind === 2 ? 3 + Math.random() * 4 : 0.6 + Math.pow(Math.random(), 3.4) * 2.3;
+            data.set([
+                inBeam ? gauss() * cfg.beamWidth * 2.9 : (Math.random() - 0.5) * 1.5,
+                Math.random(),
+                0.005 + Math.random() * 0.016,
+                size,
+                Math.random() * Math.PI * 2,
+                0.6 + Math.random() * 2.2,
+                0.35 + Math.random() * 0.9,
+                kind
+            ], i * 8);
+        }
+        const dustBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, dustBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+
+        const loc = {
+            quad: gl.getAttribLocation(rays.p, 'aPos'),
+            a: gl.getAttribLocation(dust.p, 'aA'),
+            b: gl.getAttribLocation(dust.p, 'aB')
+        };
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 0, height = 0, dpr = 1;
+        let isVisible = true, rafId = null, lastNow = 0, clock = 0;
+        let targetX = 0, targetY = 0, pointerX = 0, pointerY = 0, pointerEnergy = 0, hasPointer = false;
+        let normPointerX = 0, currentTilt = 0;
+        let scaleX = 1, scaleY = 1;
+
+        const rgb = (c) => [c[0] / 255, c[1] / 255, c[2] / 255];
+
+        function resize() {
+            const rect = canvas.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            width = rect.width;
+            height = rect.height;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            dpr = Math.min(dpr, Math.sqrt(4.2e6 / (width * height)));
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            if (reducedMotion || !rafId) drawFrame();
+        }
+
+        function shared(u, c, tVal) {
+            gl.uniform1f(u.uTime, tVal);
+            gl.uniform1f(u.uWidth, c.beamWidth);
+            gl.uniform1f(u.uFan, c.beamFan);
+            gl.uniform1f(u.uDensity, c.shaftDensity);
+            gl.uniform1f(u.uContrast, c.shaftContrast);
+            gl.uniform1f(u.uTilt, currentTilt);
+            gl.uniform2f(u.uScale, scaleX, scaleY);
+        }
+
+        function drawFrame() {
+            if (!width) return;
+            const c = GODRAYS_CONFIG;
+
+            pointerX += (targetX - pointerX) * c.mouseEase;
+            pointerY += (targetY - pointerY) * c.mouseEase;
+            pointerEnergy *= c.mouseDecay;
+            currentTilt += (normPointerX * c.mouseTilt - currentTilt) * c.mouseEase;
+
+            const W = canvas.width, H = canvas.height;
+            scaleX = Math.min(Math.max(width, 520), 1500) * dpr;
+            scaleY = Math.min(Math.max(height, 420), 880) * dpr;
+            const ox = c.originX * W;
+
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+
+            // Pass 1: volumetric shafts
+            gl.useProgram(rays.p);
+            gl.disable(gl.BLEND);
+            let u = rays.u;
+            shared(u, c, clock * c.beamSpeed + 40);
+            gl.uniform1f(u.uReach, c.beamReach);
+            gl.uniform2f(u.uRes, W, H);
+            gl.uniform1f(u.uOrigin, ox);
+            gl.uniform1f(u.uGain, c.beamIntensity);
+            gl.uniform1f(u.uCore, c.coreGlow);
+            gl.uniform1f(u.uAmbient, c.ambient);
+            gl.uniform1f(u.uExposure, c.exposure);
+            gl.uniform3fv(u.uCoreCol, rgb(c.coreColor));
+            gl.uniform3fv(u.uMidCol, rgb(c.midColor));
+            gl.uniform3fv(u.uDeepCol, rgb(c.deepColor));
+            gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+            gl.enableVertexAttribArray(loc.quad);
+            gl.vertexAttribPointer(loc.quad, 2, gl.FLOAT, false, 0, 0);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+            // Pass 2: dust lit by the same shafts
+            gl.useProgram(dust.p);
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.ONE, gl.ONE);
+            u = dust.u;
+            shared(u, c, clock * Math.max(c.beamSpeed, 0.25) + 40);
+            gl.uniform1f(u.uReach, c.beamReach);
+            gl.uniform2f(u.uRes, W, H);
+            gl.uniform4f(
+                u.uPointer,
+                pointerX * dpr,
+                pointerY * dpr,
+                Math.min(1, pointerEnergy),
+                c.mouseRadius * dpr
+            );
+            gl.uniform4f(
+                u.uCursorParams,
+                MOUSE_MODE_MAP[c.mouseMode] || 0,
+                c.mousePush,
+                c.rippleFreq,
+                c.mouseGlow
+            );
+            gl.uniform1f(u.uOrigin, ox);
+            gl.uniform1f(u.uGain, c.beamIntensity);
+            gl.uniform1f(u.uDpr, dpr);
+            gl.uniform1f(u.uYMax, H / scaleY);
+            gl.uniform1f(u.uPSize, c.particleSize);
+            gl.uniform1f(u.uPSpeed, c.particleSpeed);
+            gl.uniform1f(u.uPGlow, c.particleGlow);
+            gl.uniform1f(u.uStill, reducedMotion ? 1 : 0);
+            gl.uniform3fv(u.uCoreCol, rgb(c.coreColor));
+            gl.uniform3fv(u.uMidCol, rgb(c.midColor));
+            gl.uniform3fv(u.uAccentCol, rgb(c.accentColor));
+            gl.bindBuffer(gl.ARRAY_BUFFER, dustBuf);
+            gl.enableVertexAttribArray(loc.a);
+            gl.enableVertexAttribArray(loc.b);
+            gl.vertexAttribPointer(loc.a, 4, gl.FLOAT, false, 32, 0);
+            gl.vertexAttribPointer(loc.b, 4, gl.FLOAT, false, 32, 16);
+            gl.drawArrays(gl.POINTS, 0, count);
+        }
+
+        function loop(now) {
+            if (!isVisible) { rafId = null; return; }
+            clock += Math.min(0.05, lastNow ? (now - lastNow) / 1000 : 0);
+            lastNow = now;
+            drawFrame();
+            rafId = requestAnimationFrame(loop);
+        }
+
+        function start() {
+            if (reducedMotion) { drawFrame(); return; }
+            if (!rafId && isVisible) { lastNow = 0; rafId = requestAnimationFrame(loop); }
+        }
+
+        if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+        else window.addEventListener('resize', resize, { passive: true });
+
+        if (hero && !reducedMotion) {
+            hero.addEventListener('pointermove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left, y = e.clientY - rect.top;
+                if (!hasPointer) { pointerX = x; pointerY = y; hasPointer = true; }
+                pointerEnergy = Math.min(1.0, pointerEnergy + Math.hypot(x - targetX, y - targetY) * 0.004);
+                targetX = x; targetY = y;
+                normPointerX = rect.width ? ((x / rect.width) - 0.5) * 2 : 0;
+            }, { passive: true });
+            hero.addEventListener('pointerleave', () => {
+                hasPointer = false;
+                normPointerX = 0;
+            }, { passive: true });
+        }
+
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver((entries) => {
+                isVisible = entries[0].isIntersecting;
+                if (isVisible) start();
+            }, { threshold: 0.01 }).observe(canvas);
+        }
+
+        resize();
+        start();
     })();
     </script>
 </body>

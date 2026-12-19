@@ -2489,17 +2489,19 @@ iframe {
 
                             const total = processCards.length;
                             const visibleDepth = 3;
+                            const getEnterY = () => Math.ceil(window.innerHeight * 0.85);
 
                             processCards.forEach((card, i) => {
                                 gsap.set(card, {
                                     zIndex: i + 1,
-                                    yPercent: i === 0 ? 0 : 112,
-                                    y: 0,
-                                    z: i === 0 ? 0 : 40,
-                                    scale: i === 0 ? 1 : 0.94,
-                                    rotateX: i === 0 ? 0 : -10,
-                                    opacity: i === 0 ? 1 : 0,
+                                    yPercent: 0,
+                                    y: i === 0 ? 0 : getEnterY(),
+                                    z: 0,
+                                    scale: 1,
+                                    rotateX: 0,
+                                    opacity: 1,
                                     '--stack-dim': 0,
+                                    filter: 'blur(0px)',
                                     force3D: true
                                 });
                             });
@@ -2509,19 +2511,13 @@ iframe {
                                     id: 'process-3d-stack',
                                     trigger: '#process-pin-wrap',
                                     start: 'top top',
-                                    end: () => '+=' + ((total - 1) * Math.round(window.innerHeight * 0.72)),
+                                    end: () => '+=' + ((total - 1) * Math.round(window.innerHeight * 0.85)),
                                     pin: true,
                                     pinSpacing: true,
-                                    scrub: 0.65,
+                                    scrub: 1,
                                     anticipatePin: 1,
                                     invalidateOnRefresh: true,
-                                    onRefreshInit: syncStageHeight,
-                                    snap: {
-                                        snapTo: 1 / (total - 1),
-                                        duration: { min: 0.18, max: 0.45 },
-                                        delay: 0.08,
-                                        ease: 'power2.out'
-                                    }
+                                    onRefreshInit: syncStageHeight
                                 }
                             });
 
@@ -2529,41 +2525,47 @@ iframe {
                                 const label = 'step-' + step;
                                 processTl.addLabel(label, step - 1);
 
-                                processTl.to(processCards[step], {
-                                    yPercent: 0,
+                                processTl.fromTo(processCards[step], {
+                                    y: getEnterY,
+                                    z: 0,
+                                    scale: 1,
+                                    rotateX: 0,
+                                    '--stack-dim': 0,
+                                    filter: 'blur(0px)'
+                                }, {
                                     y: 0,
                                     z: 0,
                                     scale: 1,
                                     rotateX: 0,
-                                    opacity: 1,
                                     '--stack-dim': 0,
+                                    filter: 'blur(0px)',
                                     duration: 1,
-                                    ease: 'power2.inOut'
+                                    ease: 'none'
                                 }, label);
 
                                 for (let prev = 0; prev < step; prev++) {
                                     const depth = step - prev;
                                     if (depth <= visibleDepth) {
                                         processTl.to(processCards[prev], {
-                                            y: -22 * depth,
-                                            z: -85 * depth,
-                                            scale: 1 - 0.045 * depth,
-                                            rotateX: 3 * depth,
-                                            opacity: 1 - 0.16 * depth,
-                                            '--stack-dim': 0.22 * depth,
+                                            y: -18 * depth,
+                                            z: -60 * depth,
+                                            scale: 1 - 0.04 * depth,
+                                            rotateX: 2 * depth,
+                                            '--stack-dim': +(0.14 * depth).toFixed(2),
+                                            filter: 'blur(' + (0.75 * depth) + 'px)',
                                             duration: 1,
-                                            ease: 'power2.inOut'
+                                            ease: 'none'
                                         }, label);
                                     } else {
                                         processTl.to(processCards[prev], {
-                                            y: -22 * visibleDepth - 12,
-                                            z: -85 * (visibleDepth + 1),
-                                            scale: 0.82,
-                                            rotateX: 10,
-                                            opacity: 0,
-                                            '--stack-dim': 0.75,
+                                            y: -18 * visibleDepth,
+                                            z: -60 * (visibleDepth + 1),
+                                            scale: 0.84,
+                                            rotateX: 7,
+                                            '--stack-dim': 0.6,
+                                            filter: 'blur(3px)',
                                             duration: 1,
-                                            ease: 'power2.inOut'
+                                            ease: 'none'
                                         }, label);
                                     }
                                 }
