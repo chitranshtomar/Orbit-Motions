@@ -990,13 +990,13 @@ iframe[title*="Netlify"] {
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding-top: 84px; /* clears floating navbar */
-        padding-bottom: 36px;
+        padding-top: 96px; /* clears floating navbar */
+        padding-bottom: 44px;
         overflow: hidden;
     }
 
     .process-pin-wrap .process-header-outer {
-        margin-bottom: 2rem;
+        margin-bottom: clamp(4.5rem, 8vh, 6rem);
     }
 
     .process-pin-wrap .process-stage-shell {
@@ -1064,7 +1064,7 @@ iframe[title*="Netlify"] {
     padding-bottom: 0 !important;
 }
 
-/* Vibrant electric cyan-blue bottom glow fading seamlessly into pure #030407 */
+/* Vibrant electric cyan-blue bottom glow fading seamlessly into pure #030407 (used on subpages) */
 #footer .footer-blue-glow {
     position: absolute;
     inset: 0;
@@ -1091,20 +1091,98 @@ iframe[title*="Netlify"] {
     mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 48%, rgba(0, 0, 0, 0) 85%);
 }
 
-/* Legal row sits cleanly above the wordmark with no border line */
+/* Top Progressive Blur + Subtle 50% Opacity Black Fade Transition (Above Canvas, Behind Footer Links) */
+#footer .footer-top-transition {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: clamp(260px, 34vh, 420px);
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#footer .footer-top-blur {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#footer .footer-top-blur--1 {
+    -webkit-backdrop-filter: blur(28px);
+    backdrop-filter: blur(28px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 18%, transparent 46%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 18%, transparent 46%);
+}
+
+#footer .footer-top-blur--2 {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 42%, transparent 74%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 42%, transparent 74%);
+}
+
+#footer .footer-top-blur--3 {
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+}
+
+/* Kept lower than the progressive blur and capped at 50% opacity */
+#footer .footer-top-fade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 62%;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(3, 4, 7, 0.50) 0%,
+        rgba(3, 4, 7, 0.28) 45%,
+        rgba(3, 4, 7, 0) 100%
+    );
+}
+
+/* Cosmic Stage Spacer Below Footer Links */
+#footer .footer-cosmic-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: clamp(560px, 76vh, 860px);
+    margin-top: clamp(12px, 2vh, 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+}
+
+/* Legal row sits cleanly above the light-lit Orbit Motions wordmark inside the stage */
 #footer .footer-bottom-section {
+    position: relative;
+    z-index: 3;
     border-top: none;
     padding-top: 0;
-    color: rgba(190, 212, 240, 0.72);
+    color: rgba(214, 234, 255, 0.82);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
+}
+
+#footer .footer-cosmic-stage .footer-bottom-section {
+    margin-bottom: clamp(115px, 15.5vw, 220px);
 }
 
 #footer .footer-bottom-dot {
-    color: rgba(190, 212, 240, 0.4);
+    color: rgba(190, 222, 255, 0.55);
 }
 
-/* Edge-to-edge full-bleed outlined wordmark cropped cleanly at bottom edge */
+/* Edge-to-edge full-bleed wordmark cropped cleanly at bottom edge */
 #footer .footer-wordmark-wrap {
     position: relative;
+    z-index: 3;
     width: 100%;
     margin-top: clamp(20px, 3vw, 48px);
     margin-bottom: 0;
@@ -1114,7 +1192,11 @@ iframe[title*="Netlify"] {
     overflow: hidden;
 }
 
-/* Soft luminous cyan mist along the very bottom edge to blend the blurred strokes */
+#footer .footer-cosmic-stage .footer-wordmark-wrap {
+    margin-top: 0;
+}
+
+/* Soft luminous cyan-blue mist along the very bottom edge */
 #footer .footer-wordmark-wrap::after {
     content: "";
     position: absolute;
@@ -1125,24 +1207,179 @@ iframe[title*="Netlify"] {
     background: linear-gradient(to top, rgba(24, 178, 255, 0.34) 0%, rgba(0, 145, 255, 0.14) 48%, transparent 100%);
 }
 
+#footer .footer-cosmic-stage .footer-wordmark-wrap::after {
+    height: 30%;
+    background: linear-gradient(to top, rgba(45, 196, 255, 0.36) 0%, rgba(0, 118, 255, 0.14) 50%, transparent 100%);
+}
+
 #footer .footer-wordmark-svg {
     display: block;
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 0 26px rgba(0, 168, 255, 0.32));
+    filter: drop-shadow(0 0 28px rgba(0, 168, 255, 0.42));
 }
 
 #footer .footer-wordmark-text {
     font-family: 'Archivo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 232px;
+    font-size: 208px;
     font-weight: 500;
-    letter-spacing: -0.026em;
+    letter-spacing: -0.028em;
+}
+
+/* ==========================================================================
+   REFLECT-STYLE GEODESIC RAYTRACED BLUE BLACK HOLE FOOTER (index.html)
+   ========================================================================== */
+#book-a-call {
+    position: relative;
+    z-index: 92;
+    padding-bottom: 0 !important;
+}
+
+#footer.footer-reflect-shell {
+    position: relative;
+    z-index: 91;
+    isolation: isolate;
+    background-color: #030407;
+}
+
+.footer-reflect-hero {
+    position: relative;
+    isolation: isolate;
+    margin-top: -220px;
+    height: 720px;
+    padding: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #000000 0%, #010204 28%, #030407 52%, #030407 100%);
+}
+
+.footer-reflect-hero.no-webgl {
+    background:
+        linear-gradient(to bottom, #000000 0%, rgba(0, 0, 0, 0.55) 28%, transparent 55%),
+        radial-gradient(circle 118px at 50% 100%, #0052cc 0 70%, #ffffff 88%, transparent 100%),
+        radial-gradient(ellipse 420px 240px at 50% 100%, #ffffff 0 25%, #0068ff 55%, transparent 100%),
+        #030407;
+}
+
+.footer-reflect-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+    filter: blur(0.85px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.12) 14%, rgba(0, 0, 0, 0.55) 32%, #000000 52%);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.12) 14%, rgba(0, 0, 0, 0.55) 32%, #000000 52%);
+}
+
+.footer-reflect-cta {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-reflect-cta-btn-wrap {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-reflect-cta-btn {
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(0, 104, 255, 0.12) 100%),
+        rgba(8, 14, 28, 0.34);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(18px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-top-color: rgba(255, 255, 255, 0.34);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+        0 8px 28px rgba(0, 0, 0, 0.45),
+        0 0 22px rgba(0, 104, 255, 0.16);
+}
+
+.footer-reflect-cta-btn:hover {
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(0, 104, 255, 0.20) 100%),
+        rgba(8, 16, 36, 0.42);
+    border-color: rgba(160, 205, 255, 0.42);
+    border-top-color: rgba(255, 255, 255, 0.5);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+        0 10px 32px rgba(0, 0, 0, 0.5),
+        0 0 28px rgba(0, 104, 255, 0.38);
+}
+
+/* Crisp Horizon Line Separating Black Hole Stage from Footer Links */
+.footer-reflect-bar {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    background-color: #030407;
+    border-top: 1px solid rgba(160, 200, 255, 0.16);
+}
+
+.footer-reflect-bar-inner {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 72px 32px 64px;
+}
+
+.footer-reflect-legal {
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 640px) {
+    .footer-reflect-bar-inner {
+        padding: 52px 20px 44px;
+    }
+    .footer-reflect-legal {
+        margin-top: 36px;
+        padding-top: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-reflect-hero {
+        margin-top: -120px;
+        height: 460px;
+    }
+}
+
+@media (max-width: 520px) {
+    .footer-reflect-hero {
+        margin-top: -80px;
+        height: 360px;
+    }
 }
 
 /* Mobile portrait tuning */
 @media (max-width: 639px) {
+    #footer .footer-cosmic-stage {
+        min-height: 440px;
+        margin-top: 20px;
+    }
+    #footer .footer-bh-core {
+        width: 84px;
+        height: 84px;
+    }
     #footer .footer-wordmark-wrap {
         margin-top: 36px;
+    }
+    #footer .footer-cosmic-stage .footer-wordmark-wrap {
+        margin-top: 0;
     }
     #footer .footer-blue-glow {
         background:
@@ -1156,11 +1393,17 @@ iframe[title*="Netlify"] {
     #footer.footer-glow-shell {
         padding-bottom: 0 !important;
     }
+    #footer .footer-cosmic-stage {
+        min-height: 360px;
+    }
     #footer .footer-bottom-section {
         padding-top: 0 !important;
     }
     #footer .footer-wordmark-wrap {
         margin-top: 20px;
+    }
+    #footer .footer-cosmic-stage .footer-wordmark-wrap {
+        margin-top: 0;
     }
 }
 
@@ -1220,7 +1463,7 @@ iframe[title*="Netlify"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #e5e7eb;
+    color: #9ca3af;
     font-size: 14.5px;
     font-weight: 500;
     white-space: nowrap;
@@ -1272,5 +1515,99 @@ iframe[title*="Netlify"] {
 @media (min-width: 1024px) {
     .nav-launch-vault {
         font-size: 15px;
+    }
+}
+
+/* ==========================================================================
+   Reversible Readable Body & Sub-Body Type Scale
+   Fallback to original scale: remove data-type-scale="readable" from <body>
+   ========================================================================== */
+body[data-type-scale="readable"] .bg-\[\#132A47\] {
+    font-size: clamp(13.5px, 0.92vw, 15px);
+}
+
+body[data-type-scale="readable"] #hero-content p,
+body[data-type-scale="readable"] .work-header-container p,
+body[data-type-scale="readable"] .new-header-container p,
+body[data-type-scale="readable"] .process-header-container p,
+body[data-type-scale="readable"] .footer-reflect-cta p {
+    font-size: clamp(16.5px, 1.28vw, 23px);
+    line-height: 1.6;
+}
+
+body[data-type-scale="readable"] #work-grid p,
+body[data-type-scale="readable"] #more-work p {
+    font-size: clamp(16px, 1.08vw, 19.5px);
+    line-height: 1.55;
+}
+
+body[data-type-scale="readable"] #new-section .metric-card h4 {
+    font-size: clamp(18.5px, 1.2vw, 22px);
+}
+
+body[data-type-scale="readable"] #new-section .metric-card p {
+    font-size: clamp(15.5px, 1.05vw, 18.5px);
+    line-height: 1.55;
+}
+
+body[data-type-scale="readable"] #testi-title {
+    font-size: clamp(15.5px, 1.1vw, 21px);
+}
+
+body[data-type-scale="readable"] #our-process .process-step .order-1 p {
+    font-size: clamp(16.5px, 1.25vw, 23px);
+    line-height: 1.55;
+}
+
+body[data-type-scale="readable"] #our-process .process-step .order-3 p {
+    font-size: clamp(15.5px, 1.12vw, 20.5px);
+    line-height: 1.5;
+}
+
+body[data-type-scale="readable"] #faqs h3 {
+    font-size: clamp(17.5px, 1.22vw, 22px);
+}
+
+body[data-type-scale="readable"] #faqs .faq-answer p {
+    font-size: clamp(16.5px, 1.1vw, 18.5px);
+    line-height: 1.6;
+}
+
+body[data-type-scale="readable"] #book-a-call p {
+    font-size: clamp(16px, 1.12vw, 20px);
+}
+
+body[data-type-scale="readable"] #book-a-call > div > div:first-child p {
+    font-size: clamp(17px, 1.3vw, 23.5px);
+    line-height: 1.62;
+}
+
+body[data-type-scale="readable"] #book-a-call .faq-toggle span {
+    font-size: clamp(16.5px, 1.12vw, 20px);
+}
+
+body[data-type-scale="readable"] #book-a-call .faq-answer p {
+    font-size: clamp(15.5px, 1.02vw, 17.5px);
+    line-height: 1.6;
+}
+
+body[data-type-scale="readable"] #footer .footer-reflect-bar p,
+body[data-type-scale="readable"] #footer .footer-reflect-bar h3,
+body[data-type-scale="readable"] #footer .footer-reflect-bar a:not(.group) {
+    font-size: 16px;
+}
+
+body[data-type-scale="readable"] #footer .footer-reflect-legal,
+body[data-type-scale="readable"] #footer .footer-reflect-legal a {
+    font-size: 14.5px;
+}
+
+/* Preserve compact mobile landscape overrides */
+@media (orientation: landscape) and (max-height: 500px) {
+    body[data-type-scale="readable"] #hero-content p {
+        font-size: 13.5px !important;
+    }
+    body[data-type-scale="readable"] .process-header-container p {
+        font-size: 14px !important;
     }
 }

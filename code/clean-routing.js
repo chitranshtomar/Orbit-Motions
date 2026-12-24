@@ -215,7 +215,7 @@
         window.addEventListener("load", () => {
             if (!canPrefetch()) return;
             const warmSiblings = () => {
-                ["/services", "/why-us", "/launch-vault", "/blog", "/"].forEach(prefetchRoute);
+                ["/services", "/why-us", "/launch-vault", "/"].forEach(prefetchRoute);
             };
             if ("requestIdleCallback" in window) {
                 window.requestIdleCallback(warmSiblings, { timeout: 2000 });

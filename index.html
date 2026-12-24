@@ -232,7 +232,7 @@ iframe {
 </style>
 
 </head>
-<body class="bg-dark text-white font-sans antialiased" style="overflow-x: clip;">
+<body class="bg-dark text-white font-sans antialiased" data-type-scale="readable" style="overflow-x: clip;">
     
 
     <!-- Global Bottom Smooth Vignette (Compact Eased Scrim, Ultra-Subtle Edge Feather) -->
@@ -260,18 +260,11 @@ iframe {
             <!-- Divider -->
             <div class="nav-desktop-divider"></div>
 
-            <!-- Standalone Product: Launch Vault (subtle blue underglow only, no stroke) -->
-            <div class="nav-launch-vault-wrap">
+            <!-- Links (Launch Vault, Services, Why us, Our work) -->
+            <div class="nav-desktop-links">
                 <a href="/launch-vault" class="nav-launch-vault">
                     Launch Vault
                 </a>
-            </div>
-
-            <!-- Divider -->
-            <div class="nav-desktop-divider"></div>
-
-            <!-- Links (Services, Why us, Our work, Blog, Contact us) -->
-            <div class="nav-desktop-links">
                 <a href="/services" class="relative group hover:text-white transition-colors py-1 whitespace-nowrap text-center flex justify-center">
                     Services
                     <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
@@ -284,11 +277,6 @@ iframe {
                 </a>
                 <a href="/ourwork" class="relative group hover:text-white transition-colors py-1 whitespace-nowrap text-center flex justify-center">
                     Our work
-                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                    <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                </a>
-                <a href="/contact" class="relative group hover:text-white transition-colors py-1 whitespace-nowrap text-center flex justify-center">
-                    Contact us
                     <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                     <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/40 blur-[12px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                 </a>
@@ -330,7 +318,6 @@ iframe {
             <a href="/services" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Services</a>
             <a href="/why-us" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Why us</a>
             <a href="/ourwork" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Our work</a>
-            <a href="/contact" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium text-[15px] transition-colors">Contact us</a>
             <div class="w-full h-px bg-white/10 my-2"></div>
             <a href="/book-a-call" class="mobile-nav-link relative group flex items-center p-1.5 pr-[18px] rounded-full border border-white/10 bg-[#06090F] shadow-lg overflow-hidden transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_15px_rgba(0,104,255,0.3)] w-fit mx-auto my-1">
                 <div class="absolute left-1.5 top-1.5 bottom-1.5 w-[35px] bg-[#0068FF] rounded-full group-hover:w-[calc(100%-12px)] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] z-0"></div>
@@ -1762,143 +1749,338 @@ iframe {
     </div>
 </section>
 
-    <!-- 8. Footer -->
-    <footer id="footer" class="footer-glow-shell relative w-full bg-[#030407] pt-16 xl:pt-24 pb-0 overflow-hidden font-['Inter']">
-        <!-- Atmospheric Bottom-Up Electric Blue Glow + Subtle Grain -->
-        <div class="footer-blue-glow" aria-hidden="true"></div>
-        <div class="footer-grain" aria-hidden="true"></div>
+    <!-- 8. Footer (Reflect-Style Geodesic Raytraced Electric-Blue Black Hole + Clean Footer Bar) -->
+    <footer id="footer" class="footer-reflect-shell relative w-full bg-[#030407] overflow-hidden font-['Inter']">
+        <!-- Geodesic Raytraced Blue Black Hole Horizon Stage -->
+        <div id="footer-cta" class="footer-reflect-hero relative w-full overflow-hidden">
+            <canvas id="footer-bh-canvas" class="footer-reflect-canvas" aria-hidden="true"></canvas>
+        </div>
 
-        <!-- Top & Legal Rows (Contained) -->
-        <div class="w-full max-w-[1920px] mx-auto relative z-10 px-4 sm:px-6 md:px-8 xl:px-14 2xl:px-[108px]">
-            <!-- Top Section -->
-            <div class="footer-top-section flex flex-col sm:flex-row justify-between items-start w-full gap-8 sm:gap-8 mb-12 sm:mb-16 md:mb-20 xl:mb-24 footer-fade-up">
-                  
-                  <!-- Brand (Left) -->
-                  <div class="footer-brand flex flex-col gap-3 w-full sm:w-auto pb-8 sm:pb-0 border-b border-white/[0.08] sm:border-none">
-                    <!-- Logo -->
-                    <a href="/" class="flex items-center gap-2.5 w-fit group">
-                        <img decoding="async" src="assets/images/Agency Assets/logo.webp" alt="Orbit Motions Logo" width="34" height="34" class="w-[34px] h-[34px] object-contain group-hover:scale-110 transition-transform duration-500" />
-                        <span class="font-inter font-medium text-[24px] xl:text-[27px] tracking-tight text-white">Orbit Motions</span>
-                    </a>
-                    <p class="text-[#8a8f98] text-[15.5px] xl:text-[16.8px] font-normal">Videos that move your revenue.</p>
-                    <a href="mailto:hello@orbitmotions.com" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">hello@orbitmotions.com</a>
-                </div>
-
-                <!-- Grouped Right Navigation -->
-                <div class="footer-nav-group w-full sm:w-auto grid grid-cols-2 gap-8 sm:flex sm:flex-row sm:gap-10 md:gap-16 lg:gap-24 xl:gap-36 2xl:gap-[200px]">
-                    <!-- Explore (Left) -->
-                    <div class="flex flex-col gap-5 xl:gap-6 w-auto shrink-0">
-                        <h3 class="text-[#8a8f98] text-[15.5px] xl:text-[16.8px] font-medium">Explore</h3>
-                        <nav class="flex flex-col gap-3.5 xl:gap-4">
-                            <a href="/" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Home</a>
-                            <a href="/ourwork" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit whitespace-nowrap">Our Work</a>
-                            <a href="/services" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Services</a>
-                            <a href="/why-us" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Why Us?</a>
-                            <a href="/launch-vault" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit whitespace-nowrap">Launch Vault</a>
-                            <a href="/blog" class="text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Blog</a>
-                        </nav>
+        <!-- Crisp Horizon Divider + Clean Dark Footer Links Bar -->
+        <div class="footer-reflect-bar">
+            <div class="footer-reflect-bar-inner">
+                <div class="footer-top-section flex flex-col sm:flex-row justify-between items-start w-full gap-10 sm:gap-8">
+                    <!-- Brand (Left) -->
+                    <div class="footer-brand flex flex-col gap-3 w-full sm:w-auto pb-8 sm:pb-0 border-b border-white/[0.08] sm:border-none">
+                        <a href="/" class="flex items-center gap-2.5 w-fit group">
+                            <img decoding="async" src="assets/images/Agency Assets/logo.webp" alt="Orbit Motions Logo" width="32" height="32" class="w-[32px] h-[32px] object-contain group-hover:scale-110 transition-transform duration-500" />
+                            <span class="font-inter font-medium text-[21px] xl:text-[23px] tracking-tight text-white">Orbit Motions</span>
+                        </a>
+                        <p class="text-[#8a8f98] text-[14.5px] xl:text-[15.5px] font-normal">Videos that move your revenue.</p>
+                        <a href="mailto:hello@orbitmotions.com" class="text-gray-300 hover:text-white text-[14.5px] transition-colors w-fit">hello@orbitmotions.com</a>
                     </div>
 
-                    <!-- Connect (Right) -->
-                    <div class="flex flex-col gap-5 xl:gap-6 w-auto shrink-0">
-                        <h3 class="text-[#8a8f98] text-[15.5px] xl:text-[16.8px] font-medium">Connect</h3>
-                        <div class="flex flex-col gap-3.5 xl:gap-4">
-                            <a href="https://www.linkedin.com/company/orbitmotions/" target="_blank" rel="noopener noreferrer" class="social-link text-gray-300 hover:text-white text-[15px] transition-colors w-fit">LinkedIn</a>
-                            <a href="https://x.com/orbit_motions?s=11" target="_blank" rel="noopener noreferrer" class="social-link text-gray-300 hover:text-white text-[15px] transition-colors w-fit">X.com</a>
-                            <a href="https://www.instagram.com/orbitmotions.studio?cplk=MTA3YzU0ajJna2xu&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link text-gray-300 hover:text-white text-[15px] transition-colors w-fit">Instagram</a>
-                            <a href="https://www.youtube.com/@OrbitMotions" target="_blank" rel="noopener noreferrer" class="social-link text-gray-300 hover:text-white text-[15px] transition-colors w-fit">YouTube</a>
+                    <!-- Grouped Right Navigation -->
+                    <div class="footer-nav-group w-full sm:w-auto grid grid-cols-2 gap-8 sm:flex sm:flex-row sm:gap-12 md:gap-16 lg:gap-24 xl:gap-32">
+                        <!-- Explore -->
+                        <div class="flex flex-col gap-4 xl:gap-5 w-auto shrink-0">
+                            <h3 class="text-white/90 text-[14.5px] xl:text-[15px] font-medium">Explore</h3>
+                            <nav class="flex flex-col gap-3 xl:gap-3.5">
+                                <a href="/" class="text-[#8a8f98] hover:text-white text-[14.5px] transition-colors w-fit">Home</a>
+                                <a href="/ourwork" class="text-[#8a8f98] hover:text-white text-[14.5px] transition-colors w-fit whitespace-nowrap">Our Work</a>
+                                <a href="/services" class="text-[#8a8f98] hover:text-white text-[14.5px] transition-colors w-fit">Services</a>
+                                <a href="/why-us" class="text-[#8a8f98] hover:text-white text-[14.5px] transition-colors w-fit">Why Us?</a>
+                                <a href="/launch-vault" class="text-[#8a8f98] hover:text-white text-[14.5px] transition-colors w-fit whitespace-nowrap">Launch Vault</a>
+                            </nav>
+                        </div>
+
+                        <!-- Connect -->
+                        <div class="flex flex-col gap-4 xl:gap-5 w-auto shrink-0">
+                            <h3 class="text-white/90 text-[14.5px] xl:text-[15px] font-medium">Connect</h3>
+                            <div class="flex flex-col gap-3 xl:gap-3.5">
+                                <a href="https://www.linkedin.com/company/orbitmotions/" target="_blank" rel="noopener noreferrer" class="social-link text-[#8a8f98] hover:text-white text-[14.5px] transition-colors w-fit">LinkedIn</a>
+                                <a href="https://x.com/orbit_motions?s=11" target="_blank" rel="noopener noreferrer" class="social-link text-[#8a8f98] hover:text-white text-[14.5px] transition-colors w-fit">X.com</a>
+                                <a href="https://www.instagram.com/orbitmotions.studio?cplk=MTA3YzU0ajJna2xu&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link text-[#8a8f98] hover:text-white text-[14.5px] transition-colors w-fit">Instagram</a>
+                                <a href="https://www.youtube.com/@OrbitMotions" target="_blank" rel="noopener noreferrer" class="social-link text-[#8a8f98] hover:text-white text-[14.5px] transition-colors w-fit">YouTube</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Legal Row (Above Wordmark) -->
-            <div class="footer-bottom-section flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[14.5px] xl:text-[15.5px]">
-                <p>&copy; 2026 Orbit Motions</p>
-                <div class="flex items-center gap-4">
-                    <span>Privacy Policy</span>
-                    <span class="footer-bottom-dot">&middot;</span>
-                    <span>Terms of Service</span>
+                <!-- Clean Bottom Legal Row -->
+                <div class="footer-reflect-legal flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[13.5px] text-[#6E7685]">
+                    <p>&copy; 2026 Orbit Motions. All rights reserved.</p>
+                    <div class="flex items-center gap-4">
+                        <span>Privacy Policy</span>
+                        <span class="text-white/25">&middot;</span>
+                        <span>Terms of Service</span>
+                    </div>
                 </div>
             </div>
         </div>
-
-        <!-- Edge-to-Edge Bottom-Cropped Outlined Brand Wordmark with Progressive Bottom Blur -->
-        <div class="footer-wordmark-wrap relative z-10" aria-hidden="true">
-            <svg class="footer-wordmark-svg" viewBox="0 0 1200 200" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
-                <defs>
-                    <linearGradient id="footer-wordmark-stroke" x1="0" y1="0" x2="0" y2="200" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#8FD4FF" stop-opacity="0.48" />
-                        <stop offset="52%" stop-color="#5AC8FF" stop-opacity="0.82" />
-                        <stop offset="100%" stop-color="#A8EBFF" stop-opacity="0.95" />
-                    </linearGradient>
-
-                    <!-- Subtle overall optical softness + progressive lower-half blur -->
-                    <filter id="footer-wordmark-soft" x="-5%" y="-15%" width="110%" height="140%">
-                        <feGaussianBlur stdDeviation="0.35" />
-                    </filter>
-                    <filter id="footer-wordmark-blur" x="-8%" y="-20%" width="116%" height="150%">
-                        <feGaussianBlur stdDeviation="3.2" />
-                    </filter>
-
-                    <!-- Top-to-bottom split masks in exact viewBox coordinates -->
-                    <linearGradient id="footer-mask-sharp-grad" x1="0" y1="0" x2="0" y2="200" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
-                        <stop offset="56%" stop-color="#FFFFFF" stop-opacity="1" />
-                        <stop offset="88%" stop-color="#FFFFFF" stop-opacity="0.22" />
-                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-                    </linearGradient>
-                    <linearGradient id="footer-mask-blur-grad" x1="0" y1="0" x2="0" y2="200" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-                        <stop offset="44%" stop-color="#FFFFFF" stop-opacity="0.08" />
-                        <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.84" />
-                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.98" />
-                    </linearGradient>
-
-                    <mask id="footer-mask-sharp" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="200">
-                        <rect x="0" y="0" width="1200" height="200" fill="url(#footer-mask-sharp-grad)" />
-                    </mask>
-                    <mask id="footer-mask-blur" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="200">
-                        <rect x="0" y="0" width="1200" height="200" fill="url(#footer-mask-blur-grad)" />
-                    </mask>
-                </defs>
-
-                <!-- Crisp upper outline with slight optical softness -->
-                <g mask="url(#footer-mask-sharp)">
-                    <text
-                        x="600"
-                        y="206"
-                        text-anchor="middle"
-                        class="footer-wordmark-text"
-                        font-size="232"
-                        font-weight="500"
-                        fill="none"
-                        stroke="url(#footer-wordmark-stroke)"
-                        stroke-width="1.5"
-                        stroke-linejoin="round"
-                        filter="url(#footer-wordmark-soft)"
-                    >Orbit Motions</text>
-                </g>
-
-                <!-- Softly blurred lower outline melting into the bottom electric glow -->
-                <g mask="url(#footer-mask-blur)">
-                    <text
-                        x="600"
-                        y="206"
-                        text-anchor="middle"
-                        class="footer-wordmark-text"
-                        font-size="232"
-                        font-weight="500"
-                        fill="none"
-                        stroke="url(#footer-wordmark-stroke)"
-                        stroke-width="1.5"
-                        stroke-linejoin="round"
-                        filter="url(#footer-wordmark-blur)"
-                    >Orbit Motions</text>
-                </g>
-            </svg>
-        </div>
     </footer>
+
+    <script id="bh-frag" type="x-shader/x-fragment">
+precision highp float;
+
+uniform vec2  uRes;     // canvas size in device pixels
+uniform float uScale;   // device pixels per CSS pixel
+uniform float uUnit;    // CSS pixels per Schwarzschild radius
+uniform float uTime;
+uniform float uTilt;    // camera elevation in radians
+uniform float uIntro;   // 0..1 fade in
+
+// ---- Locked Production Look (Orbit Motions #030407 + #0068FF) ----
+const vec3  BG        = vec3(3.0, 4.0, 7.0) / 255.0;
+const vec3  BLUE      = vec3(0.00, 0.24, 1.00);
+const vec3  HOT       = vec3(0.45, 0.74, 1.00);
+const float EXPOSURE  = 1.00;
+const float DISC_IN   = 1.20;
+const float DISC_OUT  = 17.10;
+const float SPIN      = 25.0;
+const float CORE_GLOW = 0.62;
+const float RING_GLOW = 0.85;
+const float CROP      = -0.08;
+
+const float START     = 16.0;
+const float SHADOW_R  = 2.34;
+
+float hash(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * 0.1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float hash3(vec3 p) {
+  p = fract(p * 0.1031);
+  p += dot(p, p.zyx + 31.32);
+  return fract((p.x + p.y) * p.z);
+}
+float noise(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(hash3(i),                 hash3(i + vec3(1,0,0)), f.x),
+        mix(hash3(i + vec3(0,1,0)),   hash3(i + vec3(1,1,0)), f.x), f.y),
+    mix(mix(hash3(i + vec3(0,0,1)),   hash3(i + vec3(1,0,1)), f.x),
+        mix(hash3(i + vec3(0,1,1)),   hash3(i + vec3(1,1,1)), f.x), f.y),
+    f.z);
+}
+
+float streaks(float r, float a, float seed) {
+  vec3 q = vec3(cos(a) * 1.4, sin(a) * 1.4, r * 1.45) + seed;
+  float n = noise(q) * 0.58;
+  n += noise(q * vec3(1.8, 1.8, 2.2) + 7.1) * 0.30;
+  n += noise(q * vec3(2.4, 2.4, 3.2) + 3.7) * 0.12;
+  return n;
+}
+
+float gas(float r, float a) {
+  const float T = 5.0;
+  float w  = SPIN * pow(r, -1.5);
+  float f1 = fract(uTime / T);
+  float f2 = fract(uTime / T + 0.5);
+  float n1 = streaks(r, a - w * (f1 - 0.5) * T, 11.0);
+  float n2 = streaks(r, a - w * (f2 - 0.5) * T, 47.0);
+  return mix(n1, n2, abs(2.0 * f1 - 1.0));
+}
+
+vec4 shadeDisc(vec3 hit, vec3 dir) {
+  float r = length(hit.xz);
+  if (r < DISC_IN || r > DISC_OUT) return vec4(0.0);
+
+  float edge = smoothstep(DISC_IN, DISC_IN + 0.75, r)
+             * (1.0 - smoothstep(7.524, DISC_OUT, r));
+  float n    = smoothstep(0.15, 0.85, gas(r, atan(hit.z, hit.x)));
+  float heat = pow(DISC_IN / r, 1.85);
+
+  vec3  orbit = vec3(-hit.z, 0.0, hit.x) / r;
+  float beam  = pow(max(1.0 - 0.35 * dot(orbit, dir) / sqrt(r), 0.1), 3.0);
+
+  vec3 col = BLUE * heat * 6.8 + HOT * pow(heat, 1.55) * 5.6;
+  return vec4(col * edge * beam * (0.48 + n * 0.85), edge * (0.52 + 0.38 * n));
+}
+
+float starLayer(vec2 css, float cellSize, float density, float radius, float drift, float seed) {
+  css.y -= uTime * drift;
+  vec2 cell = floor(css / cellSize);
+  vec2 f    = css - cell * cellSize;
+  float h   = hash(cell + seed);
+  if (h > density) return 0.0;
+  vec2 pos  = 6.0 + (cellSize - 12.0) * vec2(hash(cell + seed + 17.3), hash(cell + seed + 51.9));
+  float tw  = 0.45 + 0.55 * sin(uTime * (0.55 + h * 3.4) + h * 90.0);
+  float s   = 1.0 - smoothstep(radius * 0.35, radius, length(f - pos));
+  return s * tw * (0.55 + 0.45 * hash(cell + seed + 91.7));
+}
+
+vec3 stars(vec2 css) {
+  float fine   = starLayer(css, 46.0, 0.34, 1.35, 1.1, 3.1);
+  float bright = starLayer(css, 84.0, 0.24, 1.75, 1.7, 29.7);
+  return vec3(0.76, 0.88, 1.0) * fine * 0.55
+       + vec3(0.88, 0.94, 1.0) * bright * 0.85;
+}
+
+void main() {
+  vec2 css = gl_FragCoord.xy / uScale;
+  vec2 uv  = vec2(css.x - 0.5 * uRes.x / uScale, css.y) / uUnit;
+  uv.y += CROP;
+
+  float d = length(uv);
+  vec3  light = vec3(0.0);
+  float trans = 1.0;
+
+  if (abs(uv.x) < 19.1 && uv.y < 11.97 && uv.y > -11.97) {
+    float s = sin(uTilt), c = cos(uTilt);
+    vec3 v  = vec3(0.0, -s, c);
+    vec3 p  = -v * START + vec3(uv.x, 0.0, 0.0) + vec3(0.0, c, s) * uv.y;
+    vec3 L  = cross(p, v);
+    float h2 = dot(L, L);
+    float r  = length(p);
+    vec3 acc = -1.5 * h2 * p / pow(r, 5.0);
+
+    for (int i = 0; i < 120; i++) {
+      float dt = clamp(r * 0.09, 0.04, 1.2);
+      vec3 q   = p + v * dt + 0.5 * acc * dt * dt;
+      float rq = length(q);
+      if (rq < 1.02) break;
+
+      if (p.y * q.y < 0.0) {
+        vec3 hit = mix(p, q, p.y / (p.y - q.y));
+        vec4 g   = shadeDisc(hit, normalize(v));
+        light += trans * g.rgb;
+        trans *= 1.0 - g.a;
+        if (trans < 0.02) break;
+      }
+
+      vec3 next = -1.5 * h2 * q / pow(rq, 5.0);
+      v  += 0.5 * (acc + next) * dt;
+      p   = q;
+      acc = next;
+      r   = rq;
+      if (r > START && dot(p, v) > 0.0) break;
+    }
+  }
+
+  // ---- Feathered photon ring, arch bloom, and soft inner glow ----
+  float inside = 1.0 - smoothstep(SHADOW_R - 0.32, SHADOW_R + 0.18, d);
+  float ring   = exp(-pow((d - SHADOW_R + 0.10) / 0.30, 2.0));
+  float archBloom = exp(-pow((d - 3.392) / 0.65, 2.0)) * smoothstep(-0.2, 1.3, uv.y);
+  light += trans * (HOT * 3.0 + BLUE * 1.8) * ring * RING_GLOW;
+  light += (HOT * 1.35 + BLUE * 1.1) * archBloom;
+  light += trans * inside * HOT * 1.35 * exp(-(SHADOW_R - min(d, SHADOW_R)) * 1.85) * RING_GLOW;
+  light += trans * inside * BLUE * CORE_GLOW * (0.75 + 0.25 * (1.0 - clamp(uv.y / SHADOW_R, 0.0, 1.0)));
+
+  // ---- Soft feathered lens bloom ----
+  float outer = max(length(uv * vec2(0.82, 1.0)) - 2.74, 0.0);
+  light += BLUE * 0.68 * exp(-outer * 0.78) * (1.0 - inside * 0.7);
+  light += BLUE * 0.22 * exp(-outer * 0.28) * (1.0 - inside * 0.7);
+  light += (BLUE + HOT * 0.38) * 0.78 * exp(-abs(uv.y) * 2.1) * exp(-abs(uv.x) * 0.22) * (1.0 - inside * 0.7);
+
+  // ---- Subtle twinkling starfield around and above the arch ----
+  float starMask = smoothstep(SHADOW_R + 0.4, SHADOW_R + 2.2, d)
+                 * exp(-abs(uv.x) * 0.065)
+                 * exp(-max(uv.y - 7.5, 0.0) * 0.22);
+  light += stars(css) * trans * starMask;
+
+  // ---- Filmic exposure and dither (prevents banding) ----
+  vec3 col = 1.0 - (1.0 - BG) * exp(-light * EXPOSURE * uIntro);
+  col += (hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) / 255.0;
+  gl_FragColor = vec4(col, 1.0);
+}
+    </script>
+
+    <script>
+    (() => {
+      const section = document.getElementById('footer-cta');
+      const canvas  = document.getElementById('footer-bh-canvas');
+      if (!section || !canvas) return;
+      const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+
+      const fallback = (msg) => {
+        if (msg) console.error(msg);
+        canvas.style.display = 'none';
+        section.classList.add('no-webgl');
+      };
+      if (!gl) return fallback();
+
+      const VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+      const FRAG = document.getElementById('bh-frag').textContent.trim();
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const TILT = 0.5 * Math.PI / 180; // 0.5 degrees
+
+      let U = {}, quality = 1, scale = 1, unit = 54;
+      let raf = 0, last = 0, time = 40, intro = reduced ? 1 : 0;
+      let tilt = TILT, targetTilt = TILT, slowSum = 0, slowCount = 0;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        return s;
+      }
+
+      function init() {
+        const prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+        gl.useProgram(prog);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'p');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        U = {};
+        for (const n of ['uRes', 'uScale', 'uUnit', 'uTime', 'uTilt', 'uIntro']) U[n] = gl.getUniformLocation(prog, n);
+      }
+
+      function resize() {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (!w || !h) return;
+        const budget = Math.sqrt(1.5e6 / (w * h));
+        scale = Math.min(devicePixelRatio || 1, 1.75, budget) * quality;
+        canvas.width  = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        unit = Math.min(56, Math.max(34, w * 0.0355)) * 1.2;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        draw();
+      }
+
+      function draw() {
+        gl.uniform2f(U.uRes, canvas.width, canvas.height);
+        gl.uniform1f(U.uScale, scale);
+        gl.uniform1f(U.uUnit, unit);
+        gl.uniform1f(U.uTime, time);
+        gl.uniform1f(U.uTilt, tilt);
+        gl.uniform1f(U.uIntro, intro * intro * (3 - 2 * intro));
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+
+      function frame(now) {
+        raf = requestAnimationFrame(frame);
+        const ms = last ? now - last : 16;
+        last = now;
+        const dt = Math.min(ms, 50) / 1000;
+        time += dt;
+        intro = Math.min(1, intro + dt / 1.8);
+        tilt += (targetTilt - tilt) * Math.min(1, dt * 2.5);
+
+        if (ms < 200) { slowSum += ms; slowCount++; }
+        if (slowCount >= 45) {
+          if (slowSum / slowCount > 26 && quality > 0.5) {
+            quality = Math.max(0.5, quality * 0.8);
+            resize();
+          }
+          slowSum = slowCount = 0;
+        }
+        draw();
+      }
+
+      const start = () => { if (!raf && !reduced) { last = 0; raf = requestAnimationFrame(frame); } };
+      const stop  = () => { cancelAnimationFrame(raf); raf = 0; };
+
+      try { init(); } catch (e) { return fallback(e); }
+
+      new ResizeObserver(resize).observe(canvas);
+      new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop()).observe(section);
+      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stop(); });
+      canvas.addEventListener('webglcontextrestored', () => {
+        try { init(); resize(); start(); } catch (err) { fallback(err); }
+      });
+    })();
+    </script>
 
       <!-- Production ready -->
     <!-- GSAP & ScrollTrigger -->
@@ -2484,12 +2666,14 @@ iframe {
                             const total = processCards.length;
                             const visibleDepth = 3;
                             const getEnterY = () => Math.ceil(window.innerHeight * 0.85);
+                            const getCard1EnterY = () => Math.round(window.innerHeight * 0.42);
 
                             processCards.forEach((card, i) => {
                                 gsap.set(card, {
                                     zIndex: i + 1,
+                                    x: 0,
                                     yPercent: 0,
-                                    y: i === 0 ? 0 : getEnterY(),
+                                    y: i === 0 ? getCard1EnterY() : getEnterY(),
                                     z: 0,
                                     scale: 1,
                                     rotateX: 0,
@@ -2498,6 +2682,23 @@ iframe {
                                     filter: 'blur(0px)',
                                     force3D: true
                                 });
+                            });
+
+                            // Card 1 glides up smoothly from the bottom as you arrive from Testimonials,
+                            // landing seamlessly at y: 0 right as the section pins (zero dead stop).
+                            const card1ApproachTween = gsap.fromTo(processCards[0], {
+                                y: getCard1EnterY
+                            }, {
+                                y: 0,
+                                ease: 'power2.out',
+                                scrollTrigger: {
+                                    id: 'process-card1-approach',
+                                    trigger: '#process-pin-wrap',
+                                    start: 'top 72%',
+                                    end: 'top top',
+                                    scrub: 0.6,
+                                    invalidateOnRefresh: true
+                                }
                             });
 
                             const processTl = gsap.timeline({
@@ -2541,7 +2742,7 @@ iframe {
                                     const depth = step - prev;
                                     if (depth <= visibleDepth) {
                                         processTl.to(processCards[prev], {
-                                            y: -18 * depth,
+                                            y: -14 * depth,
                                             z: -60 * depth,
                                             scale: 1 - 0.04 * depth,
                                             rotateX: 2 * depth,
@@ -2552,7 +2753,7 @@ iframe {
                                         }, label);
                                     } else {
                                         processTl.to(processCards[prev], {
-                                            y: -18 * visibleDepth,
+                                            y: -14 * visibleDepth,
                                             z: -60 * (visibleDepth + 1),
                                             scale: 0.84,
                                             rotateX: 7,
@@ -2568,6 +2769,7 @@ iframe {
                             window.addEventListener('resize', syncStageHeight, { passive: true });
 
                             return () => {
+                                card1ApproachTween.kill();
                                 window.removeEventListener('resize', syncStageHeight);
                                 processStage.style.height = '';
                                 gsap.set(processCards, { clearProps: 'all' });
