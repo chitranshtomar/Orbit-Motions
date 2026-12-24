@@ -1238,18 +1238,17 @@ iframe[title*="Netlify"] {
 #footer.footer-reflect-shell {
     position: relative;
     z-index: 91;
-    isolation: isolate;
-    background-color: #030407;
+    margin-top: -220px;
+    background-color: transparent;
+    overflow-x: clip;
 }
 
 .footer-reflect-hero {
     position: relative;
-    isolation: isolate;
-    margin-top: -220px;
     height: 720px;
     padding: 0;
     pointer-events: none;
-    background: linear-gradient(to bottom, #000000 0%, #010204 28%, #030407 52%, #030407 100%);
+    background: #000000;
 }
 
 .footer-reflect-hero.no-webgl {
@@ -1269,8 +1268,6 @@ iframe[title*="Netlify"] {
     pointer-events: none;
     display: block;
     filter: blur(0.85px);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.12) 14%, rgba(0, 0, 0, 0.55) 32%, #000000 52%);
-    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.12) 14%, rgba(0, 0, 0, 0.55) 32%, #000000 52%);
 }
 
 .footer-reflect-cta {
@@ -1352,15 +1349,19 @@ iframe[title*="Netlify"] {
 }
 
 @media (max-width: 768px) {
-    .footer-reflect-hero {
+    #footer.footer-reflect-shell {
         margin-top: -120px;
+    }
+    .footer-reflect-hero {
         height: 460px;
     }
 }
 
 @media (max-width: 520px) {
-    .footer-reflect-hero {
+    #footer.footer-reflect-shell {
         margin-top: -80px;
+    }
+    .footer-reflect-hero {
         height: 360px;
     }
 }

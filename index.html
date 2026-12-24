@@ -1750,7 +1750,7 @@ iframe {
 </section>
 
     <!-- 8. Footer (Reflect-Style Geodesic Raytraced Electric-Blue Black Hole + Clean Footer Bar) -->
-    <footer id="footer" class="footer-reflect-shell relative w-full bg-[#030407] overflow-hidden font-['Inter']">
+    <footer id="footer" class="footer-reflect-shell relative w-full font-['Inter']">
         <!-- Geodesic Raytraced Blue Black Hole Horizon Stage -->
         <div id="footer-cta" class="footer-reflect-hero relative w-full overflow-hidden">
             <canvas id="footer-bh-canvas" class="footer-reflect-canvas" aria-hidden="true"></canvas>
@@ -1971,8 +1971,11 @@ void main() {
                  * exp(-max(uv.y - 7.5, 0.0) * 0.22);
   light += stars(css) * trans * starMask;
 
-  // ---- Filmic exposure and dither (prevents banding) ----
+  // ---- Filmic exposure, smooth top fade into #000000, and dither ----
   vec3 col = 1.0 - (1.0 - BG) * exp(-light * EXPOSURE * uIntro);
+  float topT = 1.0 - (gl_FragCoord.y / max(uRes.y, 1.0));
+  float topFade = smoothstep(0.0, 0.52, topT);
+  col *= topFade;
   col += (hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
 }
