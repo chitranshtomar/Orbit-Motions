@@ -980,18 +980,27 @@ iframe[title*="Netlify"] {
 
 /* Desktop Pinned 3D Stage (>= 1024px & tall enough viewport) */
 @media (min-width: 1024px) and (min-height: 620px) {
+    #our-process {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
     .process-pin-wrap {
         min-height: 100vh;
         display: flex;
         flex-direction: column;
         justify-content: center;
         padding-top: 84px; /* clears floating navbar */
-        padding-bottom: 32px;
+        padding-bottom: 36px;
         overflow: hidden;
     }
 
     .process-pin-wrap .process-header-outer {
-        margin-bottom: 2.25rem;
+        margin-bottom: 2rem;
+    }
+
+    .process-pin-wrap .process-stage-shell {
+        margin-top: 0;
     }
 
     .process-stage-shell {
