@@ -1210,8 +1210,8 @@
         .thumb-overlay-bottom {
             position: absolute;
             inset: auto 0 0 0;
-            padding: 28px 10px 10px;
-            background: linear-gradient(180deg, transparent 0%, rgba(6, 9, 14, 0.82) 100%);
+            padding: 12px 10px 10px;
+            background: none;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -1223,14 +1223,17 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 3px 8px;
-            border-radius: 7px;
-            background: rgba(9, 11, 16, 0.78);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(22, 28, 42, 0.44) 0%, rgba(12, 16, 26, 0.34) 100%);
+            backdrop-filter: blur(18px) saturate(170%);
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
             font-size: 11px;
             font-weight: 500;
-            color: #e2e8f0;
+            color: #f8fafc;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
             max-width: 65%;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1240,7 +1243,7 @@
         .thumb-badges-left {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             max-width: 68%;
             min-width: 0;
         }
@@ -1250,15 +1253,17 @@
         }
 
         .thumb-badge.yc-badge {
-            background: #f26522;
-            border-color: rgba(255, 255, 255, 0.18);
+            background: linear-gradient(135deg, rgba(242, 101, 34, 0.78) 0%, rgba(220, 82, 20, 0.68) 100%);
+            backdrop-filter: blur(18px) saturate(170%);
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
+            border-color: rgba(255, 190, 152, 0.38);
+            box-shadow: 0 6px 18px rgba(242, 101, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.34);
             color: #ffffff;
             font-weight: 700;
             letter-spacing: 0.02em;
-            padding: 3px 6px;
-            border-radius: 5px;
+            padding: 4px 8px;
+            border-radius: 999px;
             flex-shrink: 0;
-            backdrop-filter: none;
         }
 
         .thumb-hide-btn {
@@ -1350,43 +1355,57 @@
 
         .thumb-duration {
             position: absolute;
-            top: 9px;
-            right: 9px;
-            padding: 2px 7px;
-            border-radius: 6px;
-            background: rgba(9, 11, 16, 0.78);
-            backdrop-filter: blur(8px);
+            top: 10px;
+            right: 10px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(22, 28, 42, 0.44) 0%, rgba(12, 16, 26, 0.34) 100%);
+            backdrop-filter: blur(18px) saturate(170%);
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
             font-size: 11px;
             font-weight: 600;
             font-variant-numeric: tabular-nums;
-            color: #f1f5f9;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
         }
 
         .thumb-save-btn {
             position: absolute;
-            top: 9px;
-            left: 9px;
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            background: rgba(9, 11, 16, 0.74);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            top: 10px;
+            left: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(22, 28, 42, 0.44) 0%, rgba(12, 16, 26, 0.34) 100%);
+            backdrop-filter: blur(18px) saturate(170%);
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #cbd5e1;
+            color: #f1f5f9;
             opacity: 0;
-            transition: opacity 0.16s ease, background 0.16s ease, color 0.16s ease;
+            transition: opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+        }
+        .thumb-save-btn:hover {
+            background: linear-gradient(135deg, rgba(32, 42, 64, 0.58) 0%, rgba(18, 24, 38, 0.46) 100%);
+            border-color: rgba(255, 255, 255, 0.36);
+            color: #ffffff;
+            transform: scale(1.06);
         }
         .video-card:hover .thumb-save-btn,
         .thumb-save-btn.saved {
             opacity: 1;
         }
         .thumb-save-btn.saved {
-            background: rgba(0, 104, 255, 0.9);
-            border-color: rgba(96, 165, 250, 0.7);
+            background: linear-gradient(135deg, rgba(0, 118, 255, 0.72) 0%, rgba(0, 88, 224, 0.62) 100%);
+            backdrop-filter: blur(18px) saturate(170%);
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
+            border-color: rgba(147, 197, 253, 0.55);
+            box-shadow: 0 6px 18px rgba(0, 104, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.36);
             color: #ffffff;
         }
 
@@ -1899,138 +1918,283 @@
             margin-left: 6px;
         }
 
-        /* Summary & Verdict Block */
+        /* Summary & Verdict Block (Glassmorphic editorial breakdown) */
         .detail-summary-card {
             margin-top: 18px;
-            padding: 20px 22px;
-            border-radius: 16px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
+            padding: 22px 24px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(155deg, rgba(24, 34, 56, 0.48) 0%, rgba(12, 16, 26, 0.64) 65%, rgba(10, 13, 22, 0.72) 100%);
+            backdrop-filter: blur(26px) saturate(165%);
+            -webkit-backdrop-filter: blur(26px) saturate(165%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+        .detail-summary-card::before {
+            content: "";
+            position: absolute;
+            top: -80px;
+            right: -60px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 104, 255, 0.16) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .summary-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        .summary-card-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .summary-card-title {
+            margin: 0;
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+        }
+        .summary-help-ico {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(148, 163, 184, 0.72);
+            transition: color 0.16s ease;
+            cursor: help;
+        }
+        .summary-help-ico:hover {
+            color: #e2e8f0;
+        }
+        .summary-meta-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            font-size: 11px;
+            font-weight: 500;
+            color: #cbd5e1;
         }
 
         .detail-summary-lead {
-            font-size: 15px;
-            line-height: 1.65;
-            color: #d4dce9;
-            margin: 0 0 16px;
+            position: relative;
+            z-index: 1;
+            font-size: 14.5px;
+            line-height: 1.68;
+            color: #cbd5e1;
+            margin: 0 0 18px;
         }
         .detail-summary-lead strong {
             color: #ffffff;
             font-weight: 600;
         }
+        .detail-summary-lead .hl-blue {
+            color: #60a5fa;
+            font-weight: 600;
+        }
 
         .verdict-grid {
+            position: relative;
+            z-index: 1;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 14px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border-subtle);
         }
 
         .verdict-box {
-            padding: 13px 14px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid var(--border-subtle);
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 22px rgba(0, 0, 0, 0.18);
+        }
+        .verdict-head {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 12px;
+        }
+        .verdict-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 14px rgba(0, 0, 0, 0.25);
+        }
+        .verdict-icon.worked {
+            background: linear-gradient(135deg, rgba(0, 104, 255, 0.92) 0%, rgba(59, 130, 246, 0.72) 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 6px 16px rgba(0, 104, 255, 0.35);
+        }
+        .verdict-icon.hurt {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.92) 0%, rgba(225, 29, 72, 0.72) 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px rgba(244, 63, 94, 0.3);
         }
         .verdict-label {
+            font-size: 13.5px;
+            font-weight: 650;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .verdict-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .verdict-para {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.56;
+            color: #9fb0c7;
+        }
+        .verdict-lead {
+            color: #f1f5f9;
+            font-weight: 500;
+        }
+
+        .observations-wrap {
+            position: relative;
+            z-index: 1;
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+        .observations-title {
             font-size: 11.5px;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            letter-spacing: 0.06em;
+            color: #94a3b8;
+            margin: 0 0 9px;
         }
-        .verdict-label.worked { color: #34d399; }
-        .verdict-label.hurt { color: #f87171; }
-        .verdict-box p {
-            margin: 0;
-            font-size: 13.5px;
-            line-height: 1.55;
-            color: var(--text-secondary);
-        }
-
         .observations-list {
-            margin: 14px 0 0;
-            padding: 14px 0 0;
-            border-top: 1px solid var(--border-subtle);
+            margin: 0;
+            padding: 0;
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 9px;
         }
         .observations-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
             font-size: 13px;
             line-height: 1.5;
-            color: var(--text-secondary);
-            padding-left: 14px;
-            position: relative;
+            color: #9fb0c7;
         }
-        .observations-list li::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 8px;
-            width: 5px;
-            height: 5px;
-            border-radius: 99px;
-            background: #3b82f6;
+        .obs-info-ico {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: rgba(148, 163, 184, 0.72);
         }
 
-        /* ================= RIGHT PANEL: SCENES & STRUCTURE TABS ================= */
+        /* ================= RIGHT PANEL: GLASSMORPHIC SCROLLABLE BREAKDOWN ================= */
         .breakdown-panel {
-            border-radius: 16px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            background: linear-gradient(160deg, rgba(26, 36, 58, 0.54) 0%, rgba(12, 16, 28, 0.68) 58%, rgba(9, 12, 22, 0.78) 100%);
+            backdrop-filter: blur(28px) saturate(170%);
+            -webkit-backdrop-filter: blur(28px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.2);
             overflow: hidden;
             position: sticky;
             top: calc(var(--topbar-h) + 16px);
-            max-height: calc(100vh - var(--topbar-h) - 32px);
+            height: min(640px, calc(100vh - var(--topbar-h) - 36px));
+            max-height: calc(100vh - var(--topbar-h) - 36px);
             display: flex;
             flex-direction: column;
         }
+        .breakdown-panel::before {
+            content: "";
+            position: absolute;
+            top: -90px;
+            right: -70px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 104, 255, 0.22) 0%, rgba(59, 130, 246, 0.05) 55%, transparent 75%);
+            pointer-events: none;
+            z-index: 0;
+        }
 
         .panel-tabs {
+            position: relative;
+            z-index: 1;
             display: flex;
             align-items: center;
             gap: 4px;
-            padding: 0 16px;
-            border-bottom: 1px solid var(--border-subtle);
+            margin: 12px 14px 4px;
+            padding: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
             flex-shrink: 0;
         }
 
         .panel-tab {
-            padding: 13px 12px;
-            font-size: 13.5px;
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 13px;
             font-weight: 600;
-            color: var(--text-muted);
+            color: rgba(226, 232, 240, 0.62);
             position: relative;
-            transition: color 0.16s ease;
+            transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
         }
         .panel-tab:hover {
-            color: var(--text-primary);
+            color: #ffffff;
         }
         .panel-tab.active {
             color: #ffffff;
-        }
-        .panel-tab.active::after {
-            content: "";
-            position: absolute;
-            left: 8px;
-            right: 8px;
-            bottom: 0;
-            height: 2px;
-            border-radius: 2px 2px 0 0;
-            background: #ffffff;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 14px rgba(0, 0, 0, 0.24);
         }
 
         .panel-body {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            min-height: 0;
             overflow-y: auto;
-            padding: 14px 16px 20px;
+            overscroll-behavior: contain;
+            padding: 18px 14px 26px;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0px, #000 20px, #000 calc(100% - 22px), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0px, #000 20px, #000 calc(100% - 22px), transparent 100%);
             scrollbar-width: thin;
-            scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+            scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+        }
+        .panel-body::-webkit-scrollbar {
+            width: 5px;
+        }
+        .panel-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .panel-body::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
         }
 
         /* Scenes List */
@@ -2044,18 +2208,20 @@
             width: 100%;
             text-align: left;
             padding: 13px 14px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid var(--border-subtle);
-            transition: background 0.16s ease, border-color 0.16s ease;
+            border-radius: 15px;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         }
         .scene-card:hover {
-            background: rgba(255, 255, 255, 0.045);
-            border-color: rgba(255, 255, 255, 0.14);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+            border-color: rgba(255, 255, 255, 0.18);
         }
         .scene-card.active {
-            background: rgba(0, 104, 255, 0.11);
-            border-color: rgba(59, 130, 246, 0.45);
+            background: linear-gradient(155deg, rgba(0, 104, 255, 0.22) 0%, rgba(0, 104, 255, 0.08) 100%);
+            border-color: rgba(96, 165, 250, 0.48);
+            box-shadow: inset 0 1px 0 rgba(191, 219, 254, 0.28), 0 8px 20px rgba(0, 104, 255, 0.18);
         }
 
         .scene-card-head {
@@ -2080,11 +2246,24 @@
             color: var(--text-muted);
         }
 
-        .role-dot {
-            width: 8px;
-            height: 8px;
+        .scene-role-ico {
+            width: 21px;
+            height: 21px;
             border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            color: #93c5fd;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
+            transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+        .scene-card.active .scene-role-ico {
+            background: rgba(0, 104, 255, 0.28);
+            border-color: rgba(147, 197, 253, 0.5);
+            color: #ffffff;
         }
 
         .scene-role-name {
@@ -2107,181 +2286,312 @@
             color: var(--text-secondary);
         }
 
-        /* Structure Tab */
-        .struct-section {
-            padding-bottom: 20px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid var(--border-subtle);
+        /* Structure Tab — Glassmorphic Cards */
+        .struct-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
-        .struct-section:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 4px;
+
+        .struct-glass-card {
+            padding: 15px 15px 16px;
+            border-radius: 17px;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.025) 100%);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 26px rgba(0, 0, 0, 0.22);
         }
 
         .struct-head {
             display: flex;
-            align-items: baseline;
+            align-items: center;
             justify-content: space-between;
             gap: 10px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .struct-head h3 {
             margin: 0;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13.5px;
+            font-weight: 650;
+            letter-spacing: -0.01em;
             color: #ffffff;
         }
-        .struct-head span {
-            font-size: 12px;
-            color: var(--text-muted);
+        .struct-head-pill {
+            font-size: 11px;
+            font-weight: 500;
+            color: #cbd5e1;
             font-variant-numeric: tabular-nums;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.11);
         }
 
-        .duration-chart {
-            height: 124px;
-            display: flex;
-            align-items: flex-end;
-            gap: 6px;
-            padding-top: 8px;
+        /* 1. Skyrim-style Glass Stat Cards */
+        .skyrim-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
         }
 
-        .dur-bar-col {
-            flex: 1;
-            min-width: 14px;
-            height: 100%;
+        .skyrim-stat-card {
+            text-align: left;
+            padding: 11px 12px 10px;
+            border-radius: 14px;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(12, 16, 28, 0.36) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
             gap: 6px;
+            transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+        }
+        .skyrim-stat-card.clickable {
             cursor: pointer;
         }
-
-        .dur-bar {
-            width: 100%;
-            max-width: 16px;
-            border-radius: 999px 999px 3px 3px;
-            min-height: 6px;
-            transition: opacity 0.15s ease, transform 0.15s ease;
-        }
-        .dur-bar-col:hover .dur-bar {
-            transform: scaleY(1.06);
-            filter: brightness(1.18);
+        .skyrim-stat-card.clickable:hover {
+            border-color: rgba(96, 165, 250, 0.45);
+            background: linear-gradient(155deg, rgba(0, 104, 255, 0.16) 0%, rgba(12, 16, 28, 0.42) 100%);
+            transform: translateY(-1px);
         }
 
-        .dur-label {
-            font-size: 10px;
-            color: var(--text-muted);
+        .skyrim-stat-top {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .skyrim-stat-ico {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #93c5fd;
+            flex-shrink: 0;
+        }
+        .skyrim-stat-label {
+            font-size: 10.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .skyrim-stat-val-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .skyrim-stat-val {
+            font-family: 'Archivo', 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.05;
+            color: #ffffff;
             font-variant-numeric: tabular-nums;
         }
-
-        .role-stacked-bar {
-            height: 9px;
-            width: 100%;
-            border-radius: 999px;
+        .skyrim-stat-sub {
+            font-size: 11px;
+            color: #94a3b8;
+            white-space: nowrap;
             overflow: hidden;
-            display: flex;
-            gap: 2px;
-            margin-bottom: 14px;
-            background: rgba(255, 255, 255, 0.05);
+            text-overflow: ellipsis;
         }
-        .role-stacked-seg {
+        .skyrim-meter {
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            overflow: hidden;
+            margin-top: 2px;
+        }
+        .skyrim-meter-fill {
             height: 100%;
-            min-width: 4px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(0, 104, 255, 0.75) 0%, #60a5fa 100%);
+            box-shadow: 0 0 8px rgba(0, 104, 255, 0.45);
         }
 
-        .role-rows {
+        /* 2. Emotion-Distribution Style Staggered Role Breakdown */
+        .role-dist-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 14px;
+        }
+        .role-dist-item {
+            text-align: left;
+            padding: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
             display: flex;
             flex-direction: column;
+            gap: 6px;
+            transition: opacity 0.15s ease;
         }
-
-        .role-row {
+        .role-dist-item:hover {
+            opacity: 0.9;
+        }
+        .role-dist-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 9px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 13px;
+            gap: 6px;
+            min-width: 0;
         }
-        .role-row:last-child {
-            border-bottom: none;
-        }
-
-        .role-row-left {
+        .role-dist-name-wrap {
             display: flex;
             align-items: center;
-            gap: 9px;
-            color: var(--text-primary);
+            gap: 6px;
+            min-width: 0;
+        }
+        .role-dist-ico {
+            width: 16px;
+            height: 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #93c5fd;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .role-dist-name {
+            font-size: 12.5px;
             font-weight: 500;
+            color: #f1f5f9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-
-        .role-row-right {
+        .role-dist-sec {
+            font-size: 11px;
+            color: #7b8ba1;
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+        }
+        .role-dist-bar-row {
             display: flex;
             align-items: center;
-            gap: 14px;
-            font-variant-numeric: tabular-nums;
+            gap: 8px;
         }
-        .role-row-sec {
-            color: var(--text-muted);
+        .role-dist-track {
+            flex: 1;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
         }
-        .role-row-pct {
-            color: #ffffff;
+        .role-dist-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+        .role-dist-pct {
+            font-size: 12px;
             font-weight: 600;
-            min-width: 36px;
+            color: #e2e8f0;
+            font-variant-numeric: tabular-nums;
+            min-width: 30px;
             text-align: right;
         }
 
-        .pace-big {
+        /* 3. Citation-Share Style Wide Glass Pace Graph */
+        .pace-header-row {
             display: flex;
             align-items: baseline;
-            gap: 8px;
-            margin-bottom: 4px;
+            gap: 9px;
+            margin-bottom: 2px;
         }
-        .pace-big .num {
+        .pace-big-num {
             font-family: 'Archivo', 'Inter', sans-serif;
-            font-size: 36px;
+            font-size: 32px;
             font-weight: 700;
             line-height: 1;
             color: #ffffff;
             font-variant-numeric: tabular-nums;
         }
-        .pace-big .unit {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .pace-median {
+        .pace-big-unit {
             font-size: 12.5px;
-            color: var(--text-secondary);
+            color: #7b8ba1;
+            font-weight: 500;
+        }
+        .pace-delta {
+            font-size: 12px;
+            font-weight: 600;
+            color: #34d399;
+            font-variant-numeric: tabular-nums;
+        }
+        .pace-delta.neg {
+            color: #f87171;
+        }
+        .pace-median {
+            font-size: 12px;
+            color: #8b9bb4;
             margin-bottom: 14px;
         }
 
-        .pace-hist {
-            height: 56px;
+        .pace-curve-wrap {
+            position: relative;
+            margin: 6px 0 12px;
+            padding: 8px 6px 4px;
+            border-radius: 14px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.04) 0%, rgba(10, 14, 24, 0.34) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        .pace-curve-svg {
+            display: block;
+            width: 100%;
+            height: 112px;
+            overflow: visible;
+        }
+        .pace-pt-group {
+            cursor: pointer;
+        }
+        .pace-pt-group circle {
+            transition: r 0.16s ease, filter 0.16s ease;
+        }
+        .pace-pt-group:hover circle {
+            filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.95));
+        }
+        .pace-level-pills {
+            position: absolute;
+            top: 14px;
+            right: 8px;
+            bottom: 32px;
             display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             align-items: flex-end;
-            gap: 4px;
-            margin-bottom: 6px;
+            pointer-events: none;
         }
-        .pace-hist-bar {
-            flex: 1;
-            border-radius: 3px 3px 1px 1px;
-            background: rgba(255, 255, 255, 0.14);
-            min-height: 4px;
+        .pace-level-pills span {
+            font-size: 9.5px;
+            font-weight: 500;
+            color: rgba(203, 213, 225, 0.72);
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            line-height: 1.25;
         }
-        .pace-hist-bar.current {
-            background: #3b82f6;
-            box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
-        }
-
-        .pace-axis {
+        .pace-time-axis {
             display: flex;
             justify-content: space-between;
-            font-size: 10.5px;
-            color: var(--text-muted);
+            padding: 2px 54px 2px 6px;
+            font-size: 10px;
+            color: #7b8ba1;
             font-variant-numeric: tabular-nums;
-            margin-bottom: 14px;
         }
 
         .signal-tags {
@@ -2290,12 +2600,13 @@
             gap: 6px;
         }
         .signal-tag {
-            font-size: 12px;
-            color: var(--text-secondary);
-            padding: 4px 9px;
-            border-radius: 7px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border-subtle);
+            font-size: 11.5px;
+            color: #cbd5e1;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
 
         /* Toast */
@@ -2819,9 +3130,11 @@
             width: 44px;
             height: 44px;
             border-radius: 12px;
-            background: rgba(14, 18, 28, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(14px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(16, 22, 36, 0.34) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(20px) saturate(170%);
+            -webkit-backdrop-filter: blur(20px) saturate(170%);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -5196,30 +5509,74 @@
             });
         }
 
+        function formatPointerHtml(rawText) {
+            const clean = String(rawText || "").trim();
+            if (!clean) return "";
+            const colonIdx = clean.indexOf(":");
+            if (colonIdx > 2 && colonIdx < 48) {
+                return `<span class="verdict-lead">${escapeHtml(clean.slice(0, colonIdx + 1))}</span>${escapeHtml(clean.slice(colonIdx + 1))}`;
+            }
+            const words = clean.split(/\s+/);
+            if (words.length >= 6) {
+                const leadCount = Math.min(4, Math.max(2, Math.floor(words.length * 0.35)));
+                return `<span class="verdict-lead">${escapeHtml(words.slice(0, leadCount).join(" "))}</span> ${escapeHtml(words.slice(leadCount).join(" "))}`;
+            }
+            return `<span class="verdict-lead">${escapeHtml(clean)}</span>`;
+        }
+
+        function splitVerdictPointers(text) {
+            const raw = String(text || "").trim();
+            if (!raw) return [];
+            const parts = raw
+                .split(/(?:\n+|;\s+|(?<=[.!?])\s+(?=[A-Z]))/)
+                .map((s) => s.replace(/^[-•*]\s*/, "").trim())
+                .filter((s) => s.length > 3);
+            return parts.length ? parts : [raw];
+        }
+
         function renderSummaryCard(v, uiFirst, ctaInfo) {
             const parts = [
-                `<strong>${escapeHtml(v.company)}'s ${formatShortTime(v.duration_sec)} ${escapeHtml(v.video_type.toLowerCase())}</strong>`,
-                v.segments.length ? ` runs ${v.segments.length} segments, averaging ${formatSecLabel(v.duration_sec / v.segments.length)} each.` : "."
+                `<strong>${escapeHtml(v.company)}</strong>'s <span class="hl-blue">${formatShortTime(v.duration_sec)}</span> ${escapeHtml(v.video_type.toLowerCase())}`,
+                v.segments.length ? ` runs <span class="hl-blue">${v.segments.length} segments</span>, averaging ${formatSecLabel(v.duration_sec / v.segments.length)} each.` : "."
             ];
-            if (uiFirst) parts.push(` The product UI appears on screen at <strong>${uiFirst}</strong>.`);
-            if (ctaInfo) parts.push(` The call to action lands at <strong>${ctaInfo}</strong>.`);
+            if (uiFirst) parts.push(` The product UI appears at <span class="hl-blue">${uiFirst}</span>.`);
+            if (ctaInfo) parts.push(` The call to action lands at <span class="hl-blue">${ctaInfo}</span>.`);
             if (v.motion_signals && v.motion_signals.motion_style_notes) {
                 parts.push(" " + escapeHtml(v.motion_signals.motion_style_notes));
             }
 
+            const lucideInfoSvg = `<svg class="obs-info-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>`;
+            const lucideHelpSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>`;
+
             let verdictHtml = "";
             if (v.verdict && (v.verdict.what_worked || v.verdict.what_hurt)) {
+                const workedPts = splitVerdictPointers(v.verdict.what_worked);
+                const hurtPts = splitVerdictPointers(v.verdict.what_hurt);
                 verdictHtml = `
                     <div class="verdict-grid">
-                        ${v.verdict.what_worked ? `
+                        ${workedPts.length ? `
                             <div class="verdict-box">
-                                <div class="verdict-label worked">What worked</div>
-                                <p>${escapeHtml(v.verdict.what_worked)}</p>
+                                <div class="verdict-head">
+                                    <span class="verdict-icon worked" aria-hidden="true">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    </span>
+                                    <h4 class="verdict-label">What worked well</h4>
+                                </div>
+                                <div class="verdict-copy">
+                                    ${workedPts.map((pt) => `<p class="verdict-para">${formatPointerHtml(pt)}</p>`).join("")}
+                                </div>
                             </div>` : ""}
-                        ${v.verdict.what_hurt ? `
+                        ${hurtPts.length ? `
                             <div class="verdict-box">
-                                <div class="verdict-label hurt">What could be tighter</div>
-                                <p>${escapeHtml(v.verdict.what_hurt)}</p>
+                                <div class="verdict-head">
+                                    <span class="verdict-icon hurt" aria-hidden="true">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                    </span>
+                                    <h4 class="verdict-label">Areas for improvement</h4>
+                                </div>
+                                <div class="verdict-copy">
+                                    ${hurtPts.map((pt) => `<p class="verdict-para">${formatPointerHtml(pt)}</p>`).join("")}
+                                </div>
                             </div>` : ""}
                     </div>
                 `;
@@ -5230,10 +5587,28 @@
                 ? v.motion_signals.visual_observations
                 : [];
             if (obs.length) {
-                obsHtml = `<ul class="observations-list">${obs.map((o) => `<li>${escapeHtml(o)}</li>`).join("")}</ul>`;
+                obsHtml = `
+                    <div class="observations-wrap">
+                        <div class="observations-title">Key visual notes</div>
+                        <ul class="observations-list">
+                            ${obs.map((o) => `
+                                <li>
+                                    ${lucideInfoSvg}
+                                    <span>${formatPointerHtml(o)}</span>
+                                </li>`).join("")}
+                        </ul>
+                    </div>
+                `;
             }
 
             document.getElementById("detailSummaryCard").innerHTML = `
+                <div class="summary-card-head">
+                    <div class="summary-card-title-row">
+                        <h3 class="summary-card-title">Video Summary</h3>
+                        <span class="summary-help-ico" title="AI breakdown of pacing, structure, and creative choices">${lucideHelpSvg}</span>
+                    </div>
+                    ${v.format ? `<span class="summary-meta-pill">${escapeHtml(v.format)}</span>` : ""}
+                </div>
                 <p class="detail-summary-lead">${parts.join("")}</p>
                 ${verdictHtml}
                 ${obsHtml}
@@ -5249,13 +5624,12 @@
 
             container.innerHTML = v.segments.map((s, idx) => {
                 const dur = Math.max(0.5, s.end - s.start);
-                const color = getRoleColor(s.type);
                 return `
                     <button class="scene-card" data-scene-idx="${idx}">
                         <div class="scene-card-head">
                             <div class="scene-head-left">
                                 <span class="scene-index">${String(idx + 1).padStart(2, "0")}</span>
-                                <span class="role-dot" style="background:${color};"></span>
+                                <span class="scene-role-ico" aria-hidden="true">${getRoleIconSvg(s.type)}</span>
                                 <span class="scene-role-name">${escapeHtml(s.type)}</span>
                             </div>
                             <span class="scene-time-meta">${formatShortTime(s.start)} · ${formatSecLabel(dur)}</span>
@@ -5278,74 +5652,261 @@
             });
         }
 
+        function getRoleIconSvg(role) {
+            const r = String(role || "").toLowerCase();
+            if (r.includes("hook")) return `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`;
+            if (r.includes("demo")) return `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`;
+            if (r.includes("feature")) return `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path></svg>`;
+            if (r.includes("intro") || r.includes("product")) return `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line></svg>`;
+            if (r.includes("cta") || r.includes("outro")) return `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 8 16 12 12 16"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg>`;
+            return `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle></svg>`;
+        }
+
         function renderStructureTab(v) {
             const container = document.getElementById("tabStructure");
-            const segs = v.segments;
-            const maxDur = segs.length ? Math.max(...segs.map((s) => s.end - s.start)) : v.duration_sec;
+            const segs = v.segments || [];
+            const totalDur = Math.max(1, v.duration_sec || segs.reduce((acc, s) => acc + Math.max(0.5, s.end - s.start), 0));
 
-            // 1. Scene duration vertical bar chart
-            const barsHtml = segs.length
-                ? segs.map((s, idx) => {
-                    const dur = Math.max(0.5, s.end - s.start);
-                    const pct = Math.max(8, Math.round((dur / maxDur) * 100));
-                    return `
-                        <div class="dur-bar-col" data-struct-seg="${idx}" title="${escapeHtml(s.type)}: ${formatSecLabel(dur)}">
-                            <div class="dur-bar" style="height:${pct}%;background:${getRoleColor(s.type)};"></div>
-                            <span class="dur-label">${String(idx + 1).padStart(2, "0")}</span>
+            // 1. Skyrim-style Scene Stat Cards
+            const avgCut = segs.length ? totalDur / segs.length : totalDur;
+            let longestSeg = null;
+            let longestDur = 0;
+            segs.forEach((s) => {
+                const d = Math.max(0.5, s.end - s.start);
+                if (d > longestDur) {
+                    longestDur = d;
+                    longestSeg = s;
+                }
+            });
+            const hookSeg = segs.find((s) => String(s.type || "").toLowerCase().includes("hook")) || segs[0] || null;
+            const hookDur = hookSeg ? Math.max(0.5, hookSeg.end - hookSeg.start) : 0;
+            const prodSeg = segs.find((s) => {
+                const t = String(s.type || "").toLowerCase();
+                return t.includes("product") || t.includes("demo") || t.includes("feature");
+            }) || null;
+            const prodStart = prodSeg ? prodSeg.start : null;
+
+            const statCards = [
+                {
+                    label: "Avg Cut",
+                    val: formatSecLabel(avgCut),
+                    sub: `${segs.length || 1} ${segs.length === 1 ? "scene" : "scenes"}`,
+                    pct: Math.min(100, Math.max(16, Math.round((1 - Math.min(avgCut, 30) / 35) * 100))),
+                    seek: null,
+                    icon: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>`
+                },
+                {
+                    label: "Longest Beat",
+                    val: longestSeg ? formatSecLabel(longestDur) : "—",
+                    sub: longestSeg ? longestSeg.type : "Full runtime",
+                    pct: Math.min(100, Math.max(12, Math.round((longestDur / totalDur) * 100))),
+                    seek: longestSeg ? longestSeg.start : null,
+                    icon: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="4" rx="2"></rect></svg>`
+                },
+                {
+                    label: "Hook Length",
+                    val: hookSeg ? formatSecLabel(hookDur) : "—",
+                    sub: hookSeg ? `${Math.round((hookDur / totalDur) * 100)}% of video` : "No hook tagged",
+                    pct: hookSeg ? Math.min(100, Math.max(10, Math.round((hookDur / totalDur) * 100))) : 0,
+                    seek: hookSeg ? hookSeg.start : null,
+                    icon: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`
+                },
+                {
+                    label: "Product Reveal",
+                    val: prodStart !== null ? formatShortTime(prodStart) : "—",
+                    sub: prodStart !== null ? `${Math.round((prodStart / totalDur) * 100)}% in` : "Not marked",
+                    pct: prodStart !== null ? Math.min(100, Math.max(10, Math.round((1 - prodStart / totalDur) * 100))) : 0,
+                    seek: prodStart,
+                    icon: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line></svg>`
+                }
+            ];
+
+            const statCardsHtml = statCards.map((c) => {
+                const seekAttr = c.seek !== null ? `data-struct-seek="${c.seek}"` : "";
+                return `
+                    <button type="button" class="skyrim-stat-card ${c.seek !== null ? "clickable" : ""}" ${seekAttr}>
+                        <div class="skyrim-stat-top">
+                            <span class="skyrim-stat-ico">${c.icon}</span>
+                            <span class="skyrim-stat-label">${escapeHtml(c.label)}</span>
                         </div>
-                    `;
-                }).join("")
-                : `<p style="color:var(--text-muted);font-size:12.5px;">No segment durations available.</p>`;
+                        <div class="skyrim-stat-val-row">
+                            <span class="skyrim-stat-val">${escapeHtml(c.val)}</span>
+                            <span class="skyrim-stat-sub">${escapeHtml(c.sub)}</span>
+                        </div>
+                        <div class="skyrim-meter"><div class="skyrim-meter-fill" style="width:${c.pct}%;"></div></div>
+                    </button>
+                `;
+            }).join("");
 
-            // 2. Time per role aggregation
+            // 2. Emotion-Distribution Style Staggered Role Breakdown (Orbit-blue spectrum)
             const roleTotals = new Map();
+            const roleFirstStart = new Map();
             let totalSegTime = 0;
             segs.forEach((s) => {
                 const dur = Math.max(0.5, s.end - s.start);
                 roleTotals.set(s.type, (roleTotals.get(s.type) || 0) + dur);
+                if (!roleFirstStart.has(s.type)) roleFirstStart.set(s.type, s.start);
                 totalSegTime += dur;
             });
-            const denom = totalSegTime || v.duration_sec || 1;
+            const denom = totalSegTime || totalDur;
             const sortedRoles = Array.from(roleTotals.entries()).sort((a, b) => b[1] - a[1]);
 
-            const stackedHtml = sortedRoles.map(([role, sec]) => {
-                const pct = Math.max(2, (sec / denom) * 100);
-                return `<div class="role-stacked-seg" style="width:${pct}%;background:${getRoleColor(role)};" title="${escapeHtml(role)} (${Math.round(pct)}%)"></div>`;
-            }).join("");
+            const blueShades = [
+                "linear-gradient(90deg, #0068ff 0%, #3b82f6 100%)",
+                "linear-gradient(90deg, #1d4ed8 0%, #60a5fa 100%)",
+                "linear-gradient(90deg, #0284c7 0%, #38bdf8 100%)",
+                "linear-gradient(90deg, #3b82f6 0%, #93c5fd 100%)",
+                "linear-gradient(90deg, #475569 0%, #94a3b8 100%)"
+            ];
 
-            const roleRowsHtml = sortedRoles.map(([role, sec]) => {
+            const roleGridHtml = sortedRoles.map(([role, sec], idx) => {
                 const pct = Math.round((sec / denom) * 100);
+                const fillBg = blueShades[idx % blueShades.length];
+                const startSec = roleFirstStart.get(role) || 0;
                 return `
-                    <div class="role-row">
-                        <span class="role-row-left">
-                            <span class="role-dot" style="background:${getRoleColor(role)};"></span>
-                            <span>${escapeHtml(role)}</span>
-                        </span>
-                        <span class="role-row-right">
-                            <span class="role-row-sec">${formatSecLabel(sec)}</span>
-                            <span class="role-row-pct">${pct}%</span>
-                        </span>
-                    </div>
+                    <button type="button" class="role-dist-item" data-struct-seek="${startSec}" title="Jump to ${escapeHtml(role)} (${formatSecLabel(sec)})">
+                        <div class="role-dist-head">
+                            <span class="role-dist-name-wrap">
+                                <span class="role-dist-ico">${getRoleIconSvg(role)}</span>
+                                <span class="role-dist-name">${escapeHtml(role)}</span>
+                            </span>
+                            <span class="role-dist-sec">${formatSecLabel(sec)}</span>
+                        </div>
+                        <div class="role-dist-bar-row">
+                            <div class="role-dist-track">
+                                <div class="role-dist-fill" style="width:${Math.max(6, pct)}%;background:${fillBg};"></div>
+                            </div>
+                            <span class="role-dist-pct">${pct}%</span>
+                        </div>
+                    </button>
                 `;
             }).join("");
 
-            // 3. Pacing score vs library median + histogram
+            // 3. Citation-Share Style Wide Glass Edit Pacing Graph (6 wide bars)
             const median = computeLibraryMedianPacing();
-            const diffPct = median ? Math.round(((v.pacing_score - median) / median) * 100) : 0;
-            const diffLabel = diffPct >= 0 ? `+${diffPct}%` : `${diffPct}%`;
+            const scoreNum = Number(v.pacing_score || 0);
+            const diffPct = median ? Math.round(((scoreNum - median) / median) * 100) : 0;
+            const diffLabel = diffPct >= 0 ? `+${diffPct}% vs median` : `${diffPct}% vs median`;
 
-            const buckets = new Array(10).fill(0);
-            STATE.videos.forEach((item) => {
-                const b = Math.min(9, Math.max(0, Math.floor((item.pacing_score || 0) / 10)));
-                buckets[b] += 1;
+            const paceTier = scoreNum >= 92 ? "Fast-paced"
+                : scoreNum >= 85 ? "Tight"
+                : scoreNum >= 75 ? "Steady"
+                : "Measured";
+
+            const scoredVideos = STATE.videos.filter((item) => Number(item.pacing_score || 0) > 0);
+            const slowerCount = scoredVideos.filter((item) => Number(item.pacing_score || 0) < scoreNum).length;
+            const fasterPct = scoredVideos.length ? Math.round((slowerCount / scoredVideos.length) * 100) : 0;
+            const paceExplainer = fasterPct >= 50
+                ? `Cut speed & visual momentum — faster than ${fasterPct}% of vault (median ${median})`
+                : `Cut speed & visual momentum — more measured than ${100 - fasterPct}% of vault (median ${median})`;
+
+            const paceInfoSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>`;
+
+            // Smooth SVG Pacing Curve across video scenes (Daytime Stress glassmorphic style)
+            const tempoScale = Math.max(18, totalDur * 0.65);
+            const curvePts = segs.length >= 2
+                ? segs.map((s) => {
+                    const dur = Math.max(1, s.end - s.start);
+                    const mid = Math.min(totalDur, s.start + dur * 0.5);
+                    const tempo = Math.round(Math.max(18, Math.min(96, 100 - (dur / tempoScale) * 76)));
+                    return {
+                        xRatio: totalDur > 0 ? mid / totalDur : 0.5,
+                        tempo,
+                        label: s.type,
+                        start: s.start,
+                        dur
+                    };
+                })
+                : [
+                    { xRatio: 0.12, tempo: Math.max(25, Math.min(94, scoreNum - 6)), label: "Opening", start: 0, dur: totalDur / 3 },
+                    { xRatio: 0.5, tempo: Math.max(25, Math.min(96, scoreNum)), label: "Middle", start: totalDur * 0.33, dur: totalDur / 3 },
+                    { xRatio: 0.88, tempo: Math.max(25, Math.min(94, scoreNum - 4)), label: "Closing", start: totalDur * 0.66, dur: totalDur / 3 }
+                ];
+
+            const svgW = 320;
+            const svgH = 112;
+            const padL = 10;
+            const padR = 54; // room for Snappy / Steady / Calm glass pills
+            const padT = 16;
+            const padB = 14;
+            const plotW = svgW - padL - padR;
+            const plotH = svgH - padT - padB;
+
+            const coords = curvePts.map((pt, idx) => {
+                const x = curvePts.length === 1
+                    ? padL + plotW * 0.5
+                    : padL + (idx / (curvePts.length - 1)) * plotW;
+                const y = padT + (1 - pt.tempo / 100) * plotH;
+                return { ...pt, x, y };
             });
-            const maxBucket = Math.max(1, ...buckets);
-            const activeBucket = Math.min(9, Math.max(0, Math.floor((v.pacing_score || 0) / 10)));
 
-            const histHtml = buckets.map((cnt, idx) => {
-                const h = Math.max(10, Math.round((cnt / maxBucket) * 100));
-                return `<div class="pace-hist-bar ${idx === activeBucket ? "current" : ""}" style="height:${h}%;" title="${idx * 10}–${idx * 10 + 9}: ${cnt} videos"></div>`;
+            // Smooth cubic Bezier path through points
+            let linePath = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+            for (let i = 0; i < coords.length - 1; i++) {
+                const p0 = coords[Math.max(0, i - 1)];
+                const p1 = coords[i];
+                const p2 = coords[i + 1];
+                const p3 = coords[Math.min(coords.length - 1, i + 2)];
+                const cp1x = p1.x + (p2.x - p0.x) / 6;
+                const cp1y = Math.max(padT - 4, Math.min(svgH - padB, p1.y + (p2.y - p0.y) / 6));
+                const cp2x = p2.x - (p3.x - p1.x) / 6;
+                const cp2y = Math.max(padT - 4, Math.min(svgH - padB, p2.y - (p3.y - p1.y) / 6));
+                linePath += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+            }
+            const baseY = (svgH - padB).toFixed(1);
+            const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${baseY} L ${coords[0].x.toFixed(1)} ${baseY} Z`;
+
+            let peakIdx = 0;
+            coords.forEach((c, idx) => {
+                if (c.tempo > coords[peakIdx].tempo) peakIdx = idx;
+            });
+
+            const dotsSvg = coords.map((c, idx) => {
+                const isPeak = idx === peakIdx;
+                return `
+                    <g class="pace-pt-group" data-struct-seek="${c.start}">
+                        <title>${escapeHtml(c.label)} · ${formatSecLabel(c.dur)} (${c.tempo >= 75 ? "Snappy" : c.tempo >= 50 ? "Steady" : "Calm"})</title>
+                        ${isPeak ? `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="8" fill="rgba(0, 104, 255, 0.28)" />` : ""}
+                        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isPeak ? "4.2" : "3.4"}" fill="#0068ff" stroke="#ffffff" stroke-width="1.8" />
+                        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="11" fill="transparent" />
+                    </g>
+                `;
             }).join("");
+
+            const paceCurveHtml = `
+                <div class="pace-curve-wrap">
+                    <svg class="pace-curve-svg" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none" role="img" aria-label="Edit pacing curve across video scenes">
+                        <defs>
+                            <linearGradient id="paceAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0068ff" stop-opacity="0.46" />
+                                <stop offset="70%" stop-color="#0068ff" stop-opacity="0.10" />
+                                <stop offset="100%" stop-color="#0068ff" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="paceLineGrad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#38bdf8" />
+                                <stop offset="50%" stop-color="#3b82f6" />
+                                <stop offset="100%" stop-color="#60a5fa" />
+                            </linearGradient>
+                        </defs>
+                        <line x1="${padL}" y1="${padT + 4}" x2="${svgW - padR}" y2="${padT + 4}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3 4" />
+                        <line x1="${padL}" y1="${padT + plotH * 0.5}" x2="${svgW - padR}" y2="${padT + plotH * 0.5}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3 4" />
+                        <line x1="${padL}" y1="${svgH - padB}" x2="${svgW - padR}" y2="${svgH - padB}" stroke="rgba(255,255,255,0.08)" />
+                        <path d="${areaPath}" fill="url(#paceAreaGrad)" />
+                        <path d="${linePath}" fill="none" stroke="url(#paceLineGrad)" stroke-width="2.2" stroke-linecap="round" />
+                        ${dotsSvg}
+                    </svg>
+                    <div class="pace-level-pills" aria-hidden="true">
+                        <span>Snappy</span>
+                        <span>Steady</span>
+                        <span>Calm</span>
+                    </div>
+                    <div class="pace-time-axis">
+                        <span>0:00</span>
+                        <span>${formatShortTime(totalDur * 0.5)}</span>
+                        <span>${formatShortTime(totalDur)}</span>
+                    </div>
+                </div>
+            `;
 
             const tags = [
                 v.tone ? `Tone: ${v.tone}` : "",
@@ -5354,43 +5915,54 @@
             ].filter(Boolean);
 
             container.innerHTML = `
-                <div class="struct-section">
-                    <div class="struct-head">
-                        <h3>Scene duration</h3>
-                        <span>max ${formatSecLabel(maxDur)}</span>
+                <div class="struct-stack">
+                    <div class="struct-glass-card">
+                        <div class="struct-head">
+                            <h3>Scene Stats</h3>
+                            <span class="struct-head-pill">${formatShortTime(totalDur)} total</span>
+                        </div>
+                        <div class="skyrim-stats-grid">${statCardsHtml}</div>
                     </div>
-                    <div class="duration-chart">${barsHtml}</div>
-                </div>
 
-                <div class="struct-section">
-                    <div class="struct-head">
-                        <h3>Time per role</h3>
-                        <span>${segs.length} segments</span>
+                    <div class="struct-glass-card">
+                        <div class="struct-head">
+                            <h3>Role Distribution</h3>
+                            <span class="struct-head-pill">${segs.length} segments</span>
+                        </div>
+                        <div class="role-dist-grid">
+                            ${roleGridHtml || '<span style="color:var(--text-muted);font-size:12.5px;">No role breakdown available.</span>'}
+                        </div>
                     </div>
-                    <div class="role-stacked-bar">${stackedHtml}</div>
-                    <div class="role-rows">${roleRowsHtml || '<span style="color:var(--text-muted);font-size:12.5px;">No role breakdown available.</span>'}</div>
-                </div>
 
-                <div class="struct-section">
-                    <div class="struct-head">
-                        <h3>Pace</h3>
-                        <span>AI pacing score</span>
+                    <div class="struct-glass-card">
+                        <div class="struct-head">
+                            <span style="display:inline-flex;align-items:center;gap:6px;">
+                                <h3>Edit Pacing</h3>
+                                <span class="summary-help-ico" title="Measures cut speed, visual momentum, and dead-air tightness compared to all videos in the vault">${paceInfoSvg}</span>
+                            </span>
+                            <span class="struct-head-pill">${paceTier}</span>
+                        </div>
+                        <div class="pace-header-row">
+                            <span class="pace-big-num">${v.pacing_score}</span>
+                            <span class="pace-big-unit">/ 100</span>
+                            <span class="pace-delta ${diffPct < 0 ? "neg" : ""}">${diffLabel}</span>
+                        </div>
+                        <div class="pace-median">${paceExplainer}</div>
+                        ${paceCurveHtml}
+                        ${tags.length ? `<div class="signal-tags">${tags.map((t) => `<span class="signal-tag">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
                     </div>
-                    <div class="pace-big">
-                        <span class="num">${v.pacing_score}</span>
-                        <span class="unit">/ 100</span>
-                    </div>
-                    <div class="pace-median">Library median: ${median} · ${diffLabel}</div>
-                    <div class="pace-hist">${histHtml}</div>
-                    <div class="pace-axis"><span>0</span><span>50</span><span>100</span></div>
-                    ${tags.length ? `<div class="signal-tags">${tags.map((t) => `<span class="signal-tag">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
                 </div>
             `;
 
-            container.querySelectorAll("[data-struct-seg]").forEach((bar) => {
-                bar.addEventListener("click", () => {
-                    const seg = segs[Number(bar.dataset.structSeg)];
-                    if (seg) seekPlayer(seg.start);
+            container.querySelectorAll("[data-struct-seek]").forEach((el) => {
+                el.addEventListener("click", () => {
+                    const t = Number(el.dataset.structSeek);
+                    if (!Number.isNaN(t)) {
+                        seekPlayer(t);
+                        if (!STATE.usingFallbackPlayer && videoEl.paused) {
+                            videoEl.play().catch(() => {});
+                        }
+                    }
                 });
             });
         }
